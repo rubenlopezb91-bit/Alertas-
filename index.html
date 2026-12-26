@@ -18,13 +18,12 @@
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#e2e8f0;color:var(--text);display:flex;justify-content:center;min-height:100vh}
     .app-shell{width:100%;max-width:460px;min-height:100vh;background:var(--bg);position:relative;padding-bottom:90px;box-shadow:0 0 40px rgba(15,23,42,.12)}
-    header.topbar{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;padding:20px 20px 26px;border-radius:0 0 28px 28px}
-    .topbar-row,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .brand-icon{width:42px;height:42px;border-radius:13px;overflow:hidden;flex-shrink:0;box-shadow:0 4px 12px rgba(15,23,42,.22)}
-    .brand h1{margin:0;font-size:1.25rem}.brand p{margin:2px 0 0;font-size:.78rem;opacity:.88}
-    .sync-btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);color:#fff;padding:8px 12px;border-radius:999px;font-size:.76rem;font-weight:600;cursor:pointer}
-    .sync-status{margin-top:14px;background:rgba(255,255,255,.14);padding:8px 12px;border-radius:12px;font-size:.76rem;display:flex;justify-content:space-between}
-    .dot-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:6px}
+    header.topbar{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;padding:20px 20px 24px;border-radius:0 0 28px 28px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-icon{width:44px;height:44px;border-radius:14px;overflow:hidden;flex-shrink:0;box-shadow:0 4px 12px rgba(15,23,42,.22)}
+    .brand h1{margin:0;font-size:1.3rem}.brand p{margin:2px 0 0;font-size:.8rem;opacity:.9}
+    .sync-status{margin-top:14px;background:rgba(255,255,255,.14);padding:8px 12px;border-radius:12px;font-size:.76rem;display:flex;align-items:center}
+    .dot-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:8px}
     main{padding:18px 16px}.view{display:none}.view.active{display:block}
     .urgent-banner{background:linear-gradient(135deg,#fee2e2,#fff1f2);border:1px solid var(--danger-bd);border-radius:var(--r);padding:14px 16px;margin-bottom:18px;display:flex;gap:12px;cursor:pointer;box-shadow:var(--shadow)}
     .urgent-icon{background:var(--danger);color:#fff;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
@@ -75,11 +74,8 @@
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div class="topbar-row">
-        <div class="brand"><div class="brand-icon" id="headerLogo"></div><div><h1>AlertaHogar</h1><p>Cuidado familiar · v3.6</p></div></div>
-        <button class="sync-btn" onclick="loadAlerts(true)">🔄 Recargar</button>
-      </div>
-      <div class="sync-status"><span><span class="dot-live"></span>Última act.: <strong id="lastSyncText">Cargando...</strong></span><span>4x/día auto</span></div>
+      <div class="brand"><div class="brand-icon" id="headerLogo"></div><div><h1>AlertaHogar</h1><p>Cuidado familiar · Alimentos y Salud</p></div></div>
+      <div class="sync-status"><span class="dot-live"></span><span>Última actualización:&nbsp;<strong id="lastSyncText">Cargando...</strong></span></div>
     </header>
     <main>
       <section id="view-home" class="view active">
@@ -147,6 +143,7 @@
       $("headerLogo").innerHTML=SVG;
       if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
       if(window.BarcodeDetectionAPI?.prepareZXingModule){try{window.BarcodeDetectionAPI.prepareZXingModule({fireImmediately:true});}catch(e){}}
+      document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadAlerts();});
     }
 
     async function getDetector(){
@@ -164,8 +161,7 @@
       return ocrWorker;
     }
 
-    async function loadAlerts(m=false){
-      if(m)$("lastSyncText").textContent="Actualizando...";
+    async function loadAlerts(){
       try{const d=await(await fetch(`./data/alerts.json?t=${Date.now()}`)).json();FOOD=d.food_alerts||[];MED=d.medical_alerts||[];$("lastSyncText").textContent=d.updated_label||"Reciente";}
       catch(e){$("lastSyncText").textContent="Sin conexión";}
       renderHome();renderFoodList();renderMedicalList();renderPantry();
