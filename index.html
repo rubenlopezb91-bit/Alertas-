@@ -3,261 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AlertaHogar · Salud y Alimentos en Familia</title>
+  <title>AlertaHogar · Salud y Alimentos</title>
   <meta name="theme-color" content="#0f766e" />
   <link rel="manifest" href="./manifest.json" />
   <link id="faviconLink" rel="icon" type="image/png" href="" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
-  <script src="https://unpkg.com/html5-qrcode" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@ericblade/quagga2/dist/quagga.min.js" defer></script>
   <style>
-    :root {
-      --bg: #f3f6f8; --surface: #ffffff; --surface-soft: #f8fafc;
-      --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --primary: #0f766e;
-      --danger: #dc2626; --danger-bg: #fef2f2; --danger-border: #fecaca;
-      --warn: #d97706; --warn-bg: #fffbeb; --warn-border: #fde68a;
-      --ok: #16a34a; --ok-bg: #f0fdf4; --ok-border: #bbf7d0;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06); --radius: 20px;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: #e2e8f0; color: var(--text); display: flex; justify-content: center; min-height: 100vh;
-    }
-    .app-shell {
-      width: 100%; max-width: 460px; min-height: 100vh; background: var(--bg);
-      position: relative; padding-bottom: 92px; box-shadow: 0 0 40px rgba(15, 23, 42, 0.12);
-    }
-    header.topbar {
-      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
-      color: white; padding: 20px 20px 26px; border-bottom-left-radius: 28px; border-bottom-right-radius: 28px;
-    }
-    .topbar-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-icon { width: 42px; height: 42px; border-radius: 13px; overflow: hidden; flex-shrink: 0; box-shadow: 0 4px 12px rgba(15,23,42,0.22); }
-    .brand h1 { margin: 0; font-size: 1.25rem; font-weight: 700; }
-    .brand p { margin: 2px 0 0; font-size: 0.78rem; opacity: 0.88; }
-    .sync-btn {
-      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
-      color: white; padding: 8px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
-    }
-    .sync-status {
-      margin-top: 14px; background: rgba(255,255,255,0.14); padding: 8px 12px; border-radius: 12px;
-      font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center;
-    }
-    .dot-live {
-      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-      background: #4ade80; margin-right: 6px; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.3);
-    }
-    main { padding: 18px 16px 20px; }
-    .view { display: none; animation: fadeIn 0.2s ease; }
-    .view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    .urgent-banner {
-      background: linear-gradient(135deg, #fee2e2 0%, #fff1f2 100%); border: 1px solid var(--danger-border);
-      border-radius: var(--radius); padding: 14px 16px; margin-bottom: 18px;
-      display: flex; gap: 12px; align-items: flex-start; cursor: pointer; box-shadow: var(--shadow);
-    }
-    .urgent-icon {
-      background: var(--danger); color: white; width: 34px; height: 34px; border-radius: 12px;
-      display: grid; place-items: center; flex-shrink: 0; font-size: 17px;
-    }
-    .urgent-banner h3 { margin: 0 0 3px; font-size: 0.9rem; color: #991b1b; }
-    .urgent-banner p { margin: 0; font-size: 0.8rem; color: #7f1d1d; line-height: 1.35; }
-    .section-title { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 12px 4px; }
-    .hero-btn {
-      width: 100%; border: none; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: white; border-radius: 24px; padding: 20px; text-align: left; display: flex;
-      align-items: center; justify-content: space-between; gap: 14px; cursor: pointer;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); margin-bottom: 14px;
-    }
-    .hero-btn h2 { margin: 0 0 5px; font-size: 1.12rem; }
-    .hero-btn p { margin: 0; font-size: 0.82rem; color: #cbd5e1; line-height: 1.35; }
-    .hero-badge {
-      width: 56px; height: 56px; border-radius: 18px; background: linear-gradient(135deg, #14b8a6, #0f766e);
-      display: grid; place-items: center; font-size: 26px; flex-shrink: 0;
-    }
-    .bento-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-    .menu-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 16px;
-      text-align: left; cursor: pointer; box-shadow: var(--shadow); display: flex; flex-direction: column;
-      justify-content: space-between; min-height: 138px; position: relative;
-    }
-    .menu-card.full { grid-column: span 2; min-height: auto; flex-direction: row; align-items: center; gap: 14px; }
-    .menu-icon { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; margin-bottom: 12px; }
-    .menu-card.full .menu-icon { margin-bottom: 0; flex-shrink: 0; }
-    .menu-card h3 { margin: 0 0 4px; font-size: 0.96rem; color: var(--text); }
-    .menu-card p { margin: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.3; }
-    .count-pill { position: absolute; top: 14px; right: 14px; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
-    .view-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-    .back-btn { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 18px; cursor: pointer; display: grid; place-items: center; }
-    .view-header h2 { margin: 0; font-size: 1.15rem; }
-    .input-group { display: flex; gap: 8px; margin-bottom: 10px; }
-    input[type="text"], input[type="search"] {
-      width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border);
-      background: var(--surface-soft); font-size: 0.95rem; outline: none;
-    }
-    input:focus { border-color: var(--primary); background: white; }
-    .btn { border: none; border-radius: 14px; padding: 12px 16px; font-weight: 600; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .btn-primary { background: var(--primary); color: white; }
-    .btn-dark { background: #0f172a; color: white; width: 100%; }
-    .btn-soft { background: var(--surface-soft); border: 1px solid var(--border); color: var(--text); }
-    .scan-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .chip { border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); padding: 7px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
-    .chip.active-filter { background: var(--primary); color: white; border-color: var(--primary); }
-    #reader { width: 100%; border-radius: 16px; overflow: hidden; margin-top: 12px; background: #0f172a; }
-    .status-box { border-radius: 18px; padding: 16px; margin-top: 14px; border: 1px solid; }
-    .status-danger { background: var(--danger-bg); border-color: var(--danger-border); }
-    .status-warn { background: var(--warn-bg); border-color: var(--warn-border); }
-    .status-ok { background: var(--ok-bg); border-color: var(--ok-border); }
-    .product-head { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
-    .product-thumb {
-      width: 58px; height: 58px; border-radius: 14px; object-fit: cover; background: white;
-      border: 1px solid var(--border); display: grid; place-items: center; font-size: 26px; flex-shrink: 0;
-    }
-    .tag { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; margin-right: 6px; margin-bottom: 6px; }
-    .tag-danger { background: #fee2e2; color: #b91c1c; }
-    .tag-warn { background: #fef3c7; color: #b45309; }
-    .tag-ok { background: #dcfce7; color: #15803d; }
-    .tag-blue { background: #dbeafe; color: #1d4ed8; }
-    .tag-gray { background: #f1f5f9; color: #475569; }
-    .lot-box { margin-top: 12px; background: white; border-radius: 14px; padding: 12px; border: 1px solid var(--border); }
-    nav.bottom-nav {
-      position: fixed; bottom: 0; width: 100%; max-width: 460px; background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: grid;
-      grid-template-columns: repeat(4, 1fr); padding: 8px 6px 12px; z-index: 20;
-    }
-    .nav-item { border: none; background: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.7rem; font-weight: 600; cursor: pointer; }
-    .nav-item span.ico { font-size: 1.25rem; }
-    .nav-item.active { color: var(--primary); }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: flex-end; justify-content: center; z-index: 50; }
-    .modal-backdrop.open { display: flex; }
-    .modal-sheet { width: 100%; max-width: 460px; background: white; border-top-left-radius: 26px; border-top-right-radius: 26px; padding: 20px; max-height: 85vh; overflow-y: auto; }
-    .muted { color: var(--muted); font-size: 0.84rem; line-height: 1.45; }
-    a.ext-link { color: var(--primary); font-weight: 600; font-size: 0.84rem; text-decoration: none; }
+    :root{--bg:#f3f6f8;--surface:#fff;--soft:#f8fafc;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--primary:#0f766e;--danger:#dc2626;--danger-bg:#fef2f2;--danger-bd:#fecaca;--warn-bg:#fffbeb;--warn-bd:#fde68a;--ok-bg:#f0fdf4;--ok-bd:#bbf7d0;--shadow:0 8px 24px rgba(15,23,42,.06);--r:20px}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#e2e8f0;color:var(--text);display:flex;justify-content:center;min-height:100vh}
+    .app-shell{width:100%;max-width:460px;min-height:100vh;background:var(--bg);position:relative;padding-bottom:90px;box-shadow:0 0 40px rgba(15,23,42,.12)}
+    header.topbar{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;padding:20px 20px 26px;border-radius:0 0 28px 28px}
+    .topbar-row,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .brand-icon{width:42px;height:42px;border-radius:13px;overflow:hidden;flex-shrink:0;box-shadow:0 4px 12px rgba(15,23,42,.22)}
+    .brand h1{margin:0;font-size:1.25rem}.brand p{margin:2px 0 0;font-size:.78rem;opacity:.88}
+    .sync-btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);color:#fff;padding:8px 12px;border-radius:999px;font-size:.76rem;font-weight:600;cursor:pointer}
+    .sync-status{margin-top:14px;background:rgba(255,255,255,.14);padding:8px 12px;border-radius:12px;font-size:.76rem;display:flex;justify-content:space-between}
+    .dot-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:6px}
+    main{padding:18px 16px}.view{display:none}.view.active{display:block}
+    .urgent-banner{background:linear-gradient(135deg,#fee2e2,#fff1f2);border:1px solid var(--danger-bd);border-radius:var(--r);padding:14px 16px;margin-bottom:18px;display:flex;gap:12px;cursor:pointer;box-shadow:var(--shadow)}
+    .urgent-icon{background:var(--danger);color:#fff;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+    .urgent-banner h3{margin:0 0 3px;font-size:.9rem;color:#991b1b}.urgent-banner p{margin:0;font-size:.8rem;color:#7f1d1d}
+    .section-title{font-size:.85rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin:0 0 12px 4px}
+    .hero-btn{width:100%;border:none;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:24px;padding:20px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;box-shadow:0 12px 28px rgba(15,23,42,.18);margin-bottom:14px}
+    .hero-btn h2{margin:0 0 5px;font-size:1.1rem}.hero-btn p{margin:0;font-size:.82rem;color:#cbd5e1}
+    .hero-badge{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#14b8a6,#0f766e);display:grid;place-items:center;font-size:26px;flex-shrink:0}
+    .bento-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+    .menu-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:16px;text-align:left;cursor:pointer;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;min-height:136px;position:relative}
+    .menu-card.full{grid-column:span 2;min-height:auto;flex-direction:row;align-items:center;gap:14px}
+    .menu-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:10px}
+    .menu-card.full .menu-icon{margin-bottom:0;flex-shrink:0}
+    .menu-card h3{margin:0 0 4px;font-size:.95rem}.menu-card p{margin:0;font-size:.78rem;color:var(--muted)}
+    .count-pill{position:absolute;top:14px;right:14px;font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:999px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+    .view-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+    .back-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-size:18px;cursor:pointer}
+    .view-header h2{margin:0;font-size:1.15rem}
+    .input-group{display:flex;gap:8px;margin-bottom:10px}
+    input[type=text],input[type=search]{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--soft);font-size:.95rem;outline:none}
+    .btn{border:none;border-radius:14px;padding:12px 16px;font-weight:600;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+    .btn-primary{background:var(--primary);color:#fff}.btn-dark{background:#0f172a;color:#fff;width:100%}.btn-soft{background:var(--soft);border:1px solid var(--border);color:var(--text)}
+    .scan-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .chip{border:1px solid var(--border);background:var(--soft);padding:7px 11px;border-radius:999px;font-size:.76rem;font-weight:600;cursor:pointer}
+    .chip.active-filter{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .scanner-wrap{position:relative;width:100%;margin-top:12px;border-radius:16px;overflow:hidden;background:#0f172a;display:none}
+    #reader{width:100%;position:relative}#reader video,#reader canvas{width:100%;height:auto;display:block}
+    #reader canvas.drawingBuffer{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+    .laser-guide{position:absolute;left:8%;right:8%;top:50%;height:3px;background:rgba(239,68,68,.88);box-shadow:0 0 10px #ef4444;pointer-events:none;z-index:5;border-radius:4px}
+    .status-box{border-radius:18px;padding:16px;margin-top:14px;border:1px solid}
+    .status-danger{background:var(--danger-bg);border-color:var(--danger-bd)}.status-warn{background:var(--warn-bg);border-color:var(--warn-bd)}.status-ok{background:var(--ok-bg);border-color:var(--ok-bd)}
+    .product-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+    .product-thumb{width:58px;height:58px;border-radius:14px;object-fit:cover;background:#fff;border:1px solid var(--border);display:grid;place-items:center;font-size:26px;flex-shrink:0}
+    .tag{display:inline-block;font-size:.7rem;font-weight:700;padding:4px 9px;border-radius:999px;margin:0 6px 6px 0}
+    .tag-danger{background:#fee2e2;color:#b91c1c}.tag-warn{background:#fef3c7;color:#b45309}.tag-ok{background:#dcfce7;color:#15803d}.tag-blue{background:#dbeafe;color:#1d4ed8}.tag-gray{background:#f1f5f9;color:#475569}
+    .lot-box{margin-top:12px;background:#fff;border-radius:14px;padding:12px;border:1px solid var(--border)}
+    nav.bottom-nav{position:fixed;bottom:0;width:100%;max-width:460px;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px 12px;z-index:20}
+    .nav-item{border:none;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.7rem;font-weight:600;cursor:pointer}
+    .nav-item span.ico{font-size:1.25rem}.nav-item.active{color:var(--primary)}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}.modal-backdrop.open{display:flex}
+    .modal-sheet{width:100%;max-width:460px;background:#fff;border-radius:26px 26px 0 0;padding:20px;max-height:85vh;overflow-y:auto}
+    .muted{color:var(--muted);font-size:.84rem;line-height:1.45}a.ext-link{color:var(--primary);font-weight:600;font-size:.84rem;text-decoration:none}
   </style>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-row">
-        <div class="brand">
-          <div class="brand-icon" id="headerLogo"></div>
-          <div>
-            <h1>AlertaHogar</h1>
-            <p>Cuidado familiar · Alimentos y Salud</p>
-          </div>
-        </div>
+        <div class="brand"><div class="brand-icon" id="headerLogo"></div><div><h1>AlertaHogar</h1><p>Cuidado familiar · Alimentos y Salud</p></div></div>
         <button class="sync-btn" onclick="loadAlerts(true)">🔄 Recargar</button>
       </div>
-      <div class="sync-status">
-        <span><span class="dot-live"></span>Última act.: <strong id="lastSyncText">Cargando...</strong></span>
-        <span>4x/día auto</span>
-      </div>
+      <div class="sync-status"><span><span class="dot-live"></span>Última act.: <strong id="lastSyncText">Cargando...</strong></span><span>4x/día auto</span></div>
     </header>
-
     <main>
       <section id="view-home" class="view active">
         <div id="homeUrgentBanner"></div>
         <p class="section-title">Accesos rápidos</p>
-        <button class="hero-btn" onclick="goTo('scanner')">
-          <div>
-            <h2>Escanear o Comprobar Producto</h2>
-            <p>Lee el código de barras con la cámara, haz una foto o busca por nombre y lote.</p>
-          </div>
-          <div class="hero-badge">📷</div>
-        </button>
+        <button class="hero-btn" onclick="goTo('scanner')"><div><h2>Escanear o Comprobar Producto</h2><p>Lee el código de barras numérico con la cámara, haz una foto o busca por nombre y lote.</p></div><div class="hero-badge">📷</div></button>
         <div class="bento-grid">
-          <button class="menu-card" onclick="goTo('food')">
-            <span class="count-pill tag-danger" id="homeFoodCount">0 activas</span>
-            <div class="menu-icon" style="background:#fef2f2;">🥗</div>
-            <div><h3>Alertas Alimentarias</h3><p>Productos retirados e historial de seguridad</p></div>
-          </button>
-          <button class="menu-card" onclick="goTo('medical')">
-            <span class="count-pill tag-blue" id="homeMedCount">0 avisos</span>
-            <div class="menu-icon" style="background:#eff6ff;">🌍</div>
-            <div><h3>Alertas Médicas</h3><p>OMS, Europa (ECDC), virus, gripe y brotes</p></div>
-          </button>
-          <button class="menu-card full" onclick="goTo('pantry')">
-            <div class="menu-icon" style="background:#f0fdf4;">⭐</div>
-            <div>
-              <h3>Nuestra Despensa (<span id="pantryCount">0</span> productos)</h3>
-              <p>Guarda lo que compráis en casa para revisarlo de un vistazo</p>
-            </div>
-          </button>
+          <button class="menu-card" onclick="goTo('food')"><span class="count-pill tag-danger" id="homeFoodCount">0 activas</span><div class="menu-icon" style="background:#fef2f2;">🥗</div><div><h3>Alertas Alimentarias</h3><p>Productos retirados e historial</p></div></button>
+          <button class="menu-card" onclick="goTo('medical')"><span class="count-pill tag-blue" id="homeMedCount">0 avisos</span><div class="menu-icon" style="background:#eff6ff;">🌍</div><div><h3>Alertas Médicas</h3><p>OMS, Europa (ECDC), virus y gripe</p></div></button>
+          <button class="menu-card full" onclick="goTo('pantry')"><div class="menu-icon" style="background:#f0fdf4;">⭐</div><div><h3>Nuestra Despensa (<span id="pantryCount">0</span> productos)</h3><p>Guarda lo que compráis en casa para revisarlo de un vistazo</p></div></button>
         </div>
         <div class="card" id="homeLatestMedical"></div>
       </section>
 
       <section id="view-scanner" class="view">
-        <div class="view-header">
-          <button class="back-btn" onclick="goTo('home')">←</button>
-          <h2>Comprobar Producto</h2>
-        </div>
-
+        <div class="view-header"><button class="back-btn" onclick="goTo('home')">←</button><h2>Comprobar Producto</h2></div>
         <div class="card">
-          <button class="btn btn-dark" id="cameraToggleBtn" onclick="toggleCamera()">
-            📷 Abrir cámara en directo
-          </button>
-
+          <button class="btn btn-dark" id="cameraToggleBtn" onclick="toggleCamera()">📷 Abrir escáner de código de barras</button>
           <div class="scan-tools">
-            <label class="btn btn-soft" style="font-size:0.82rem;">
-              📸 Foto al código
-              <input type="file" id="photoInput" accept="image/*" capture="environment" style="display:none;" onchange="scanPhotoFile(this)" />
-            </label>
-            <button class="btn btn-soft" id="torchBtn" style="font-size:0.82rem; display:none;" onclick="toggleTorch()">
-              🔦 Linterna
-            </button>
+            <label class="btn btn-soft" style="font-size:.82rem;">📸 Foto al código<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="scanPhotoFile(this)" /></label>
+            <button class="btn btn-soft" id="torchBtn" style="font-size:.82rem;display:none;" onclick="toggleTorch()">🔦 Linterna</button>
           </div>
-
-          <div id="reader" style="display:none;"></div>
-          <p id="cameraHint" class="muted" style="margin:8px 0 0; font-size:0.76rem; display:none;"></p>
-
-          <div style="margin:16px 0 8px; font-size:0.84rem; font-weight:600;">
-            O introduce código de barras / nombre del alimento:
-          </div>
-          <div class="input-group">
-            <input type="text" id="barcodeInput" placeholder="Ej: 8480000... o 'pimienta'" />
-            <button class="btn btn-primary" onclick="checkInput()">Buscar</button>
-          </div>
+          <div class="scanner-wrap" id="scannerWrap"><div class="laser-guide"></div><div id="reader"></div></div>
+          <p id="cameraHint" class="muted" style="margin:8px 0 0;font-size:.76rem;display:none;"></p>
+          <div style="margin:16px 0 8px;font-size:.84rem;font-weight:600;">O escribe los números del código / nombre:</div>
+          <div class="input-group"><input type="text" id="barcodeInput" placeholder="Ej: 8480000... o 'pimienta'" /><button class="btn btn-primary" onclick="checkInput()">Buscar</button></div>
         </div>
-
         <div id="scanResult"></div>
       </section>
 
       <section id="view-food" class="view">
-        <div class="view-header">
-          <button class="back-btn" onclick="goTo('home')">←</button>
-          <h2>Alertas Alimentarias</h2>
-        </div>
+        <div class="view-header"><button class="back-btn" onclick="goTo('home')">←</button><h2>Alertas Alimentarias</h2></div>
         <div class="card" style="padding:12px;">
           <input type="search" id="foodSearch" placeholder="Buscar alimento, marca o toxina..." oninput="renderFoodList()" />
-          <div class="chips">
-            <button class="chip active-filter" onclick="setFoodFilter('all', this)">Todas</button>
-            <button class="chip" onclick="setFoodFilter('active', this)">🔴 Activas</button>
-            <button class="chip" onclick="setFoodFilter('past', this)">🕒 Históricas</button>
-          </div>
+          <div class="chips"><button class="chip active-filter" onclick="setFoodFilter('all',this)">Todas</button><button class="chip" onclick="setFoodFilter('active',this)">🔴 Activas</button><button class="chip" onclick="setFoodFilter('past',this)">🕒 Históricas</button></div>
         </div>
         <div id="foodList"></div>
       </section>
 
-      <section id="view-medical" class="view">
-        <div class="view-header">
-          <button class="back-btn" onclick="goTo('home')">←</button>
-          <h2>Alertas Médicas Mundiales</h2>
-        </div>
-        <div id="medicalList"></div>
-      </section>
-
-      <section id="view-pantry" class="view">
-        <div class="view-header">
-          <button class="back-btn" onclick="goTo('home')">←</button>
-          <h2>Nuestra Despensa</h2>
-        </div>
-        <p class="muted" style="margin-top:0;">Productos guardados en este teléfono. Se comparan automáticamente con las alertas actuales.</p>
-        <div id="pantryList"></div>
-      </section>
+      <section id="view-medical" class="view"><div class="view-header"><button class="back-btn" onclick="goTo('home')">←</button><h2>Alertas Médicas Mundiales</h2></div><div id="medicalList"></div></section>
+      <section id="view-pantry" class="view"><div class="view-header"><button class="back-btn" onclick="goTo('home')">←</button><h2>Nuestra Despensa</h2></div><p class="muted" style="margin-top:0;">Productos guardados en este teléfono.</p><div id="pantryList"></div></section>
     </main>
 
     <nav class="bottom-nav">
@@ -269,426 +127,181 @@
   </div>
 
   <div class="modal-backdrop" id="alertModal" onclick="closeModal()">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div id="modalContent"></div>
-      <button class="btn btn-soft" style="width:100%; margin-top:14px;" onclick="closeModal()">Cerrar</button>
-    </div>
+    <div class="modal-sheet" onclick="event.stopPropagation()"><div id="modalContent"></div><button class="btn btn-soft" style="width:100%;margin-top:14px;" onclick="closeModal()">Cerrar</button></div>
   </div>
 
   <script>
-    const APP_ICON_SVG = `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
-        <defs>
-          <linearGradient id="bgG" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/>
-          </linearGradient>
-          <linearGradient id="shG" x1="120" y1="72" x2="392" y2="440" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#cbd5e1"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/>
-          </linearGradient>
-          <linearGradient id="crG" x1="174" y1="166" x2="338" y2="330" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/>
-          </linearGradient>
-        </defs>
-        <rect width="512" height="512" fill="url(#bgG)"/>
-        <path d="M256 72C316 96 366 106 404 112Q420 115 420 132C420 264 376 368 266 436Q256 442 246 436C136 368 92 264 92 132Q92 115 108 112C146 106 196 96 256 72Z" fill="url(#shG)"/>
-        <path d="M256 88C310 109 357 119 396 124Q405 126 405 137C405 259 364 355 262 420Q256 424 250 420C148 355 107 259 107 137Q107 126 116 124C155 119 202 109 256 88Z" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="5"/>
-        <g fill="url(#crG)"><rect x="228" y="166" width="56" height="164" rx="14"/><rect x="174" y="220" width="164" height="56" rx="14"/></g>
-      </svg>`;
+    const SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%"><defs><linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient><linearGradient id="sh" x1="120" y1="72" x2="392" y2="440" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/></linearGradient><linearGradient id="cr" x1="174" y1="166" x2="338" y2="330" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><path d="M256 72C316 96 366 106 404 112Q420 115 420 132C420 264 376 368 266 436Q256 442 246 436C136 368 92 264 92 132Q92 115 108 112C146 106 196 96 256 72Z" fill="url(#sh)"/><path d="M256 88C310 109 357 119 396 124Q405 126 405 137C405 259 364 355 262 420Q256 424 250 420C148 355 107 259 107 137Q107 126 116 124C155 119 202 109 256 88Z" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="5"/><g fill="url(#cr)"><rect x="228" y="166" width="56" height="164" rx="14"/><rect x="174" y="220" width="164" height="56" rx="14"/></g></svg>`;
+    const READERS=["ean_reader","ean_8_reader","upc_reader","upc_e_reader","code_128_reader"];
+    let FOOD=[],MED=[],filter="all",camOn=false,torch=false,timer=null,lastC="",sameC=0,lastProd=null;
+    const $=id=>document.getElementById(id);
 
-    function initAppIcons() {
-      document.getElementById("headerLogo").innerHTML = APP_ICON_SVG;
-      const blob = new Blob([APP_ICON_SVG], { type: "image/svg+xml;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement("canvas");
-        canvas.width = 180; canvas.height = 180;
-        canvas.getContext("2d").drawImage(img, 0, 0, 180, 180);
-        URL.revokeObjectURL(url);
-        const pngDataUrl = canvas.toDataURL("image/png");
-        document.getElementById("faviconLink").href = pngDataUrl;
-        document.getElementById("appleTouchIcon").href = pngDataUrl;
-      };
-      img.src = url;
+    function initIcons(){
+      $("headerLogo").innerHTML=SVG;
+      const u=URL.createObjectURL(new Blob([SVG],{type:"image/svg+xml;charset=utf-8"})),i=new Image();
+      i.onload=()=>{const c=document.createElement("canvas");c.width=180;c.height=180;c.getContext("2d").drawImage(i,0,0,180,180);URL.revokeObjectURL(u);const p=c.toDataURL("image/png");$("faviconLink").href=p;$("appleTouchIcon").href=p;};
+      i.src=u;
     }
 
-    let FOOD_ALERTS = [];
-    let MEDICAL_ALERTS = [];
-    let currentFoodFilter = "all";
-    let html5Scanner = null;
-    let cameraRunning = false;
-    let torchOn = false;
-    let lastCheckedProduct = null;
+    async function loadAlerts(m=false){
+      if(m)$("lastSyncText").textContent="Actualizando...";
+      try{const d=await(await fetch(`./data/alerts.json?t=${Date.now()}`)).json();FOOD=d.food_alerts||[];MED=d.medical_alerts||[];$("lastSyncText").textContent=d.updated_label||"Reciente";}
+      catch(e){$("lastSyncText").textContent="Sin conexión";}
+      renderHome();renderFoodList();renderMedicalList();renderPantry();
+    }
 
-    function getScannerInstance() {
-      const formats = [
-        Html5QrcodeSupportedFormats.EAN_13,
-        Html5QrcodeSupportedFormats.EAN_8,
-        Html5QrcodeSupportedFormats.UPC_A,
-        Html5QrcodeSupportedFormats.UPC_E,
-        Html5QrcodeSupportedFormats.CODE_128,
-        Html5QrcodeSupportedFormats.CODE_39,
-        Html5QrcodeSupportedFormats.ITF
-      ];
-      return new Html5Qrcode("reader", {
-        formatsToSupport: formats,
-        useBarCodeDetectorIfSupported: true,
-        experimentalFeatures: { useBarCodeDetectorIfSupported: true },
-        verbose: false
+    function renderHome(){
+      const act=FOOD.filter(a=>a.status==="active");
+      $("homeFoodCount").textContent=`${act.length} activas`;$("homeMedCount").textContent=`${MED.length} avisos`;$("pantryCount").textContent=getPantry().length;
+      $("homeUrgentBanner").innerHTML=act.length?`<div class="urgent-banner" onclick="openAlertModal('${act[0].id}')"><div class="urgent-icon">⚠️</div><div><h3>Última alerta alimentaria</h3><p>${act[0].title}</p></div></div>`:"";
+      if(MED.length){const m=MED[0];$("homeLatestMedical").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-size:.92rem;">Último aviso médico</strong><span class="tag ${m.badgeClass||'tag-blue'}" style="margin:0;">${m.source}</span></div><p class="muted" style="margin:0 0 8px;"><strong>${m.title}:</strong> ${m.summary}</p><button class="btn btn-soft" style="padding:8px 12px;font-size:.78rem;" onclick="goTo('medical')">Ver todas las alertas médicas →</button>`;}
+    }
+
+    function goTo(v){
+      if(v!=="scanner"&&camOn)stopCamera();
+      document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));$("view-"+v).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.nav===v));
+      if(v==="food")renderFoodList();if(v==="medical")renderMedicalList();if(v==="pantry")renderPantry();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    function hitBarcode(c){
+      if(!c||!/^\d{8,14}$/.test(c))return;
+      if(navigator.vibrate)navigator.vibrate(100);
+      $("barcodeInput").value=c;stopCamera();checkInput();
+    }
+
+    function toggleCamera(){
+      if(camOn){stopCamera();return;}
+      const wrap=$("scannerWrap"),btn=$("cameraToggleBtn"),hint=$("cameraHint");
+      if(typeof Quagga==="undefined"){hint.style.display="block";hint.textContent="Escáner cargando. Prueba '📸 Foto al código'.";return;}
+      wrap.style.display="block";hint.style.display="block";
+      hint.textContent="Alinea las rayas sobre la línea roja (a unos 15-20 cm de distancia).";
+      btn.textContent="⏹️ Detener cámara";lastC="";sameC=0;
+
+      Quagga.init({
+        inputStream:{type:"LiveStream",target:$("reader"),constraints:{facingMode:"environment",width:{ideal:1280},height:{ideal:720}},area:{top:"22%",right:"8%",left:"8%",bottom:"22%"}},
+        locator:{patchSize:"medium",halfSample:true},numOfWorkers:0,frequency:10,decoder:{readers:READERS},locate:true
+      },err=>{
+        if(err){wrap.style.display="none";btn.textContent="📷 Abrir escáner de código de barras";hint.textContent="No se pudo abrir el vídeo. Usa '📸 Foto al código' o escribe los números.";return;}
+        Quagga.start();camOn=true;$("torchBtn").style.display="inline-flex";
+        try{const t=document.querySelector("#reader video")?.srcObject?.getVideoTracks()?.[0];if(t)t.applyConstraints({advanced:[{focusMode:"continuous"}]});}catch(e){}
+        if("BarcodeDetector" in window){
+          const det=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128"]});
+          timer=setInterval(async()=>{
+            const vid=document.querySelector("#reader video");
+            if(!camOn||!vid||vid.readyState<2)return;
+            try{const r=await det.detect(vid);if(r.length)hitBarcode(r[0].rawValue);}catch(e){}
+          },220);
+        }
+      });
+
+      Quagga.offDetected();
+      Quagga.onDetected(r=>{
+        const c=r?.codeResult?.code;if(!c)return;
+        if(c===lastC)sameC++;else{lastC=c;sameC=1;}
+        if(sameC>=2)hitBarcode(c);
       });
     }
 
-    async function loadAlerts(manual = false) {
-      const label = document.getElementById("lastSyncText");
-      if (manual) label.textContent = "Actualizando...";
-      try {
-        const res = await fetch(`./data/alerts.json?t=${Date.now()}`);
-        const data = await res.json();
-        FOOD_ALERTS = data.food_alerts || [];
-        MEDICAL_ALERTS = data.medical_alerts || [];
-        label.textContent = data.updated_label || "Reciente";
-      } catch (e) {
-        label.textContent = "Sin conexión";
+    function stopCamera(){
+      if(timer){clearInterval(timer);timer=null;}
+      if(typeof Quagga!=="undefined"&&camOn){try{Quagga.stop();}catch(e){}}
+      camOn=false;torch=false;$("scannerWrap").style.display="none";$("torchBtn").style.display="none";
+      $("torchBtn").textContent="🔦 Linterna";$("cameraToggleBtn").textContent="📷 Abrir escáner de código de barras";
+    }
+
+    async function toggleTorch(){
+      const t=document.querySelector("#reader video")?.srcObject?.getVideoTracks()?.[0];if(!t)return;
+      try{torch=!torch;await t.applyConstraints({advanced:[{torch}]});$("torchBtn").textContent=torch?"🔦 Apagar":"🔦 Linterna";}
+      catch(e){$("cameraHint").textContent="Tu móvil no permite encender la linterna desde el navegador.";}
+    }
+
+    function scanPhotoFile(inp){
+      const f=inp.files&&inp.files[0];if(!f)return;
+      if(camOn)stopCamera();
+      const hint=$("cameraHint");hint.style.display="block";hint.textContent="Analizando foto del código...";
+      const fr=new FileReader();
+      fr.onload=()=>{
+        Quagga.decodeSingle({src:fr.result,numOfWorkers:0,inputStream:{size:1280},decoder:{readers:READERS},locate:true},r=>{
+          if(r?.codeResult?.code){hint.textContent="Detectado: "+r.codeResult.code;hitBarcode(r.codeResult.code);}
+          else hint.textContent="No se distinguió bien en la foto. Enfoca más nítido o escribe los números.";
+        });
+      };
+      fr.readAsDataURL(f);inp.value="";
+    }
+
+    async function checkInput(){
+      const raw=$("barcodeInput").value.trim(),box=$("scanResult");if(!raw)return;
+      box.innerHTML=`<div class="card">🔍 Consultando producto y cruzando con alertas...</div>`;
+      let p={code:raw,name:raw,brand:"Búsqueda manual",image:"",emoji:"🔎"};
+      if(/^\d{8,14}$/.test(raw)){
+        try{
+          const d=await(await fetch(`https://world.openfoodfacts.org/api/v2/product/${raw}.json`)).json();
+          if(d.status===1&&d.product)p={code:raw,name:d.product.product_name_es||d.product.product_name||"Producto",brand:d.product.brands||"Sin marca",image:d.product.image_front_small_url||"",emoji:"📦"};
+          else p={code:raw,name:"Código no registrado en Open Food Facts",brand:"Busca también por nombre (ej: 'pimienta')",image:"",emoji:"❓"};
+        }catch(e){}
       }
-      renderHomeWidgets();
-      renderFoodList();
-      renderMedicalList();
-      renderPantry();
+      lastProd=p;renderScanResult(p,findMatches(p.name+" "+p.brand));
     }
 
-    function renderHomeWidgets() {
-      const activeList = FOOD_ALERTS.filter(a => a.status === "active");
-      document.getElementById("homeFoodCount").textContent = `${activeList.length} activas`;
-      document.getElementById("homeMedCount").textContent = `${MEDICAL_ALERTS.length} avisos`;
-      document.getElementById("pantryCount").textContent = getPantry().length;
-
-      const banner = document.getElementById("homeUrgentBanner");
-      banner.innerHTML = activeList.length > 0 ? `
-        <div class="urgent-banner" onclick="openAlertModal('${activeList[0].id}')">
-          <div class="urgent-icon">⚠️</div>
-          <div><h3>Última alerta alimentaria</h3><p>${activeList[0].title}</p></div>
-        </div>` : "";
-
-      const medBox = document.getElementById("homeLatestMedical");
-      if (MEDICAL_ALERTS.length > 0) {
-        const m = MEDICAL_ALERTS[0];
-        medBox.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <strong style="font-size:0.92rem;">Último aviso médico</strong>
-            <span class="tag ${m.badgeClass || 'tag-blue'}" style="margin:0;">${m.source}</span>
-          </div>
-          <p class="muted" style="margin:0 0 8px;"><strong>${m.title}:</strong> ${m.summary}</p>
-          <button class="btn btn-soft" style="padding:8px 12px; font-size:0.78rem;" onclick="goTo('medical')">Ver todas las alertas médicas →</button>`;
-      }
+    function findMatches(txt){
+      const q=txt.toLowerCase(),ws=q.split(/[\s,.;:()\-]+/).filter(w=>w.length>=4);
+      return FOOD.filter(a=>(a.keywords||[]).some(k=>q.includes(k.toLowerCase()))||ws.some(w=>a.title.toLowerCase().includes(w)));
     }
 
-    function goTo(viewName) {
-      if (viewName !== "scanner" && cameraRunning) stopCamera();
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById("view-" + viewName).classList.add("active");
-      document.querySelectorAll(".nav-item").forEach(btn => btn.classList.toggle("active", btn.dataset.nav === viewName));
-      if (viewName === "food") renderFoodList();
-      if (viewName === "medical") renderMedicalList();
-      if (viewName === "pantry") renderPantry();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function renderScanResult(p,ms){
+      const act=ms.find(m=>m.status==="active"),past=ms.find(m=>m.status==="past"),m=act||past;
+      let cls="status-ok",ttl="✅ Sin alertas relacionadas",msg="No constan alertas activas ni históricas para este producto.";
+      if(act){cls="status-danger";ttl=`🚨 ¡Posible alerta activa! (${ms.length})`;msg=act.title;}
+      else if(past){cls="status-warn";ttl="⚠️ Hubo una alerta en el pasado";msg=past.title;}
+      const thumb=p.image?`<img src="${p.image}" class="product-thumb"/>`:`<div class="product-thumb">${p.emoji}</div>`;
+      const lots=m?.affected_lots||[];
+      const lotBox=m?`<div class="lot-box"><div style="font-size:.82rem;font-weight:700;margin-bottom:6px;">🔎 Lotes:</div><div style="font-size:.78rem;color:var(--muted);margin-bottom:8px;">${lots.length?`Afectados: <strong>${lots.join(", ")}</strong>`:"Consulta los lotes en la ficha oficial."}</div>${lots.length?`<div class="input-group" style="margin-bottom:6px;"><input type="text" id="lotInput" placeholder="Tu lote..."/><button class="btn btn-primary" onclick="verifyLot('${m.id}')">Comprobar</button></div><div id="lotResult"></div>`:""}${m.url?`<a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Abrir ficha oficial →</a>`:""}</div>`:"";
+      $("scanResult").innerHTML=`<div class="status-box ${cls}"><div class="product-head">${thumb}<div><strong style="display:block;font-size:.98rem;">${p.name}</strong><span class="muted">${p.brand} · ${p.code}</span></div></div><div style="font-weight:700;margin-bottom:4px;">${ttl}</div><p style="margin:0;font-size:.85rem;">${msg}</p>${lotBox}<button class="btn btn-soft" style="width:100%;margin-top:12px;" onclick="saveToPantry()">⭐ Guardar en Nuestra Despensa</button></div>`;
     }
 
-    async function toggleCamera() {
-      const readerEl = document.getElementById("reader");
-      const btn = document.getElementById("cameraToggleBtn");
-      const hint = document.getElementById("cameraHint");
-
-      if (cameraRunning) { await stopCamera(); return; }
-      if (typeof Html5Qrcode === "undefined") {
-        hint.style.display = "block";
-        hint.textContent = "No se pudo cargar el escáner. Usa 'Foto al código' o búsqueda manual.";
-        return;
-      }
-
-      readerEl.style.display = "block";
-      hint.style.display = "block";
-      hint.textContent = "Separa el móvil unos 15-20 cm del código de barras en horizontal y con buena luz.";
-      btn.textContent = "⏹️ Detener cámara";
-
-      try {
-        html5Scanner = getScannerInstance();
-        await html5Scanner.start(
-          { facingMode: "environment" },
-          {
-            fps: 15,
-            qrbox: (w, h) => ({ width: Math.floor(w * 0.88), height: Math.floor(h * 0.5) }),
-            disableFlip: false
-          },
-          (decodedText) => {
-            if (navigator.vibrate) navigator.vibrate(100);
-            document.getElementById("barcodeInput").value = decodedText;
-            stopCamera();
-            checkInput();
-          },
-          () => {}
-        );
-        cameraRunning = true;
-        torchOn = false;
-        document.getElementById("torchBtn").style.display = "inline-flex";
-        // Mejorar enfoque continuo tras arrancar la cámara (iOS/Android)
-        setTimeout(() => {
-          if (cameraRunning && html5Scanner) {
-            try { html5Scanner.applyVideoConstraints({ focusMode: "continuous" }); } catch (e) {}
-          }
-        }, 1000);
-      } catch (err) {
-        readerEl.style.display = "none";
-        btn.textContent = "📷 Abrir cámara en directo";
-        hint.textContent = "No se pudo iniciar el vídeo. Prueba con '📸 Foto al código' o escribe los números.";
-      }
+    function verifyLot(id){
+      const a=FOOD.find(x=>x.id===id),v=$("lotInput").value.trim().toUpperCase();if(!v||!a)return;
+      $("lotResult").innerHTML=(a.affected_lots||[]).some(l=>l.toUpperCase()===v)?`<div class="tag tag-danger" style="margin-top:6px;">❌ LOTE AFECTADO: No consumir</div>`:`<div class="tag tag-ok" style="margin-top:6px;">✅ No coincide con los lotes listados (${v})</div>`;
     }
 
-    async function toggleTorch() {
-      if (!cameraRunning || !html5Scanner) return;
-      try {
-        torchOn = !torchOn;
-        await html5Scanner.applyVideoConstraints({ advanced: [{ torch: torchOn }] });
-        document.getElementById("torchBtn").textContent = torchOn ? "🔦 Apagar luz" : "🔦 Linterna";
-      } catch (e) {
-        document.getElementById("cameraHint").textContent = "Tu navegador no permite controlar la linterna desde la web.";
-      }
+    function setFoodFilter(f,el){filter=f;document.querySelectorAll("#view-food .chip").forEach(c=>c.classList.remove("active-filter"));el.classList.add("active-filter");renderFoodList();}
+
+    function renderFoodList(){
+      const q=($("foodSearch").value||"").toLowerCase();
+      const l=FOOD.filter(a=>(filter==="all"||a.status===filter)&&(!q||(a.title+" "+(a.reason||"")).toLowerCase().includes(q)));
+      $("foodList").innerHTML=l.length?l.map(a=>`<div class="card" style="cursor:pointer;" onclick="openAlertModal('${a.id}')"><span class="tag ${a.status==='active'?'tag-danger':'tag-warn'}">${a.status==='active'?'🔴 Activa':'🕒 Histórica'}</span><span class="tag tag-gray">${a.source}</span><h3 style="margin:6px 0;font-size:.96rem;">${a.title}</h3><p class="muted" style="margin:0 0 8px;">${a.reason||""}</p><div style="font-size:.78rem;font-weight:600;color:var(--primary);">Ver ficha y lotes →</div></div>`).join(""):`<div class="card muted">No hay alertas que coincidan.</div>`;
     }
 
-    async function scanPhotoFile(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      if (cameraRunning) await stopCamera();
-      const hint = document.getElementById("cameraHint");
-      hint.style.display = "block";
-      hint.textContent = "Analizando foto del código de barras...";
-      try {
-        const fileScanner = getScannerInstance();
-        const code = await fileScanner.scanFile(file, false);
-        hint.textContent = `Código detectado: ${code}`;
-        document.getElementById("barcodeInput").value = code;
-        checkInput();
-      } catch (err) {
-        hint.textContent = "No se distinguió el código en la foto. Acércate con buena luz e inténtalo de nuevo o escribe los números.";
-      }
-      input.value = "";
+    function renderMedicalList(){
+      $("medicalList").innerHTML=MED.length?MED.map(m=>`<div class="card"><span class="tag ${m.badgeClass||'tag-blue'}">${m.level}</span><span class="tag tag-gray">${m.region}</span><h3 style="margin:6px 0;font-size:.96rem;">${m.title}</h3><p class="muted" style="margin:0 0 8px;">${m.summary}</p><div style="display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--muted);"><span>${m.source} · ${m.updated}</span>${m.url?`<a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Leer →</a>`:""}</div></div>`).join(""):`<div class="card muted">Sin alertas médicas todavía.</div>`;
     }
 
-    async function stopCamera() {
-      if (html5Scanner && cameraRunning) {
-        try { await html5Scanner.stop(); } catch (e) {}
-      }
-      cameraRunning = false;
-      torchOn = false;
-      document.getElementById("reader").style.display = "none";
-      document.getElementById("torchBtn").style.display = "none";
-      document.getElementById("torchBtn").textContent = "🔦 Linterna";
-      document.getElementById("cameraToggleBtn").textContent = "📷 Abrir cámara en directo";
+    function openAlertModal(id){
+      const a=FOOD.find(x=>x.id===id);if(!a)return;
+      const lots=(a.affected_lots||[]).length?a.affected_lots.join(", "):"Ver detalle en la ficha oficial";
+      $("modalContent").innerHTML=`<span class="tag ${a.status==='active'?'tag-danger':'tag-warn'}">${a.status==='active'?'🔴 Alerta activa':'🕒 Alerta histórica'}</span><span class="tag tag-gray">${a.source}</span><h2 style="margin:8px 0 10px;font-size:1.12rem;">${a.title}</h2><p class="muted"><strong>Detalle:</strong> ${a.reason||""}</p><p class="muted"><strong>Lotes:</strong> ${lots}</p><div class="status-box ${a.status==='active'?'status-danger':'status-warn'}" style="margin-top:10px;"><strong>Recomendación:</strong> ${a.recommendation||"No consumir el producto afectado."}</div>${a.url?`<p style="margin-top:12px;"><a class="ext-link" href="${a.url}" target="_blank" rel="noopener">Abrir alerta oficial ↗</a></p>`:""}`;
+      $("alertModal").classList.add("open");
     }
 
-    async function checkInput() {
-      const raw = document.getElementById("barcodeInput").value.trim();
-      const resultBox = document.getElementById("scanResult");
-      if (!raw) return;
+    function closeModal(){$("alertModal").classList.remove("open");}
+    function getPantry(){return JSON.parse(localStorage.getItem("alertahogar_pantry")||"[]");}
 
-      resultBox.innerHTML = `<div class="card">🔍 Consultando producto y cruzando con alertas oficiales...</div>`;
-      const isDigits = /^\d{8,14}$/.test(raw);
-      let product = { code: raw, name: raw, brand: "Búsqueda manual", image: "", emoji: "🔎" };
-
-      if (isDigits) {
-        try {
-          const resp = await fetch(`https://world.openfoodfacts.org/api/v2/product/${raw}.json`);
-          const data = await resp.json();
-          if (data.status === 1 && data.product) {
-            product = {
-              code: raw,
-              name: data.product.product_name_es || data.product.product_name || "Producto registrado",
-              brand: data.product.brands || "Marca no especificada",
-              image: data.product.image_front_small_url || "",
-              emoji: "📦"
-            };
-          } else {
-            product = {
-              code: raw,
-              name: "Código no encontrado en Open Food Facts",
-              brand: "Prueba escribiendo el nombre del alimento (ej: 'pimienta')",
-              image: "", emoji: "❓"
-            };
-          }
-        } catch (e) {}
-      }
-
-      lastCheckedProduct = product;
-      renderScanResult(product, findMatchingAlerts(product.name + " " + product.brand));
+    function saveToPantry(){
+      if(!lastProd)return;const p=getPantry();
+      if(!p.some(x=>x.name===lastProd.name)){p.unshift(lastProd);localStorage.setItem("alertahogar_pantry",JSON.stringify(p));}
+      renderHome();alert("Guardado en Nuestra Despensa");
     }
 
-    function findMatchingAlerts(text) {
-      const q = text.toLowerCase();
-      const words = q.split(/[\s,.;:()\-]+/).filter(w => w.length >= 4);
-      return FOOD_ALERTS.filter(a =>
-        (a.keywords || []).some(k => q.includes(k.toLowerCase())) ||
-        words.some(w => a.title.toLowerCase().includes(w))
-      );
+    function removeFromPantry(i){const p=getPantry();p.splice(i,1);localStorage.setItem("alertahogar_pantry",JSON.stringify(p));renderHome();renderPantry();}
+
+    function renderPantry(){
+      const p=getPantry();
+      $("pantryList").innerHTML=p.length?p.map((x,i)=>{const act=findMatches(x.name+" "+x.brand).some(m=>m.status==="active");return `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><span class="tag ${act?'tag-danger':'tag-ok'}">${act?'⚠️ Alerta relacionada':'✅ Sin alertas'}</span><div style="font-weight:700;font-size:.95rem;">${x.name}</div><div class="muted" style="font-size:.78rem;">${x.brand}</div></div><button class="btn btn-soft" style="padding:8px 10px;" onclick="removeFromPantry(${i})">🗑️</button></div>`;}).join(""):`<div class="card muted">Todavía no has guardado productos.</div>`;
     }
 
-    function renderScanResult(product, matches) {
-      const box = document.getElementById("scanResult");
-      const activeMatch = matches.find(m => m.status === "active");
-      const pastMatch = matches.find(m => m.status === "past");
-      const mainAlert = activeMatch || pastMatch;
-
-      let statusClass = "status-ok", statusTitle = "✅ Sin alertas relacionadas";
-      let statusMsg = "No constan alertas activas ni históricas coincidentes con este producto.";
-
-      if (activeMatch) {
-        statusClass = "status-danger";
-        statusTitle = `🚨 ¡Posible alerta activa relacionada! (${matches.length})`;
-        statusMsg = activeMatch.title;
-      } else if (pastMatch) {
-        statusClass = "status-warn";
-        statusTitle = "⚠️ Hubo una alerta relacionada en el pasado";
-        statusMsg = pastMatch.title;
-      }
-
-      const thumbHtml = product.image
-        ? `<img src="${product.image}" class="product-thumb" alt="Producto" />`
-        : `<div class="product-thumb">${product.emoji}</div>`;
-
-      const lots = mainAlert && mainAlert.affected_lots ? mainAlert.affected_lots : [];
-      const lotSection = mainAlert ? `
-        <div class="lot-box">
-          <div style="font-size:0.82rem; font-weight:700; margin-bottom:6px;">🔎 Verificación de lote:</div>
-          <div style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">
-            ${lots.length ? `Lotes detectados: <strong>${lots.join(", ")}</strong>` : "Consulta los lotes exactos en la ficha oficial."}
-          </div>
-          ${lots.length ? `
-            <div class="input-group" style="margin-bottom:6px;">
-              <input type="text" id="lotInput" placeholder="Escribe tu lote..." />
-              <button class="btn btn-primary" onclick="verifyLot('${mainAlert.id}')">Comprobar</button>
-            </div><div id="lotResult"></div>` : ""}
-          ${mainAlert.url ? `<a class="ext-link" href="${mainAlert.url}" target="_blank" rel="noopener">Abrir ficha oficial →</a>` : ""}
-        </div>` : "";
-
-      box.innerHTML = `
-        <div class="status-box ${statusClass}">
-          <div class="product-head">${thumbHtml}
-            <div><strong style="display:block; font-size:0.98rem;">${product.name}</strong><span class="muted">${product.brand} · ${product.code}</span></div>
-          </div>
-          <div style="font-weight:700; font-size:0.96rem; margin-bottom:4px;">${statusTitle}</div>
-          <p style="margin:0; font-size:0.85rem; line-height:1.45;">${statusMsg}</p>
-          ${lotSection}
-          <button class="btn btn-soft" style="width:100%; margin-top:12px;" onclick="saveToPantry()">⭐ Guardar en Nuestra Despensa</button>
-        </div>`;
-    }
-
-    function verifyLot(alertId) {
-      const a = FOOD_ALERTS.find(x => x.id === alertId);
-      const val = document.getElementById("lotInput").value.trim().toUpperCase();
-      const out = document.getElementById("lotResult");
-      if (!val || !a) return;
-      const hit = (a.affected_lots || []).some(l => l.toUpperCase() === val);
-      out.innerHTML = hit
-        ? `<div class="tag tag-danger" style="margin-top:6px;">❌ LOTE AFECTADO: No consumir este envase</div>`
-        : `<div class="tag tag-ok" style="margin-top:6px;">✅ No coincide con los lotes listados (${val})</div>`;
-    }
-
-    function setFoodFilter(filter, el) {
-      currentFoodFilter = filter;
-      document.querySelectorAll("#view-food .chip").forEach(c => c.classList.remove("active-filter"));
-      el.classList.add("active-filter");
-      renderFoodList();
-    }
-
-    function renderFoodList() {
-      const q = (document.getElementById("foodSearch").value || "").toLowerCase();
-      const list = FOOD_ALERTS.filter(a =>
-        (currentFoodFilter === "all" || a.status === currentFoodFilter) &&
-        (!q || (a.title + " " + (a.reason || "")).toLowerCase().includes(q))
-      );
-      const container = document.getElementById("foodList");
-      container.innerHTML = list.length ? list.map(a => `
-        <div class="card" style="cursor:pointer;" onclick="openAlertModal('${a.id}')">
-          <span class="tag ${a.status === 'active' ? 'tag-danger' : 'tag-warn'}">${a.status === 'active' ? '🔴 Activa' : '🕒 Histórica'}</span>
-          <span class="tag tag-gray">${a.source}</span>
-          <h3 style="margin:6px 0 6px; font-size:0.96rem;">${a.title}</h3>
-          <p class="muted" style="margin:0 0 8px;">${a.reason || ""}</p>
-          <div style="font-size:0.78rem; font-weight:600; color:var(--primary);">Ver ficha y lotes →</div>
-        </div>`).join("") : `<div class="card muted">No hay alertas que coincidan con tu búsqueda.</div>`;
-    }
-
-    function renderMedicalList() {
-      const container = document.getElementById("medicalList");
-      container.innerHTML = MEDICAL_ALERTS.length ? MEDICAL_ALERTS.map(m => `
-        <div class="card">
-          <span class="tag ${m.badgeClass || 'tag-blue'}">${m.level}</span>
-          <span class="tag tag-gray">${m.region}</span>
-          <h3 style="margin:6px 0 6px; font-size:0.96rem;">${m.title}</h3>
-          <p class="muted" style="margin:0 0 8px;">${m.summary}</p>
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; color:var(--muted);">
-            <span>${m.source} · ${m.updated}</span>
-            ${m.url ? `<a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Leer →</a>` : ""}
-          </div>
-        </div>`).join("") : `<div class="card muted">Sin alertas médicas registradas todavía.</div>`;
-    }
-
-    function openAlertModal(id) {
-      const a = FOOD_ALERTS.find(x => x.id === id);
-      if (!a) return;
-      const lots = (a.affected_lots || []).length ? a.affected_lots.join(", ") : "Ver detalle en la ficha oficial";
-      document.getElementById("modalContent").innerHTML = `
-        <span class="tag ${a.status === 'active' ? 'tag-danger' : 'tag-warn'}">${a.status === 'active' ? '🔴 Alerta activa' : '🕒 Alerta histórica'}</span>
-        <span class="tag tag-gray">${a.source}</span>
-        <h2 style="margin:8px 0 10px; font-size:1.12rem;">${a.title}</h2>
-        <p class="muted"><strong>Detalle:</strong> ${a.reason || ""}</p>
-        <p class="muted"><strong>Lotes:</strong> ${lots}</p>
-        <div class="status-box ${a.status === 'active' ? 'status-danger' : 'status-warn'}" style="margin-top:10px;">
-          <strong>Recomendación:</strong> ${a.recommendation || "No consumir el producto afectado."}
-        </div>
-        ${a.url ? `<p style="margin-top:12px;"><a class="ext-link" href="${a.url}" target="_blank" rel="noopener">Abrir alerta oficial completa ↗</a></p>` : ""}
-      `;
-      document.getElementById("alertModal").classList.add("open");
-    }
-
-    function closeModal() { document.getElementById("alertModal").classList.remove("open"); }
-    function getPantry() { return JSON.parse(localStorage.getItem("alertahogar_pantry") || "[]"); }
-
-    function saveToPantry() {
-      if (!lastCheckedProduct) return;
-      const pantry = getPantry();
-      if (!pantry.some(p => p.name === lastCheckedProduct.name)) {
-        pantry.unshift(lastCheckedProduct);
-        localStorage.setItem("alertahogar_pantry", JSON.stringify(pantry));
-      }
-      renderHomeWidgets();
-      alert("Guardado en Nuestra Despensa");
-    }
-
-    function removeFromPantry(index) {
-      const pantry = getPantry();
-      pantry.splice(index, 1);
-      localStorage.setItem("alertahogar_pantry", JSON.stringify(pantry));
-      renderHomeWidgets();
-      renderPantry();
-    }
-
-    function renderPantry() {
-      const pantry = getPantry();
-      const box = document.getElementById("pantryList");
-      box.innerHTML = pantry.length ? pantry.map((p, idx) => {
-        const hasActive = findMatchingAlerts(p.name + " " + p.brand).some(m => m.status === "active");
-        return `
-          <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-            <div>
-              <span class="tag ${hasActive ? 'tag-danger' : 'tag-ok'}">${hasActive ? '⚠️ Alerta relacionada' : '✅ Sin alertas'}</span>
-              <div style="font-weight:700; font-size:0.95rem;">${p.name}</div>
-              <div class="muted" style="font-size:0.78rem;">${p.brand}</div>
-            </div>
-            <button class="btn btn-soft" style="padding:8px 10px;" onclick="removeFromPantry(${idx})">🗑️</button>
-          </div>`;
-      }).join("") : `<div class="card muted">Todavía no has guardado productos. Busca o escanea uno y pulsa <strong>"Guardar en Nuestra Despensa"</strong>.</div>`;
-    }
-
-    initAppIcons();
-    loadAlerts();
+    initIcons();loadAlerts();
   </script>
 </body>
 </html>
