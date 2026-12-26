@@ -1,148 +1,512 @@
 {
-  "updated_at": "2026-12-26T12:41:39.614280+00:00",
-  "updated_label": "26/12/2026 · 13:41",
+  "updated_at": "2026-12-26T14:26:32.562743+00:00",
+  "updated_label": "26/12/2026 · 15:26",
   "food_alerts": [
     {
-      "id": "aesan-d15031a4c7",
+      "id": "aesan-6957fea8ae",
       "status": "active",
-      "title": "Control oficial y Red de Alertas alimentarias",
+      "title": "Ampliación de información sobre la alerta por posible presencia de semillas de Abrus precatorius, altamente tóxicas, en aceite picante procedente de España (Ref. ES2026/753)",
       "keywords": [
-        "abiertos",
-        "agencia",
-        "alertas",
-        "alimentarias",
-        "arrow",
-        "control",
-        "datos",
-        "española",
-        "esta",
-        "first",
-        "forward",
-        "nutrición",
-        "oficial",
-        "ofrece",
-        "page",
-        "red",
-        "resu",
-        "sección",
-        "seguridad"
+        "aceite picante",
+        "pimienta rosa",
+        "aceite",
+        "picante",
+        "afectada",
+        "oliva",
+        "virgen",
+        "extra",
+        "pican",
+        "doña",
+        "tomasa",
+        "aspecto",
+        "cap",
+        "urdet"
       ],
+      "barcodes": [],
       "brands": [
-        "Ver ficha oficial AESAN"
+        "afectada: aceite de oliva virgen extra “pican",
+        "Doña Tomasa",
+        "DOÑA TOMASA Aspecto del producto: Envase de c",
+        "CAP D'URDET Aspecto del producto: Envase de c"
       ],
-      "reason": "first_page Agencia Española de Seguridad Alimentaria y Nutrición arrow_forward Datos abiertos arrow_forward Control oficial y Red de Alertas Alimentarias Control oficial y Red de Alertas Alimentarias Esta sección ofrece los datos abiertos de los resultados de ...",
-      "affected_lots": [],
-      "recommendation": "Comprobar producto y lote en la ficha oficial. No consumir si coincide.",
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) amplía la información relativa a la alerta por presencia de semillas de Abrus precatorius , altamente tóxicas, en aceite picante procedente de España (Ref. ES2026/753) Se incluye en la alerta una nueva marca afectada: aceite de oliva v...",
+      "affected_lots": [
+        "Q0929A",
+        "Q1123A",
+        "250",
+        "Q0721A",
+        "Q0723A",
+        "Q0807A",
+        "Q0901A",
+        "Q0921A",
+        "Q1008A",
+        "Q1021A",
+        "Q1116A"
+      ],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
       "source": "AESAN (España)",
       "date": "2026-12-26",
-      "url": "https://www.aesan.gob.es/datos-abiertos/control-oficial-y-red-alertas"
+      "url": "https://www.aesan.gob.es/alertas/2026_97_amp"
     },
     {
-      "id": "aesan-9f927f3d42",
+      "id": "aesan-89c7f77508",
       "status": "active",
-      "title": "Laboratorio de Biotoxinas Marinas",
+      "title": "Alerta por posible presencia de semillas de Abrus precatorius, altamente tóxicas, en aceite picante procedente de España (Ref. ES2026/753)",
       "keywords": [
-        "agencia",
-        "arrow",
-        "attached",
-        "biotoxinas",
-        "biotoxins",
-        "española",
-        "first",
-        "forward",
-        "general",
-        "laboratories",
-        "laboratorio",
-        "laboratory",
-        "marinas",
-        "marine",
-        "nutrición",
-        "page",
-        "seguridad",
-        "through"
+        "aceite picante",
+        "pimienta rosa",
+        "aceite",
+        "picante",
+        "cap",
+        "urdet",
+        "aspecto"
       ],
+      "barcodes": [],
       "brands": [
-        "Ver ficha oficial AESAN"
+        "CAP D'URDET",
+        "CAP D'URDET Aspecto del producto: Envase de c"
       ],
-      "reason": "first_page Agencia Española de Seguridad Alimentaria y Nutrición arrow_forward Laboratories arrow_forward Laboratory for Marine Biotoxins Laboratory for Marine Biotoxins The marine biotoxins laboratory, attached to the AESAN OA, through the General Subdirector...",
-      "affected_lots": [],
-      "recommendation": "Comprobar producto y lote en la ficha oficial. No consumir si coincide.",
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) ha sido informada por la Comunidad Autónoma de Cataluña, a través del Sistema Coordinado de Intercambio Rápido de Información (SCIRI), de la posible presencia de semillas de Abrus precatorius, altamente tóxicas, en acete picante de la ...",
+      "affected_lots": [
+        "Q0721A",
+        "Q0723A",
+        "Q0807A",
+        "Q0901A",
+        "Q0921A",
+        "Q0929A",
+        "Q1008A",
+        "Q1021A",
+        "Q1116A",
+        "Q1123A"
+      ],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
       "source": "AESAN (España)",
       "date": "2026-12-26",
-      "url": "https://www.aesan.gob.es/en/laboratorios/eurlmb"
+      "url": "https://www.aesan.gob.es/alertas/2026_97"
     },
     {
-      "id": "aesan-4c0758f84c",
+      "id": "aesan-89c7f77508",
       "status": "active",
-      "title": "Buscador de alertas alimentarias",
+      "title": "Alerta por posible presencia de semillas de Abrus precatorius, altamente tóxicas, en pimienta rosa, pimienta multicolor y pimientas exóticas procedentes de Brasil (Ref. ES2026/747)",
       "keywords": [
-        "agencia",
-        "alertas",
-        "alimentarias",
-        "arrow",
-        "buscador",
-        "cookie",
-        "error",
-        "española",
-        "forward",
-        "galleta",
-        "galletas",
-        "interés",
-        "nutrición",
-        "outline",
-        "población",
-        "red",
-        "seguridad",
-        "toda"
+        "pimienta multicolor",
+        "pimienta rosa",
+        "pimienta",
+        "rosa",
+        "multicolor",
+        "pimientas",
+        "exóticas",
+        "don",
+        "sabor",
+        "formato",
+        "hostelería",
+        "fuensantica",
+        "dcdab",
+        "claramunt",
+        "gran",
+        "selección",
+        "escudero",
+        "ibifood",
+        "kimon",
+        "flor"
       ],
+      "barcodes": [],
       "brands": [
-        "Ver ficha oficial AESAN"
+        "DON SABOR Formato Hostelería",
+        "FUENSANTICA Formato Hostelería",
+        "DCDAB Formato Hostelería",
+        "CLARAMUNT Formato Gran selección",
+        "ESCUDERO Formato Gran selección",
+        "IBIFOOD Formato Hostelería",
+        "KIMON Formato Hostelería",
+        "LA FLOR DE ESPAÑA Formato Gran selección"
       ],
-      "reason": "Agencia Española de Seguridad Alimentaria y Nutrición arrow_forward Red de alerta alimentaria arrow_forward Buscador de alertas alimentarias Buscador de alertas alimentarias error_outline Alertas alimentarias de interés para toda la población cookie Alertas al...",
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) ha sido informada por la Comunidad Autónoma de Murcia, a través del Sistema Coordinado de Intercambio Rápido de Información (SCIRI), de la posible presencia de semillas de Abrus precatorius, altamente tóxicas, en pimienta rosa, pimient...",
       "affected_lots": [],
-      "recommendation": "Comprobar producto y lote en la ficha oficial. No consumir si coincide.",
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
       "source": "AESAN (España)",
       "date": "2026-12-26",
-      "url": "https://www.aesan.gob.es/alertas/buscador-alertas"
+      "url": "https://www.aesan.gob.es/alertas/2026_96"
     },
     {
-      "id": "aesan-74371a0de9",
+      "id": "aesan-1ddc2c8fe1",
       "status": "active",
-      "title": "Red de alerta alimentaria",
+      "title": "Ampliación de información sobre la alerta por presencia de semillas de Abrus precatorius, altamente tóxicas, en pimienta rosa y mezcla de pimientas procedentes de Brasil (Ref. ES2026/747)",
       "keywords": [
-        "agencia",
-        "alertas",
-        "alimentarias",
-        "ampliación",
-        "arrow",
-        "buscar",
-        "diciembre",
-        "error",
-        "española",
-        "first",
-        "forward",
-        "información",
-        "nutrición",
-        "outline",
-        "page",
-        "red",
-        "search",
-        "seguridad",
-        "últimas"
+        "pimienta multicolor",
+        "pimienta rosa",
+        "pimienta",
+        "rosa",
+        "pimientas",
+        "onena",
+        "multicol",
+        "club",
+        "gourmet",
+        "pimient",
+        "regional",
+        "ros",
+        "corte",
+        "inglés",
+        "especies",
+        "teixidor",
+        "pebr",
+        "gurmalia",
+        "gml",
+        "pebre"
       ],
+      "barcodes": [],
+      "brands": [
+        "onena y pimienta rosa de las marcas Onena, Cl",
+        "Onena y Pimienta rosa de las marcas: Onena, C",
+        "Onena Nombre del producto : Pimienta multicol",
+        "Club del Gourmet Nombre del producto: pimient",
+        "Regional Co Nombre del producto: Pimienta ros",
+        "El Corte Inglés Nombre del producto : Pimient",
+        "Especies Teixidor • Nombre del producto: Pebr",
+        "Gurmalia • Nombre del producto: GML pebre ros"
+      ],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) amplía la información relativa a la alerta por presencia de semillas de Abrus precatorius , altamente tóxicas, en pimienta rosa y mezcla de pimientas procedentes de Brasil (Ref. ES2026/747). Se incluyen en la alerta nuevos productos: p...",
+      "affected_lots": [
+        "13102026",
+        "2029",
+        "251201",
+        "6220401",
+        "6270501",
+        "8433329137287",
+        "6150601",
+        "(075)",
+        "6011201",
+        "/075)",
+        "8436549300752",
+        "6201001"
+      ],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
+      "source": "AESAN (España)",
+      "date": "2026-12-26",
+      "url": "https://www.aesan.gob.es/alertas/2026_94_amp2"
+    },
+    {
+      "id": "aesan-4a34ee0b88",
+      "status": "active",
+      "title": "Alerta por presencia de semillas de Abrus precatorius en sazonadores de pimienta procedentes de España (Ref. ES2026/756)",
+      "keywords": [
+        "pimienta rosa",
+        "sazonadores",
+        "pimienta",
+        "fechas",
+        "caducidad",
+        "bonpreu",
+        "cinc",
+        "pebres",
+        "gra",
+        "número",
+        "fecha",
+        "consumo",
+        "pre",
+        "aspecto",
+        "moli",
+        "carrefour",
+        "molinillo",
+        "dani",
+        "cinco",
+        "pimientas"
+      ],
+      "barcodes": [],
+      "brands": [
+        "y fechas de caducidad",
+        "y lotes",
+        "BONPREU Nombre del producto: Cinc pebres gra",
+        "BONPREU Número de lote y fecha de consumo pre",
+        "BONPREU Aspecto del producto: Envase con moli",
+        "CARREFOUR Nombre del producto: Molinillo 5 pi",
+        "CARREFOUR Aspecto del producto Número de lote",
+        "DANI Nombre del producto: Cinco pimientas Nom"
+      ],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) ha sido informada por la Comunidad Autónoma de Cataluña, a través del Sistema Coordinado de Intercambio Rápido de Información (SCIRI), de la presencia de semillas de Abrus precatorius en sazonadores que contienen pimienta rosa de varia...",
+      "affected_lots": [],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
+      "source": "AESAN (España)",
+      "date": "2026-12-26",
+      "url": "https://www.aesan.gob.es/alertas/2026_95"
+    },
+    {
+      "id": "aesan-74aa077f4a",
+      "status": "active",
+      "title": "Alerta por sospecha de semillas de Abrus precatorius, altamente tóxicas, en pollo 5 pimientas procedente de España (Ref. ES2026/747).",
+      "keywords": [
+        "pollo",
+        "pimientas"
+      ],
+      "barcodes": [],
       "brands": [
         "Ver ficha oficial AESAN"
       ],
-      "reason": "first_page Agencia Española de Seguridad Alimentaria y Nutrición arrow_forward Red de alerta alimentaria Red de alerta alimentaria Últimas alertas alimentarias Buscar search error_outline 25 Diciembre 2026 Ampliación de información sobre la alerta por posible ...",
-      "affected_lots": [],
-      "recommendation": "Comprobar producto y lote en la ficha oficial. No consumir si coincide.",
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) ha sido informada por la Comunidad Autónoma de Aragón, a través del Sistema Coordinado de Intercambio Rápido de Información (SCIRI), de la sospecha de semillas de Abrus precatorius, altamente tóxicas en pollo a las 5 Pimientas. Se reco...",
+      "affected_lots": [
+        "L26349",
+        "8436611291827",
+        "330"
+      ],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
       "source": "AESAN (España)",
       "date": "2026-12-26",
-      "url": "https://www.aesan.gob.es/alertas/"
+      "url": "https://www.aesan.gob.es/alertas/2026_91"
+    },
+    {
+      "id": "aesan-df17a03f32",
+      "status": "active",
+      "title": "Advertencia para personas con alergia a la mostaza: presencia de mostaza en noodles procedentes de Australia (Ref.ES2026/716)",
+      "keywords": [
+        "noodles",
+        "hakubaku"
+      ],
+      "barcodes": [],
+      "brands": [
+        "Hakubaku"
+      ],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) ADVIERTE A LAS PERSONAS CON ALERGIA A LA MOSTAZA de la comercialización del producto Organic Soba Noodles con presencia de mostaza no incluida en el etiquetado. Como medida de precaución, se recomienda a aquellas PERSONAS CON ALERGIA A...",
+      "affected_lots": [],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
+      "source": "AESAN (España)",
+      "date": "2026-12-26",
+      "url": "https://www.aesan.gob.es/alertas/2026_89"
+    },
+    {
+      "id": "aesan-0a1b901203",
+      "status": "active",
+      "title": "Advertencia para personas con alergia a la soja y/o el cachuete e intolerancia a los sulfitos: Presencia de soja, cacahuete y/o sulfitos en helados procedentes de España (Ref.ES2026/710)",
+      "keywords": [
+        "helados",
+        "quindianita",
+        "soja",
+        "cacahue"
+      ],
+      "barcodes": [],
+      "brands": [
+        "LA QUINDIANITA con presencia de soja, cacahue",
+        "La Quindianita"
+      ],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) ADVIERTE A LAS PERSONAS CON ALERGIA A LA SOJA Y/O EL CACAHUETE E INTOLERANCIA A LOS SULFITOS de la comercialización de helados de la marca LA QUINDIANITA con presencia de soja, cacahuetes y/o sulfitos no incluidos en el etiquetado. Com...",
+      "affected_lots": [],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
+      "source": "AESAN (España)",
+      "date": "2026-12-26",
+      "url": "https://www.aesan.gob.es/alertas/2026_84"
+    },
+    {
+      "id": "aesan-ff16138a9c",
+      "status": "active",
+      "title": "Retirada de la alerta por presencia de sulfitos no declarados en el etiquetado de gamba blanca congelada procedente de Senegal (Ref. ES2026/681)",
+      "keywords": [
+        "etiquetado",
+        "gamba",
+        "blanca",
+        "congelada",
+        "oceanpescados"
+      ],
+      "barcodes": [],
+      "brands": [
+        "OCEANPESCADOS S",
+        "Oceanpescados S"
+      ],
+      "reason": "Por ello, se ha procedido a retirar la alerta y a comunicarlo a través del del Sistema Coordinado de Intercambio Rápido de Información (SCIRI), para conocimiento de todos los puntos de contacto. Volver a todos",
+      "affected_lots": [],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
+      "source": "AESAN (España)",
+      "date": "2026-12-26",
+      "url": "https://www.aesan.gob.es/alertas/2026_83"
+    },
+    {
+      "id": "aesan-6ef39e0d5d",
+      "status": "active",
+      "title": "Advertencia para personas con alergia al huevo: Presencia de huevo no declarado en preparación de surimi con gambas procedente de España. (Ref. ES2026/655)",
+      "keywords": [
+        "preparación",
+        "surimi",
+        "gambas",
+        "dia",
+        "mari",
+        "marinera",
+        "huevo",
+        "comercial",
+        "aspecto",
+        "prod"
+      ],
+      "barcodes": [],
+      "brands": [
+        "DIA Mari Marinera con presencia de huevo no i",
+        "DIA Mari Marinera",
+        "comercial: DIA Mari Marinera Aspecto del prod"
+      ],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) ADVIERTE A LAS PERSONAS CON ALERGIA AL HUEVO de la comercialización del producto MeloDIA marinera con gambas al ajillo de la marca DIA Mari Marinera con presencia de huevo no incluido en el etiquetado. Como medida de precaución, se rec...",
+      "affected_lots": [
+        "L260566GGO",
+        "30/11/2027"
+      ],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
+      "source": "AESAN (España)",
+      "date": "2026-12-26",
+      "url": "https://www.aesan.gob.es/alertas/2026_77"
+    },
+    {
+      "id": "aesan-4f25976369",
+      "status": "active",
+      "title": "Advertencia para personas con alergia al cacahuete: Presencia de cacahuete no declarado en uno de los campos del etiquetado en helado procedente de España (Ref. ES2026/575)",
+      "keywords": [
+        "campos",
+        "etiquetado",
+        "helado"
+      ],
+      "barcodes": [],
+      "brands": [
+        "Ver ficha oficial AESAN"
+      ],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) ADVIERTE A LAS PERSONAS CON ALERGIA AL CACAHUETE de la comercialización de helado sabor plátano y brownie con presencia de cacahuete no incluido en uno de los campos del etiquetado. Como medida de precaución, se recomienda a aquellas P...",
+      "affected_lots": [
+        "L-6224",
+        "12/08/2028",
+        "300"
+      ],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
+      "source": "AESAN (España)",
+      "date": "2026-12-26",
+      "url": "https://www.aesan.gob.es/alertas/2026_68"
+    },
+    {
+      "id": "aesan-69d197ad0d",
+      "status": "active",
+      "title": "Alerta por presencia de sildenafilo en complemento alimenticio procedente de Perú (Ref. ES2026/654)",
+      "keywords": [
+        "complemento",
+        "alimenticio"
+      ],
+      "barcodes": [],
+      "brands": [
+        "Ver ficha oficial AESAN"
+      ],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) informa de la retirada de “Enerup Premium”, comercializado como complemento alimenticio por presencia de sildenafilo no declarado en el etiquetado, y que puede producir reacciones adversas de diversa gravedad. Se recomienda a las perso...",
+      "affected_lots": [],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
+      "source": "AESAN (España)",
+      "date": "2026-12-26",
+      "url": "https://www.aesan.gob.es/alertas/2026_78"
+    },
+    {
+      "id": "aesan-fa5fdaa6bf",
+      "status": "active",
+      "title": "Alerta por presencia de sildenafilo en complementos alimenticios de origen desconocido (Ref.ES2026/606)",
+      "keywords": [
+        "complementos",
+        "alimenticios",
+        "origen",
+        "desconocido"
+      ],
+      "barcodes": [],
+      "brands": [
+        "Ver ficha oficial AESAN"
+      ],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) informa de la retirada de los productos Etumax Royal Honey, Miel Soudan VIP, Epimedyumlu Macum y Organic Honey, comercializados como complementos alimenticios, por presencia de sildenafilo no declarado en el etiquetado, y que puede pro...",
+      "affected_lots": [],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
+      "source": "AESAN (España)",
+      "date": "2026-12-26",
+      "url": "https://www.aesan.gob.es/alertas/2026_71"
+    },
+    {
+      "id": "aesan-2060dbd366",
+      "status": "active",
+      "title": "Alerta por presencia de sildenafilo en complemento alimenticio (Ref. ES2026/604)",
+      "keywords": [
+        "complemento",
+        "alimenticio"
+      ],
+      "barcodes": [],
+      "brands": [
+        "Ver ficha oficial AESAN"
+      ],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) informa de la retirada de “El toro”, comercializado como complemento alimenticio, por presencia de sildenafilo no declarado en el etiquetado, y que puede producir reacciones adversas de diversa gravedad. Se recomienda a las personas qu...",
+      "affected_lots": [],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
+      "source": "AESAN (España)",
+      "date": "2026-12-26",
+      "url": "https://www.aesan.gob.es/alertas/2026_70"
+    },
+    {
+      "id": "aesan-f33adca5a0",
+      "status": "active",
+      "title": "Alerta por elevado contenido de melatonina en complemento alimenticio procedente de Estados Unidos. (Ref. ES2026/543)",
+      "keywords": [
+        "complemento",
+        "alimenticio",
+        "haya",
+        "labs",
+        "elevado",
+        "contenido",
+        "melatonin",
+        "que",
+        "puede",
+        "producir",
+        "reacciones",
+        "adve",
+        "aspecto",
+        "frasco"
+      ],
+      "barcodes": [
+        "858047007021"
+      ],
+      "brands": [
+        "Haya Labs, por elevado contenido de melatonin",
+        "Haya Labs, que puede producir reacciones adve",
+        "Haya Labs Aspecto del producto: Frasco con 60"
+      ],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) informa de la retirada del complemento alimenticio “Melatonin Time Release”, de la marca Haya Labs, por elevado contenido de melatonina, que puede producir reaciones adversas de diversa gravedad. Se recomienda a las personas que tengan...",
+      "affected_lots": [],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
+      "source": "AESAN (España)",
+      "date": "2026-12-26",
+      "url": "https://www.aesan.gob.es/alertas/2026_67"
+    },
+    {
+      "id": "aesan-76a8a2edab",
+      "status": "active",
+      "title": "Alerta por presencia de sibutramina en complementos alimenticios (Ref. ES2026/535)",
+      "keywords": [
+        "complementos",
+        "alimenticios"
+      ],
+      "barcodes": [],
+      "brands": [
+        "Ver ficha oficial AESAN"
+      ],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) informa de la retirada de los productos Slim U, Slim U Pro, P57 Hoodia, Bikini Siluet Perfect, Slim 24, 14 Día, Fatzorb, AB Slim, Get Lean, Slimina, Burn and Slim, Body Slim, Black Panther, Aphrodite Thermoslim Coffe, Aphrodite Plus, A...",
+      "affected_lots": [],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
+      "source": "AESAN (España)",
+      "date": "2026-12-26",
+      "url": "https://www.aesan.gob.es/alertas/2026_66"
+    },
+    {
+      "id": "aesan-2d2d2e3c31",
+      "status": "active",
+      "title": "Alerta por presencia de sildenafilo y tadalafilo en complemento alimenticio procedente de Turquía. (Ref.ES2026/370)",
+      "keywords": [
+        "complemento",
+        "alimenticio"
+      ],
+      "barcodes": [],
+      "brands": [
+        "Ver ficha oficial AESAN"
+      ],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) informa de la retirada del producto ERKEXIN comercializado como complemento alimenticio por presencia de sildenafilo y tadalafilo no declarados en el etiquetado, y que puede producir reacciones adversas de diversa gravedad. Se recomien...",
+      "affected_lots": [],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
+      "source": "AESAN (España)",
+      "date": "2026-12-26",
+      "url": "https://www.aesan.gob.es/alertas/2026_50"
     },
     {
       "id": "aesan-be90f5766f",
-      "status": "active",
+      "status": "past",
       "title": "error_outline 25 Diciembre 2026 Ampliación de información sobre la alerta por posible presencia de semillas de Abrus precatorius, altamente tóxicas, en aceite picante procedente de",
       "keywords": [
         "abrus",
@@ -183,49 +547,7 @@
     },
     {
       "id": "aesan-c909fd1765",
-      "status": "active",
-      "title": "error_outline 23 Diciembre 2026 Alerta por posible presencia de semillas de Abrus precatorius, altamente tóxicas, en aceite picante procedente de España (Ref. ES2026/753) Ver más",
-      "keywords": [
-        "abrus",
-        "aceite",
-        "alertas",
-        "alimentarias",
-        "altamente",
-        "arrow",
-        "atrás",
-        "back",
-        "calendar",
-        "diciembre",
-        "error",
-        "españa",
-        "interés",
-        "más",
-        "outline",
-        "picante",
-        "precatorius",
-        "semillas",
-        "share",
-        "toda",
-        "today",
-        "tóxicas",
-        "ver",
-        "volver"
-      ],
-      "brands": [
-        "Ver ficha oficial AESAN"
-      ],
-      "reason": "share arrow_back Volver atrás Alerta por posible presencia de semillas de Abrus precatorius, altamente tóxicas, en aceite picante procedente de España (Ref. ES2026/753) calendar_today 23/12/2026 error_outline Alertas alimentarias de interés para toda la poblac...",
-      "affected_lots": [
-        "Q0721A"
-      ],
-      "recommendation": "Comprobar producto y lote en la ficha oficial. No consumir si coincide.",
-      "source": "AESAN (España)",
-      "date": "2026-12-26",
-      "url": "https://www.aesan.gob.es/alertas/2026_97"
-    },
-    {
-      "id": "aesan-c909fd1765",
-      "status": "active",
+      "status": "past",
       "title": "error_outline 23 Diciembre 2026 Alerta por posible presencia de semillas de Abrus precatorius, altamente tóxicas, en pimienta rosa, pimienta multicolor y pimientas exóticas procede",
       "keywords": [
         "abrus",
@@ -276,7 +598,7 @@
     },
     {
       "id": "aesan-9e6ffabf30",
-      "status": "active",
+      "status": "past",
       "title": "error_outline 22 Diciembre 2026 Ampliación de información sobre la alerta por presencia de semillas de Abrus precatorius, altamente tóxicas, en pimienta rosa y mezcla de pimientas ",
       "keywords": [
         "abrus",
@@ -328,7 +650,7 @@
     },
     {
       "id": "aesan-dd4ab8c2d0",
-      "status": "active",
+      "status": "past",
       "title": "error_outline 21 Diciembre 2026 Alerta por presencia de semillas de Abrus precatorius en sazonadores de pimienta procedentes de España (Ref. ES2026/756) Ver más",
       "keywords": [
         "abrus",
@@ -368,7 +690,7 @@
     },
     {
       "id": "aesan-1847d156d6",
-      "status": "active",
+      "status": "past",
       "title": "error_outline 18 Diciembre 2026 Alerta por sospecha de semillas de Abrus precatorius, altamente tóxicas, en pollo 5 pimientas procedente de España (Ref. ES2026/747). Ver más",
       "keywords": [
         "abrus",
@@ -413,7 +735,7 @@
     },
     {
       "id": "aesan-5d38c8ca86",
-      "status": "active",
+      "status": "past",
       "title": "cookie 27 Noviembre 2026 Advertencia para personas con alergia a la mostaza: presencia de mostaza en noodles procedentes de Australia (Ref.ES2026/716) Ver más",
       "keywords": [
         "advertencia",
@@ -453,7 +775,7 @@
     },
     {
       "id": "aesan-149930748f",
-      "status": "active",
+      "status": "past",
       "title": "cookie 20 Noviembre 2026 Advertencia para personas con alergia a la soja y/o el cachuete e intolerancia a los sulfitos: Presencia de soja, cacahuete y/o sulfitos en helados procede",
       "keywords": [
         "advertencia",
@@ -495,7 +817,7 @@
     },
     {
       "id": "aesan-63a24dde76",
-      "status": "active",
+      "status": "past",
       "title": "cookie 13 Noviembre 2026 Retirada de la alerta por presencia de sulfitos no declarados en el etiquetado de gamba blanca congelada procedente de Senegal (Ref. ES2026/681) Ver más",
       "keywords": [
         "ale",
@@ -539,7 +861,7 @@
     },
     {
       "id": "aesan-76f31ad32f",
-      "status": "active",
+      "status": "past",
       "title": "cookie 28 Octubre 2026 Advertencia para personas con alergia al huevo: Presencia de huevo no declarado en preparación de surimi con gambas procedente de España. (Ref. ES2026/655) V",
       "keywords": [
         "advertencia",
@@ -589,7 +911,7 @@
     },
     {
       "id": "aesan-1fc64a4686",
-      "status": "active",
+      "status": "past",
       "title": "cookie 05 Octubre 2026 Advertencia por presencia de gluten: presencia de gluten en tostadas de trigo sarraceno procedentes de España (Ref ES2026/597) Ver más",
       "keywords": [
         "advertencia",
@@ -630,7 +952,7 @@
     },
     {
       "id": "aesan-7302c153df",
-      "status": "active",
+      "status": "past",
       "title": "cookie 25 Septiembre 2026 Advertencia para personas con alergia al cacahuete: Presencia de cacahuete no declarado en uno de los campos del etiquetado en helado procedente de España",
       "keywords": [
         "advertencia",
@@ -672,7 +994,7 @@
     },
     {
       "id": "aesan-b22fb57806",
-      "status": "active",
+      "status": "past",
       "title": "pill 28 Octubre 2026 Alerta por presencia de sildenafilo en complemento alimenticio procedente de Perú (Ref. ES2026/654) Ver más",
       "keywords": [
         "agencia",
@@ -712,7 +1034,7 @@
     },
     {
       "id": "aesan-6c7665e1cf",
-      "status": "active",
+      "status": "past",
       "title": "pill 09 Octubre 2026 Alerta por presencia de sildenafilo en complementos alimenticios de origen desconocido (Ref.ES2026/606) Ver más",
       "keywords": [
         "agencia",
@@ -750,7 +1072,7 @@
     },
     {
       "id": "aesan-c6ca5a2538",
-      "status": "active",
+      "status": "past",
       "title": "pill 08 Octubre 2026 Alerta por presencia de sildenafilo en complemento alimenticio (Ref. ES2026/604) Ver más",
       "keywords": [
         "agencia",
@@ -790,7 +1112,7 @@
     },
     {
       "id": "aesan-8fb4a0a9a9",
-      "status": "active",
+      "status": "past",
       "title": "pill 09 Septiembre 2026 Alerta por elevado contenido de melatonina en complemento alimenticio procedente de Estados Unidos. (Ref. ES2026/543) Ver más",
       "keywords": [
         "alertas",
@@ -836,8 +1158,18 @@
       "badgeClass": "tag-ok",
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
+      "title": "La OMS urge a los países a compartir información sobre el coronavirus MERS tras resurgir con nuevos casos en China - 20 Minutos",
+      "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
+      "updated": "Sat, 26 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOTWZ1U0lKOUpfazVNWTVUSGZueERfV1NaWFpzMXZvMW83bk94T3RBME1Xa3hyMVJhZjVVWVJyRWRUS1FEMDctZVlnME54b2g0ajU5V1dKdmNDQnQ1LU9yN0IxS2JLVmF5YVM0ZFhuV0k3VjQtNmNSckQ0Y192Y2JaNm5EaEFHY2d4a0lDaU9NNFhOaWtpLTRqTkY4Y2hkN21OSTBIVnVGQ0RXS21SSFQ5elhrZWZCbnlFbkxMT2VTSjNlQ1JvRmkyRVFFcl9YcXE4eENkd3FRX3ZEanhEV1RzQkFlUDhGeVEya29n0gHwAUFVX3lxTE9fTHNMRjVmX2oxUlEzcHBFTk1Dc3ZWUWljNlYzUVhaOC1lMU1HTVh6NWpRRFJzTDlUYU5SdWY0b1AtMVdFUFJDamlxLTRHdThSY1A5a0lRSUhPSll6VFBJUzVFZlMxZmpJY0pxaHNWWjhnZm5rT3ZVb2FwWlZfYWpMQV9xMVBUQ05zU3pld1FJVGtOWjdZSkJMOWdycXNlTjFIaU9mODU4aVBqcUR0eFVBZ2JuUG9KWFB6R2FoaHQ5LWVDSlhfS3FOOGd1Z3B5SkxjeWY5a012RFpnU0NtRjJJbnhYUDNydXFLdE43XzZSUw?oc=5"
+    },
+    {
+      "level": "España / Actualidad",
+      "badgeClass": "tag-ok",
+      "region": "España / Global",
+      "source": "Sanidad / Medios ES",
       "title": "Reacciones: la OMS advierte de tres casos de MERS en China, uno de ellos mortal - Science Media Centre España",
-      "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado completo.",
+      "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
       "updated": "Tue, 22 Dec 2026",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQdUVKZHcwWnZZd2NUUk5TM0RCb3owNjVIS3VORTdDYXFpZkZzSURRSVYxOVdDNEpwTnpFRm9VT2xWQXhqbGIyOGU4MzExM1RkV3M4MkF2LW1aNTEyVDN3U3JHdTcwaE9yY0pmNVpvMVFYMDQ3RnV2QWJCSmVueVJ5QjNJUmtfMmZ3M2cyTkhFakMzOEQ2Qm1lbHl1clU?oc=5"
     },
@@ -847,7 +1179,7 @@
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
       "title": "Los primeros datos del 'Gripometro' sitúan la vacunación frente a la gripe lejos del objetivo OMS - Diariofarma",
-      "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado completo.",
+      "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
       "updated": "Wed, 23 Dec 2026",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZW8wMG50Tm1mTFdodlJUcDM3ckgtR25rZmRHSTk4Zlh1TGswbHdKSlhRV1c1X0M1dE5YSFAxYWNyYUkzcHpFSHNKRGNFY1dRdkp4Z3NLN0k0dk1fNndBNVhZaVU5cDFCZDNsQVd0bUJJVXgwY0YyNjUwTEptUlZKSjBoVTdxWEp0Z3RCRlBaTHUzbHBLdTdONU1NdV9WU0xFcDNRMHo5WlpRa1VOZEZKa1VYSGJIZHg1b21kU1pLSXdGTExPY215eVVR?oc=5"
     },
@@ -857,19 +1189,9 @@
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
       "title": "La OMS vigila 'Perijove', la nueva variante del coronavirus: todo lo que se sabe de sus síntomas y peligros - National Geographic España",
-      "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado completo.",
+      "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
       "updated": "Mon, 21 Dec 2026",
       "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOVmVlRFFfUl9ydDJ0RUdnMEZieG85dHlxd1JxRUljeG9aMzQySWRnUVFsMEs4bEtYbkNUZHRxVHpZa0VYV1RKV081UTlfeTBydEVYaFU2Y1FxYTUzbFk5MFB1WURramJpclRXUXl5eEk1UEJ3SWdQVkM5Ukd2a1RPTy1tS3pnTUhNNHZRa1hVMVE3N0dxNVRtbHFCVmV3UVpScFJ5X0VwcDBfQXRRMlhtRGs0Z2NFZmFtOTY1aGc3MkZxclIxOFZuRFFXcXA5bEZqeEdV?oc=5"
-    },
-    {
-      "level": "España / Actualidad",
-      "badgeClass": "tag-ok",
-      "region": "España / Global",
-      "source": "Sanidad / Medios ES",
-      "title": "La OMS vigila la aparición en China de tres casos de coronavirus MERS, uno de ellos fallecido - EL PAÍS",
-      "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado completo.",
-      "updated": "Mon, 21 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNenFtNWtMYXB4RFpqeDcyV3NQWEdvUHgwcVA0a3hfbFZWNzZSYmxpVEY0clEteXZDWVBEdE1aS2w4RWhNcmxXRGlIVHlCQzd5Y2d4dTlxLWpEUjB0c2o4Qk0xT3JDYjlwNGYwVEVQYXlCc1l0a21yMDJuTjZacGRGWW5pcmlDOEYycWN3WGROdDE1OUxkUXJTS0xHQVJZeHBfa2xjemZGcm9ERU53MTBDNlpfSGNsUjFGNXRodDhSNTVob0R0YmhzVkJTOVRBdmpqZUJTODBkOWI5SUgxbmVZcktB0gH2AUFVX3lxTE5vWlFOY0J3SDc5bFlJZUpYQk5Tc2FRcDlzREdOTlA1ZWJKX2Fhamp6UUtxWU80Q3hMb0pHS0ZScXBreTNDdnh2R2liZWt3MTFOWTUtMl9rUGV4LTAybW51d1VyOFFZeE5ubE9sQzhkOU1rMDR0Z3ktakRpMWNzcm1qd3FNSWx3VmNNZFd0ME9LWUhta3QtNVlmWGstWE84NUcxS0ljUnlzV29SVkxpWTNacC1uaTJ2TnFNOThRdVdJblR1ZWNVQ3Ryc3Mzbk9WdVZvbzZLWThLRkpKQmRDZDNMM0VIcEtRNzdUa2pPZ1FHbXhCS3h1UQ?oc=5"
     },
     {
       "level": "Europa (ECDC)",
