@@ -48,13 +48,15 @@
     input[type=text],input[type=search]{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--soft);font-size:.95rem;outline:none}
     .btn{border:none;border-radius:14px;padding:12px 14px;font-weight:600;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
     .btn-primary{background:var(--primary);color:#fff}.btn-dark{background:#0f172a;color:#fff;width:100%}.btn-soft{background:var(--soft);border:1px solid var(--border);color:var(--text)}
-    .scan-tools{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.scan-tools>*{flex:1;min-width:110px}
+    .scan-tools{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.scan-tools>*{flex:1;min-width:100px}
     .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
     .chip{border:1px solid var(--border);background:var(--soft);padding:7px 11px;border-radius:999px;font-size:.76rem;font-weight:600;cursor:pointer}
     .chip.active-filter{background:var(--primary);color:#fff;border-color:var(--primary)}
-    .scanner-wrap{position:relative;width:100%;margin-top:12px;border-radius:16px;overflow:hidden;background:#0f172a;display:none}
-    #camVideo{width:100%;max-height:320px;object-fit:cover;display:block}
+    .scanner-wrap{position:relative;width:100%;margin-top:10px;border-radius:16px;overflow:hidden;background:#0f172a;display:none}
+    #camVideo{width:100%;max-height:300px;object-fit:cover;display:block}
+    #lotVideo{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
     .laser-guide{position:absolute;left:8%;right:8%;top:50%;height:3px;background:rgba(239,68,68,.9);box-shadow:0 0 10px #ef4444;pointer-events:none;border-radius:4px}
+    .lot-guide{position:absolute;left:20%;top:31%;width:60%;height:38%;border:2px solid #4ade80;border-radius:10px;box-shadow:0 0 0 999px rgba(15,23,42,.52);pointer-events:none}
     .status-box{border-radius:18px;padding:16px;margin-top:14px;border:1px solid}
     .status-danger{background:var(--danger-bg);border-color:var(--danger-bd)}.status-warn{background:var(--warn-bg);border-color:var(--warn-bd)}.status-ok{background:var(--ok-bg);border-color:var(--ok-bd)}
     .product-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
@@ -74,7 +76,7 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-row">
-        <div class="brand"><div class="brand-icon" id="headerLogo"></div><div><h1>AlertaHogar</h1><p>Cuidado familiar · v3.3</p></div></div>
+        <div class="brand"><div class="brand-icon" id="headerLogo"></div><div><h1>AlertaHogar</h1><p>Cuidado familiar · v3.4</p></div></div>
         <button class="sync-btn" onclick="loadAlerts(true)">🔄 Recargar</button>
       </div>
       <div class="sync-status"><span><span class="dot-live"></span>Última act.: <strong id="lastSyncText">Cargando...</strong></span><span>4x/día auto</span></div>
@@ -83,7 +85,7 @@
       <section id="view-home" class="view active">
         <div id="homeUrgentBanner"></div>
         <p class="section-title">Accesos rápidos</p>
-        <button class="hero-btn" onclick="goTo('scanner')"><div><h2>Escanear o Comprobar Producto</h2><p>Lee el código de barras numérico con la cámara, haz una foto o busca por nombre y lote.</p></div><div class="hero-badge">📷</div></button>
+        <button class="hero-btn" onclick="goTo('scanner')"><div><h2>Escanear o Comprobar Producto</h2><p>Lee el código de barras con la cámara o busca por nombre y lote.</p></div><div class="hero-badge">📷</div></button>
         <div class="bento-grid">
           <button class="menu-card" onclick="goTo('food')"><span class="count-pill tag-danger" id="homeFoodCount">0 activas</span><div class="menu-icon" style="background:#fef2f2;">🥗</div><div><h3>Alertas Alimentarias</h3><p>Productos retirados e historial</p></div></button>
           <button class="menu-card" onclick="goTo('medical')"><span class="count-pill tag-blue" id="homeMedCount">0 avisos</span><div class="menu-icon" style="background:#eff6ff;">🌍</div><div><h3>Alertas Médicas</h3><p>OMS, Europa (ECDC), virus y gripe</p></div></button>
@@ -138,6 +140,7 @@
     const SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%"><defs><linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient><linearGradient id="sh" x1="120" y1="72" x2="392" y2="440" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/></linearGradient><linearGradient id="cr" x1="174" y1="166" x2="338" y2="330" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><path d="M256 72C316 96 366 106 404 112Q420 115 420 132C420 264 376 368 266 436Q256 442 246 436C136 368 92 264 92 132Q92 115 108 112C146 106 196 96 256 72Z" fill="url(#sh)"/><path d="M256 88C310 109 357 119 396 124Q405 126 405 137C405 259 364 355 262 420Q256 424 250 420C148 355 107 259 107 137Q107 126 116 124C155 119 202 109 256 88Z" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="5"/><g fill="url(#cr)"><rect x="228" y="166" width="56" height="164" rx="14"/><rect x="174" y="220" width="164" height="56" rx="14"/></g></svg>`;
     const FORMATS=["ean_13","ean_8","upc_a","upc_e","code_128","code_39"];
     let FOOD=[],MED=[],filter="all",camOn=false,torch=false,stream=null,scanTimer=null,detector=null,lenses=[],lensIdx=0,lastProd=null,tries=0;
+    let lotCamOn=false,lotStream=null,lotTimer=null,ocrWorker=null,lotLenses=[],lotLensIdx=0;
     const $=id=>document.getElementById(id);
 
     function initApp(){
@@ -151,6 +154,14 @@
       if(window.BarcodeDetectionAPI?.BarcodeDetector){await window.BarcodeDetectionAPI.prepareZXingModule({fireImmediately:true});detector=new window.BarcodeDetectionAPI.BarcodeDetector({formats:FORMATS});return detector;}
       if(typeof BarcodeDetector!=="undefined"){detector=new BarcodeDetector({formats:FORMATS});return detector;}
       throw new Error("El motor ZXing no cargó.");
+    }
+
+    async function getOcrWorker(){
+      if(ocrWorker)return ocrWorker;
+      if(!window.Tesseract)await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=res;s.onerror=()=>rej(new Error("Sin conexión para OCR"));document.head.appendChild(s);});
+      ocrWorker=await Tesseract.createWorker("eng");
+      await ocrWorker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/",tessedit_pageseg_mode:"7"});
+      return ocrWorker;
     }
 
     async function loadAlerts(m=false){
@@ -168,7 +179,7 @@
     }
 
     function goTo(v){
-      if(v!=="scanner"&&camOn)stopCamera();
+      if(v!=="scanner"){if(camOn)stopCamera();if(lotCamOn)stopLotCam();}
       document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));$("view-"+v).classList.add("active");
       document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.nav===v));
       if(v==="food")renderFoodList();if(v==="medical")renderMedicalList();if(v==="pantry")renderPantry();
@@ -191,6 +202,7 @@
 
     async function toggleCamera(){
       if(camOn){stopCamera();return;}
+      if(lotCamOn)stopLotCam();
       const hint=$("cameraHint");hint.style.display="block";hint.textContent="Preparando lector ZXing y cámara...";
       try{
         const det=await getDetector();$("scannerWrap").style.display="block";await startStream();
@@ -221,40 +233,33 @@
 
     async function scanPhotoFile(inp){
       const f=inp.files?.[0];if(!f)return;if(camOn)stopCamera();
-      const hint=$("cameraHint");hint.style.display="block";hint.textContent="Cargando foto y motor ZXing...";const u=URL.createObjectURL(f);
+      const hint=$("cameraHint");hint.style.display="block";hint.textContent="Analizando foto...";const u=URL.createObjectURL(f);
       try{
-        const det=await getDetector();
-        const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("Imagen ilegible"));i.src=u;});
+        const det=await getDetector(),img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("Imagen ilegible"));i.src=u;});
         const s=Math.min(1,1400/Math.max(img.width,img.height)),cvs=document.createElement("canvas");
         cvs.width=Math.round(img.width*s);cvs.height=Math.round(img.height*s);cvs.getContext("2d").drawImage(img,0,0,cvs.width,cvs.height);
         let found=await det.detect(cvs);
-        if(!found?.length){const rot=document.createElement("canvas");rot.width=cvs.height;rot.height=cvs.width;const rctx=rot.getContext("2d");rctx.translate(rot.width/2,rot.height/2);rctx.rotate(Math.PI/2);rctx.drawImage(cvs,-cvs.width/2,-cvs.height/2);found=await det.detect(rot);}
+        if(!found?.length){const rot=document.createElement("canvas");rot.width=cvs.height;rot.height=cvs.width;const rc=rot.getContext("2d");rc.translate(rot.width/2,rot.height/2);rc.rotate(Math.PI/2);rc.drawImage(cvs,-cvs.width/2,-cvs.height/2);found=await det.detect(rot);}
         if(found?.length&&found[0].rawValue)hitBarcode(found[0].rawValue);
-        else hint.textContent="No se detectaron barras legibles. Acércate un poco más con buena luz.";
-      }catch(err){hint.textContent=`Error: ${err.message||err}`;}
-      finally{URL.revokeObjectURL(u);inp.value="";}
+        else hint.textContent="No se detectaron barras legibles. Acércate con buena luz.";
+      }catch(err){hint.textContent=`Error: ${err.message||err}`;}finally{URL.revokeObjectURL(u);inp.value="";}
     }
 
     async function lookupOpenCatalog(code){
       for(const h of ["world.openfoodfacts.org","world.openproductsfacts.org","world.openbeautyfacts.org"]){
-        try{
-          const d=await(await fetch(`https://${h}/api/v2/product/${code}.json`)).json();
-          if(d.status===1&&d.product)return {found:true,code,name:d.product.product_name_es||d.product.product_name||"Producto registrado",brand:d.product.brands||"Marca no indicada",image:d.product.image_front_small_url||"",emoji:"📦"};
-        }catch(e){}
+        try{const d=await(await fetch(`https://${h}/api/v2/product/${code}.json`)).json();if(d.status===1&&d.product)return {found:true,code,name:d.product.product_name_es||d.product.product_name||"Producto registrado",brand:d.product.brands||"Marca no indicada",image:d.product.image_front_small_url||"",emoji:"📦"};}catch(e){}
       }
       return {found:false,code,name:"Código no registrado",brand:"No aparece en Open Food Facts",image:"",emoji:"❓"};
     }
 
     async function checkInput(){
+      if(lotCamOn)stopLotCam();
       const raw=$("barcodeInput").value.trim(),box=$("scanResult");if(!raw)return;
       box.innerHTML=`<div class="card">🔍 Identificando producto y comprobando alertas oficiales...</div>`;
       const isCode=/^\d{8,14}$/.test(raw);
       let p={found:true,code:raw,name:raw,brand:"Búsqueda por nombre",image:"",emoji:"🔎"},ms=[];
-      if(isCode){
-        const direct=FOOD.filter(a=>(a.barcodes||[]).includes(raw));
-        p=await lookupOpenCatalog(raw);
-        ms=direct.length?direct:(p.found?findMatches(p.name+" "+p.brand):[]);
-      }else ms=findMatches(raw);
+      if(isCode){const direct=FOOD.filter(a=>(a.barcodes||[]).includes(raw));p=await lookupOpenCatalog(raw);ms=direct.length?direct:(p.found?findMatches(p.name+" "+p.brand):[]);}
+      else ms=findMatches(raw);
       lastProd=p;renderScanResult(p,ms,isCode);
     }
 
@@ -274,31 +279,62 @@
       else if(past){cls="status-warn";ttl="⚠️ Hubo una alerta en el pasado";msg=past.title;}
       const thumb=p.image?`<img src="${p.image}" class="product-thumb"/>`:`<div class="product-thumb">${p.emoji}</div>`;
       const lots=m?.affected_lots||[],brands=(m?.brands||[]).join(", ");
-      const detailHtml=m?`<p style="margin:8px 0 0;font-size:.84rem;"><strong>Motivo:</strong> ${m.reason||""}</p>${brands?`<p style="margin:6px 0 0;font-size:.82rem;"><strong>Marcas:</strong> ${brands}</p>`:""}<div class="lot-box"><div style="font-size:.82rem;font-weight:700;margin-bottom:6px;">🔎 Comprobación de lote:</div><div style="font-size:.78rem;color:var(--muted);margin-bottom:8px;">${lots.length?`Lotes afectados: <strong>${lots.join(", ")}</strong>`:"Revisa los lotes exactos en la ficha oficial."}</div>${lots.length?`<div class="input-group" style="margin-bottom:6px;"><input type="text" id="lotInput" placeholder="Escribe o escanea tu lote..."/><button class="btn btn-primary" onclick="verifyLot('${m.id}')">Comprobar</button></div><label class="btn btn-soft" style="width:100%;margin-bottom:8px;font-size:.82rem;">📷 Escanear lote con cámara<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="scanLotPhoto(this,'${m.id}')"/></label><div id="lotResult"></div>`:""}${m.url?`<a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Ver comunicado oficial AESAN →</a>`:""}</div>`:"";
+      const detailHtml=m?`<p style="margin:8px 0 0;font-size:.84rem;"><strong>Motivo:</strong> ${m.reason||""}</p>${brands?`<p style="margin:6px 0 0;font-size:.82rem;"><strong>Marcas:</strong> ${brands}</p>`:""}<div class="lot-box"><div style="font-size:.82rem;font-weight:700;margin-bottom:6px;">🔎 Comprobación de lote:</div><div style="font-size:.78rem;color:var(--muted);margin-bottom:8px;">${lots.length?`Lotes afectados: <strong>${lots.join(", ")}</strong>`:"Revisa los lotes exactos en la ficha oficial."}</div>${lots.length?`<div class="input-group" style="margin-bottom:6px;"><input type="text" id="lotInput" placeholder="Escribe o escanea tu lote..."/><button class="btn btn-primary" onclick="verifyLot('${m.id}')">Comprobar</button></div><div class="scan-tools" style="margin-bottom:8px;"><button class="btn btn-dark" id="lotCamBtn" style="font-size:.82rem;" onclick="toggleLotCam('${m.id}')">📷 Escanear lote en directo</button><button class="btn btn-soft" id="lotLensBtn" style="font-size:.82rem;display:none;" onclick="switchLotLens('${m.id}')">🔄 Lente</button></div><div class="scanner-wrap" id="lotWrap"><video id="lotVideo" autoplay playsinline muted></video><div class="lot-guide"></div></div><div id="lotResult"></div>`:""}${m.url?`<div style="margin-top:8px;"><a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Ver comunicado oficial AESAN →</a></div>`:""}</div>`:"";
       $("scanResult").innerHTML=`<div class="status-box ${cls}"><div class="product-head">${thumb}<div><strong style="display:block;font-size:.98rem;">${p.name}</strong><span class="muted">${p.brand} · ${p.code}</span></div></div><div style="font-weight:700;margin-bottom:4px;">${ttl}</div><p style="margin:0;font-size:.85rem;">${msg}</p>${detailHtml}<button class="btn btn-soft" style="width:100%;margin-top:12px;" onclick="saveToPantry()">⭐ Guardar en Nuestra Despensa</button></div>`;
     }
 
-    async function scanLotPhoto(inp,id){
-      const f=inp.files?.[0];if(!f)return;
-      const out=$("lotResult");out.innerHTML=`<div class="tag tag-blue" style="margin-top:6px;">⏳ Cargando lector OCR y leyendo lote...</div>`;
-      const u=URL.createObjectURL(f);
+    async function startLotStream(deviceId=null){
+      if(lotStream)lotStream.getTracks().forEach(t=>t.stop());
+      const c=deviceId?{video:{deviceId:{exact:deviceId},width:{ideal:1920},height:{ideal:1080}},audio:false}:{video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false};
+      lotStream=await navigator.mediaDevices.getUserMedia(c);
+      const vid=$("lotVideo");vid.srcObject=lotStream;await vid.play();
+      const tr=lotStream.getVideoTracks()[0];
       try{
-        if(!window.Tesseract)await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=res;s.onerror=()=>rej(new Error("Sin conexión para OCR"));document.head.appendChild(s);});
-        const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("Foto ilegible"));i.src=u;});
-        const s=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement("canvas");
-        c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
-        const x=c.getContext("2d");x.filter="grayscale(1) contrast(1.6)";x.drawImage(img,0,0,c.width,c.height);
-        const {data:{text}}=await Tesseract.recognize(c,"eng");
-        const clean=(text||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
-        const a=FOOD.find(z=>z.id===id);
-        const hit=(a?.affected_lots||[]).find(l=>clean.includes(l.toUpperCase().replace(/[^A-Z0-9]/g,"")));
-        const tok=(text||"").toUpperCase().match(/[A-Z0-9\-\/]{3,20}/g)||[];
-        const guess=hit||tok.find(t=>/\d/.test(t))||tok[0]||"";
-        if(!guess)out.innerHTML=`<div class="tag tag-warn" style="margin-top:6px;">No se distinguió texto. Acércate más al lote o escríbelo arriba.</div>`;
-        else{$("lotInput").value=guess;verifyLot(id,clean);}
-      }catch(e){out.innerHTML=`<div class="tag tag-warn" style="margin-top:6px;">Error OCR: ${e.message||e}</div>`;}
-      finally{URL.revokeObjectURL(u);inp.value="";}
+        const caps=tr.getCapabilities?.()||{};const adv=[{focusMode:"continuous"}];
+        if(caps.zoom)adv.push({zoom:Math.min(caps.zoom.max,Math.max(caps.zoom.min,2))});
+        await tr.applyConstraints({advanced:adv});
+      }catch(e){}
+      const devs=await navigator.mediaDevices.enumerateDevices();
+      lotLenses=devs.filter(d=>d.kind==="videoinput"&&!/front|frontal|user/i.test(d.label));
+      if(!lotLenses.length)lotLenses=devs.filter(d=>d.kind==="videoinput");
+      $("lotLensBtn").style.display=lotLenses.length>1?"inline-flex":"none";
     }
+
+    async function toggleLotCam(id){
+      if(lotCamOn){stopLotCam();return;}
+      if(camOn)stopCamera();
+      const out=$("lotResult");out.innerHTML=`<div class="tag tag-blue" style="margin-top:6px;">⏳ Preparando lector en directo (1-2 s)...</div>`;
+      try{
+        const w=await getOcrWorker();$("lotWrap").style.display="block";await startLotStream();
+        lotCamOn=true;$("lotCamBtn").textContent="⏹️ Cerrar cámara";
+        const cvs=document.createElement("canvas"),ctx=cvs.getContext("2d",{willReadFrequently:true}),a=FOOD.find(z=>z.id===id);
+        let busy=false,lastGuess="",same=0;
+        lotTimer=setInterval(async()=>{
+          const v=$("lotVideo");if(!lotCamOn||busy||!v.videoWidth)return;busy=true;
+          try{
+            const vw=v.videoWidth,vh=v.videoHeight,cw=Math.round(vw*0.6),ch=Math.round(vh*0.38);
+            cvs.width=cw;cvs.height=ch;ctx.filter="grayscale(1) contrast(1.75)";
+            ctx.drawImage(v,Math.round(vw*0.2),Math.round(vh*0.31),cw,ch,0,0,cw,ch);
+            const {data:{text}}=await w.recognize(cvs);
+            const clean=(text||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+            const hit=(a?.affected_lots||[]).find(l=>clean.includes(l.toUpperCase().replace(/[^A-Z0-9]/g,"")));
+            const tok=(text||"").toUpperCase().match(/[A-Z0-9\-\/]{4,18}/g)||[];
+            const guess=hit||tok.find(t=>/\d/.test(t))||"";
+            if(hit){if(navigator.vibrate)navigator.vibrate(120);$("lotInput").value=hit;stopLotCam();verifyLot(id,clean);busy=false;return;}
+            if(guess){
+              if(guess===lastGuess)same++;else{lastGuess=guess;same=1;}
+              $("lotInput").value=guess;
+              out.innerHTML=`<div class="tag tag-blue" style="margin-top:6px;">🔎 Leyendo: ${guess} (mantén firme...)</div>`;
+              if(same>=2){if(navigator.vibrate)navigator.vibrate(80);stopLotCam();verifyLot(id,clean);busy=false;return;}
+            }else out.innerHTML=`<div class="tag tag-gray" style="margin-top:6px;">Separa el móvil 15 cm y encuadra el lote en el cuadro verde</div>`;
+          }catch(e){}
+          busy=false;
+        },550);
+      }catch(e){stopLotCam();out.innerHTML=`<div class="tag tag-warn" style="margin-top:6px;">Error cámara: ${e.message||e}</div>`;}
+    }
+
+    async function switchLotLens(id){if(!lotLenses.length)return;lotLensIdx=(lotLensIdx+1)%lotLenses.length;try{await startLotStream(lotLenses[lotLensIdx].deviceId);}catch(e){}}
+    function stopLotCam(){if(lotTimer){clearInterval(lotTimer);lotTimer=null;}if(lotStream){lotStream.getTracks().forEach(t=>t.stop());lotStream=null;}lotCamOn=false;if($("lotWrap"))$("lotWrap").style.display="none";if($("lotLensBtn"))$("lotLensBtn").style.display="none";if($("lotCamBtn"))$("lotCamBtn").textContent="📷 Escanear lote en directo";}
 
     function verifyLot(id,cleanOcr=""){
       const a=FOOD.find(x=>x.id===id),raw=$("lotInput").value.trim().toUpperCase(),norm=raw.replace(/[^A-Z0-9]/g,"");
