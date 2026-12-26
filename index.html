@@ -76,7 +76,7 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-row">
-        <div class="brand"><div class="brand-icon" id="headerLogo"></div><div><h1>AlertaHogar</h1><p>Cuidado familiar · v3.5</p></div></div>
+        <div class="brand"><div class="brand-icon" id="headerLogo"></div><div><h1>AlertaHogar</h1><p>Cuidado familiar · v3.6</p></div></div>
         <button class="sync-btn" onclick="loadAlerts(true)">🔄 Recargar</button>
       </div>
       <div class="sync-status"><span><span class="dot-live"></span>Última act.: <strong id="lastSyncText">Cargando...</strong></span><span>4x/día auto</span></div>
@@ -140,7 +140,7 @@
     const SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%"><defs><linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient><linearGradient id="sh" x1="120" y1="72" x2="392" y2="440" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/></linearGradient><linearGradient id="cr" x1="174" y1="166" x2="338" y2="330" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><path d="M256 72C316 96 366 106 404 112Q420 115 420 132C420 264 376 368 266 436Q256 442 246 436C136 368 92 264 92 132Q92 115 108 112C146 106 196 96 256 72Z" fill="url(#sh)"/><path d="M256 88C310 109 357 119 396 124Q405 126 405 137C405 259 364 355 262 420Q256 424 250 420C148 355 107 259 107 137Q107 126 116 124C155 119 202 109 256 88Z" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="5"/><g fill="url(#cr)"><rect x="228" y="166" width="56" height="164" rx="14"/><rect x="174" y="220" width="164" height="56" rx="14"/></g></svg>`;
     const FORMATS=["ean_13","ean_8","upc_a","upc_e","code_128","code_39"];
     let FOOD=[],MED=[],filter="all",camOn=false,torch=false,stream=null,scanTimer=null,detector=null,lenses=[],lensIdx=0,lastProd=null,tries=0;
-    let lotCamOn=false,lotStream=null,lotTimer=null,ocrWorker=null,lotLenses=[],lotLensIdx=0;
+    let lotCamOn=false,lotStream=null,lotTimer=null,ocrWorker=null,lotLenses=[],lotLensIdx=0,lastMatches=[];
     const $=id=>document.getElementById(id);
 
     function initApp(){
@@ -260,7 +260,7 @@
       let p={found:true,code:raw,name:raw,brand:"Búsqueda por nombre",image:"",emoji:"🔎"},ms=[];
       if(isCode){const direct=FOOD.filter(a=>(a.barcodes||[]).includes(raw));p=await lookupOpenCatalog(raw);ms=direct.length?direct:(p.found?findMatches(p.name+" "+p.brand):[]);}
       else ms=findMatches(raw);
-      lastProd=p;renderScanResult(p,ms,isCode);
+      lastProd=p;lastMatches=ms;renderScanResult(p,ms,isCode);
     }
 
     function findMatches(txt){
@@ -275,11 +275,23 @@
       }
       const act=ms.find(m=>m.status==="active"),past=ms.find(m=>m.status==="past"),m=act||past;
       let cls="status-ok",ttl="✅ Sin alertas relacionadas",msg="Este producto no coincide con ninguna alerta alimentaria en nuestra base de datos.";
-      if(act){cls="status-danger";ttl="🚨 ¡Alerta alimentaria relacionada!";msg=act.title;}
+      if(act){cls="status-danger";ttl=`🚨 ¡Alerta alimentaria relacionada! (${ms.length})`;msg=act.title;}
       else if(past){cls="status-warn";ttl="⚠️ Hubo una alerta en el pasado";msg=past.title;}
       const thumb=p.image?`<img src="${p.image}" class="product-thumb"/>`:`<div class="product-thumb">${p.emoji}</div>`;
-      const lots=m?.affected_lots||[],brands=(m?.brands||[]).join(", ");
-      const detailHtml=m?`<p style="margin:8px 0 0;font-size:.84rem;"><strong>Motivo:</strong> ${m.reason||""}</p>${brands?`<p style="margin:6px 0 0;font-size:.82rem;"><strong>Marcas:</strong> ${brands}</p>`:""}<div class="lot-box"><div style="font-size:.82rem;font-weight:700;margin-bottom:6px;">🔎 Comprobación de lote:</div><div style="font-size:.78rem;color:var(--muted);margin-bottom:8px;">${lots.length?`Lotes afectados: <strong>${lots.join(", ")}</strong>`:"Revisa los lotes exactos en la ficha oficial."}</div>${lots.length?`<div class="input-group" style="margin-bottom:6px;"><input type="text" id="lotInput" placeholder="Escribe o escanea tu lote..."/><button class="btn btn-primary" onclick="verifyLot('${m.id}')">Comprobar</button></div><div class="scan-tools" style="margin-bottom:8px;"><button class="btn btn-dark" id="lotCamBtn" style="font-size:.82rem;" onclick="toggleLotCam('${m.id}')">📷 Escanear lote en directo</button><button class="btn btn-soft" id="lotLensBtn" style="font-size:.82rem;display:none;" onclick="switchLotLens('${m.id}')">🔄 Lente</button></div><div class="scanner-wrap" id="lotWrap"><video id="lotVideo" autoplay playsinline muted></video><div class="lot-guide"></div></div><div id="lotResult"></div>`:""}${m.url?`<div style="margin-top:8px;"><a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Ver comunicado oficial AESAN →</a></div>`:""}</div>`:"";
+      const allLots=[...new Set(ms.flatMap(x=>x.affected_lots||[]))];
+      const allBrands=[...new Set(ms.flatMap(x=>x.brands||[]).filter(b=>b!=="Ver ficha oficial AESAN"))];
+      const detailHtml=m?`
+        <p style="margin:8px 0 0;font-size:.84rem;"><strong>Motivo:</strong> ${m.reason||""}</p>
+        ${allBrands.length?`<p style="margin:6px 0 0;font-size:.82rem;"><strong>Marcas afectadas:</strong> ${allBrands.join(", ")}</p>`:""}
+        <div class="lot-box">
+          <div style="font-size:.82rem;font-weight:700;margin-bottom:6px;">🔎 Comprobación de lote:</div>
+          <div style="font-size:.78rem;color:var(--muted);margin-bottom:8px;">${allLots.length?`Lotes afectados: <strong>${allLots.join(", ")}</strong>`:"Consulta también la ficha oficial por si hubiera lotes nuevos."}</div>
+          <div class="input-group" style="margin-bottom:6px;"><input type="text" id="lotInput" placeholder="Escribe o escanea tu lote..."/><button class="btn btn-primary" onclick="verifyLot()">Comprobar</button></div>
+          <div class="scan-tools" style="margin-bottom:8px;"><button class="btn btn-dark" id="lotCamBtn" style="font-size:.82rem;" onclick="toggleLotCam()">📷 Escanear lote en directo</button><button class="btn btn-soft" id="lotLensBtn" style="font-size:.82rem;display:none;" onclick="switchLotLens()">🔄 Lente</button></div>
+          <div class="scanner-wrap" id="lotWrap"><video id="lotVideo" autoplay playsinline muted></video><div class="lot-guide"></div></div>
+          <div id="lotResult"></div>
+          ${m.url?`<div style="margin-top:8px;"><a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Ver comunicado oficial AESAN →</a></div>`:""}
+        </div>`:"";
       $("scanResult").innerHTML=`<div class="status-box ${cls}"><div class="product-head">${thumb}<div><strong style="display:block;font-size:.98rem;">${p.name}</strong><span class="muted">${p.brand} · ${p.code}</span></div></div><div style="font-weight:700;margin-bottom:4px;">${ttl}</div><p style="margin:0;font-size:.85rem;">${msg}</p>${detailHtml}<button class="btn btn-soft" style="width:100%;margin-top:12px;" onclick="saveToPantry()">⭐ Guardar en Nuestra Despensa</button></div>`;
     }
 
@@ -289,11 +301,7 @@
       lotStream=await navigator.mediaDevices.getUserMedia(c);
       const vid=$("lotVideo");vid.srcObject=lotStream;await vid.play();
       const tr=lotStream.getVideoTracks()[0];
-      try{
-        const caps=tr.getCapabilities?.()||{};const adv=[{focusMode:"continuous"}];
-        if(caps.zoom)adv.push({zoom:Math.min(caps.zoom.max,Math.max(caps.zoom.min,2))});
-        await tr.applyConstraints({advanced:adv});
-      }catch(e){}
+      try{const caps=tr.getCapabilities?.()||{};const adv=[{focusMode:"continuous"}];if(caps.zoom)adv.push({zoom:Math.min(caps.zoom.max,Math.max(caps.zoom.min,2))});await tr.applyConstraints({advanced:adv});}catch(e){}
       const devs=await navigator.mediaDevices.enumerateDevices();
       lotLenses=devs.filter(d=>d.kind==="videoinput"&&!/front|frontal|user/i.test(d.label));
       if(!lotLenses.length)lotLenses=devs.filter(d=>d.kind==="videoinput");
@@ -301,27 +309,31 @@
     }
 
     function pickLotToken(text){
-      const tokens=(text||"").toUpperCase().split(/[\s,;]+/);
-      return tokens.find(t=>/^[A-Z0-9\-\/]{5,18}$/.test(t)&&/[A-Z]/.test(t)&&/\d{2,}/.test(t)&&!/LITRO|ML|GR|KG/.test(t))
-          ||tokens.find(t=>/^\d{5,14}$/.test(t)&&!/^202\d$/.test(t))||"";
+      const fixed=(text||"").toUpperCase().replace(/\bL\s+(\d)/g,"L$1");
+      const tokens=fixed.split(/[\s,;]+/).map(t=>t.replace(/^[^A-Z0-9]+|[^A-Z0-9]+$/g,""));
+      return tokens.find(t=>{
+        if(!t||t.length<5||t.length>18||/[\/:]/.test(t))return false;
+        if(/^(0[1-9]|1[0-2])20[23]\d$/.test(t)||/^20[23]\d$/.test(t)||/LITRO|ML|GR|KG|CONSUM/.test(t))return false;
+        return (/[A-Z]/.test(t)&&/\d{3,}/.test(t))||/^\d{5,14}$/.test(t);
+      })||"";
     }
 
-    async function toggleLotCam(id){
+    async function toggleLotCam(){
       if(lotCamOn){stopLotCam();return;}
       if(camOn)stopCamera();
       const out=$("lotResult");out.innerHTML=`<div class="tag tag-blue" style="margin-top:6px;">⏳ Preparando lector en directo (1-2 s)...</div>`;
       try{
         const w=await getOcrWorker();$("lotWrap").style.display="block";await startLotStream();
         lotCamOn=true;$("lotCamBtn").textContent="⏹️ Cerrar cámara";
-        const cvs=document.createElement("canvas"),ctx=cvs.getContext("2d",{willReadFrequently:true}),a=FOOD.find(z=>z.id===id);
-        let busy=false,invertMode=false;
+        const cvs=document.createElement("canvas"),ctx=cvs.getContext("2d",{willReadFrequently:true});
+        const allLots=[...new Set(lastMatches.flatMap(x=>x.affected_lots||[]))];
+        let busy=false,invertMode=false,prevGuess="",same=0;
         lotTimer=setInterval(async()=>{
           const v=$("lotVideo");if(!lotCamOn||busy||!v.videoWidth)return;busy=true;
           try{
             const vw=v.videoWidth,vh=v.videoHeight,cw=Math.round(vw*0.6),ch=Math.round(vh*0.38);
-            cvs.width=cw;cvs.height=ch;
-            ctx.filter="none";ctx.drawImage(v,Math.round(vw*0.2),Math.round(vh*0.31),cw,ch,0,0,cw,ch);
-            // Comprobar brillo medio para saber si la etiqueta es oscura con letras blancas
+            cvs.width=cw;cvs.height=ch;ctx.filter="none";
+            ctx.drawImage(v,Math.round(vw*0.2),Math.round(vh*0.31),cw,ch,0,0,cw,ch);
             const px=ctx.getImageData(0,0,cw,ch).data;let sum=0;for(let i=0;i<px.length;i+=40)sum+=(px[i]+px[i+1]+px[i+2])/3;
             const dark=(sum/(px.length/40))<125;invertMode=!invertMode;
             ctx.filter=(dark||invertMode)?"grayscale(1) invert(1) contrast(1.85)":"grayscale(1) contrast(1.75)";
@@ -329,33 +341,39 @@
 
             const {data:{text}}=await w.recognize(cvs);
             const clean=(text||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
-            const hit=(a?.affected_lots||[]).find(l=>clean.includes(l.toUpperCase().replace(/[^A-Z0-9]/g,"")));
-            const guess=hit||pickLotToken(text);
+            const hit=allLots.find(l=>clean.includes(l.toUpperCase().replace(/[^A-Z0-9]/g,"")));
+            if(hit){if(navigator.vibrate)navigator.vibrate(120);$("lotInput").value=hit;stopLotCam();verifyLot(clean);busy=false;return;}
+            const guess=pickLotToken(text);
             if(guess){
-              if(navigator.vibrate)navigator.vibrate(100);
-              $("lotInput").value=guess;stopLotCam();verifyLot(id,clean);busy=false;return;
-            }
-            out.innerHTML=`<div class="tag tag-gray" style="margin-top:6px;">Apunta al lote dentro del cuadro verde (a 15 cm)...</div>`;
+              if(guess===prevGuess)same++;else{prevGuess=guess;same=1;}
+              $("lotInput").value=guess;
+              out.innerHTML=`<div class="tag tag-blue" style="margin-top:6px;">🔎 Leyendo: ${guess} (mantén firme un instante...)</div>`;
+              if(same>=2){if(navigator.vibrate)navigator.vibrate(90);stopLotCam();verifyLot(clean);busy=false;return;}
+            }else out.innerHTML=`<div class="tag tag-gray" style="margin-top:6px;">Separa el móvil 15 cm y centra solo el lote en el cuadro verde</div>`;
           }catch(e){}
           busy=false;
         },480);
       }catch(e){stopLotCam();out.innerHTML=`<div class="tag tag-warn" style="margin-top:6px;">Error cámara: ${e.message||e}</div>`;}
     }
 
-    async function switchLotLens(id){if(!lotLenses.length)return;lotLensIdx=(lotLensIdx+1)%lotLenses.length;try{await startLotStream(lotLenses[lotLensIdx].deviceId);}catch(e){}}
+    async function switchLotLens(){if(!lotLenses.length)return;lotLensIdx=(lotLensIdx+1)%lotLenses.length;try{await startLotStream(lotLenses[lotLensIdx].deviceId);}catch(e){}}
     function stopLotCam(){if(lotTimer){clearInterval(lotTimer);lotTimer=null;}if(lotStream){lotStream.getTracks().forEach(t=>t.stop());lotStream=null;}lotCamOn=false;if($("lotWrap"))$("lotWrap").style.display="none";if($("lotLensBtn"))$("lotLensBtn").style.display="none";if($("lotCamBtn"))$("lotCamBtn").textContent="📷 Escanear lote en directo";}
 
-    function verifyLot(id,cleanOcr=""){
-      const a=FOOD.find(x=>x.id===id),raw=$("lotInput").value.trim().toUpperCase(),norm=raw.replace(/[^A-Z0-9]/g,"");
-      if(!norm||!a)return;
-      const hit=(a.affected_lots||[]).some(l=>{const nl=l.toUpperCase().replace(/[^A-Z0-9]/g,"");return nl===norm||(cleanOcr&&cleanOcr.includes(nl));});
-      $("lotResult").innerHTML=hit?`<div class="tag tag-danger" style="margin-top:6px;">❌ LOTE AFECTADO (${raw}): No consumir</div>`:`<div class="tag tag-ok" style="margin-top:6px;">✅ Lote "${raw}" seguro: no coincide con los afectados</div>`;
+    function verifyLot(cleanOcr=""){
+      const raw=$("lotInput").value.trim().toUpperCase(),norm=raw.replace(/[^A-Z0-9]/g,"");
+      if(!norm)return;
+      const allLots=[...new Set(lastMatches.flatMap(x=>x.affected_lots||[]))];
+      const hit=allLots.some(l=>{const nl=l.toUpperCase().replace(/[^A-Z0-9]/g,"");return nl===norm||(cleanOcr&&cleanOcr.includes(nl));});
+      const inText=!allLots.length&&lastMatches.some(a=>(a.reason+" "+a.title).toUpperCase().replace(/[^A-Z0-9]/g,"").includes(norm));
+      if(hit||inText)$("lotResult").innerHTML=`<div class="tag tag-danger" style="margin-top:6px;">❌ LOTE AFECTADO (${raw}): No consumir</div>`;
+      else if(!allLots.length)$("lotResult").innerHTML=`<div class="tag tag-warn" style="margin-top:6px;">ℹ️ Leído "${raw}". Esta ficha no detalla lotes automáticos; revísalo en el comunicado AESAN.</div>`;
+      else $("lotResult").innerHTML=`<div class="tag tag-ok" style="margin-top:6px;">✅ Lote "${raw}" seguro: no coincide con los afectados</div>`;
     }
 
     function setFoodFilter(f,el){filter=f;document.querySelectorAll("#view-food .chip").forEach(c=>c.classList.remove("active-filter"));el.classList.add("active-filter");renderFoodList();}
     function renderFoodList(){const q=($("foodSearch").value||"").toLowerCase(),l=FOOD.filter(a=>(filter==="all"||a.status===filter)&&(!q||(a.title+" "+(a.reason||"")).toLowerCase().includes(q)));$("foodList").innerHTML=l.length?l.map(a=>`<div class="card" style="cursor:pointer;" onclick="openAlertModal('${a.id}')"><span class="tag ${a.status==='active'?'tag-danger':'tag-warn'}">${a.status==='active'?'🔴 Activa':'🕒 Histórica'}</span><span class="tag tag-gray">${a.source}</span><h3 style="margin:6px 0;font-size:.96rem;">${a.title}</h3><p class="muted" style="margin:0 0 8px;">${a.reason||""}</p><div style="font-size:.78rem;font-weight:600;color:var(--primary);">Ver motivo, marcas y lotes →</div></div>`).join(""):`<div class="card muted">No hay alertas que coincidan.</div>`;}
     function renderMedicalList(){$("medicalList").innerHTML=MED.length?MED.map(m=>`<div class="card"><span class="tag ${m.badgeClass||'tag-blue'}">${m.level}</span><span class="tag tag-gray">${m.region}</span><h3 style="margin:6px 0;font-size:.96rem;">${m.title}</h3><p class="muted" style="margin:0 0 8px;">${m.summary}</p><div style="display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--muted);"><span>${m.source} · ${m.updated}</span>${m.url?`<a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Leer →</a>`:""}</div></div>`).join(""):`<div class="card muted">Sin alertas médicas todavía.</div>`;}
-    function openAlertModal(id){const a=FOOD.find(x=>x.id===id);if(!a)return;const lots=(a.affected_lots||[]).length?a.affected_lots.join(", "):"Ver detalle en la ficha oficial",br=(a.brands||[]).join(", ");$("modalContent").innerHTML=`<span class="tag ${a.status==='active'?'tag-danger':'tag-warn'}">${a.status==='active'?'🔴 Alerta activa':'🕒 Alerta histórica'}</span><span class="tag tag-gray">${a.source}</span><h2 style="margin:8px 0 10px;font-size:1.12rem;">${a.title}</h2><p class="muted"><strong>Por qué existe esta alerta:</strong> ${a.reason||""}</p>${br?`<p class="muted"><strong>Marcas:</strong> ${br}</p>`:""}<p class="muted"><strong>Lotes:</strong> ${lots}</p><div class="status-box ${a.status==='active'?'status-danger':'status-warn'}" style="margin-top:10px;"><strong>Recomendación:</strong> ${a.recommendation||"No consumir el producto afectado."}</div>${a.url?`<p style="margin-top:12px;"><a class="ext-link" href="${m=a.url}" target="_blank" rel="noopener">Abrir alerta oficial ↗</a></p>`:""}`;$("alertModal").classList.add("open");}
+    function openAlertModal(id){const a=FOOD.find(x=>x.id===id);if(!a)return;const lots=(a.affected_lots||[]).length?a.affected_lots.join(", "):"Ver detalle en la ficha oficial",br=(a.brands||[]).join(", ");$("modalContent").innerHTML=`<span class="tag ${a.status==='active'?'tag-danger':'tag-warn'}">${a.status==='active'?'🔴 Alerta activa':'🕒 Alerta histórica'}</span><span class="tag tag-gray">${a.source}</span><h2 style="margin:8px 0 10px;font-size:1.12rem;">${a.title}</h2><p class="muted"><strong>Por qué existe esta alerta:</strong> ${a.reason||""}</p>${br?`<p class="muted"><strong>Marcas:</strong> ${br}</p>`:""}<p class="muted"><strong>Lotes:</strong> ${lots}</p><div class="status-box ${a.status==='active'?'status-danger':'status-warn'}" style="margin-top:10px;"><strong>Recomendación:</strong> ${a.recommendation||"No consumir el producto afectado."}</div>${a.url?`<p style="margin-top:12px;"><a class="ext-link" href="${a.url}" target="_blank" rel="noopener">Abrir alerta oficial ↗</a></p>`:""}`;$("alertModal").classList.add("open");}
     function closeModal(){$("alertModal").classList.remove("open");}
     function getPantry(){return JSON.parse(localStorage.getItem("alertahogar_pantry")||"[]");}
     function saveToPantry(){if(!lastProd)return;const p=getPantry();if(!p.some(x=>x.name===lastProd.name)){p.unshift(lastProd);localStorage.setItem("alertahogar_pantry",JSON.stringify(p));}renderHome();alert("Guardado en Nuestra Despensa");}
