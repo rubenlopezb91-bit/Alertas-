@@ -6,13 +6,13 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 import requests
 from bs4 import BeautifulSoup
+from deep_translator import GoogleTranslator
 
 DATA_PATH = "data/alerts.json"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; AlertaHogarBot/1.0; +https://github.com)"
 }
 
-# Equivalencias inglés <-> español para cruzar productos escaneados con alertas europeas
 BILINGUAL_MAP = {
     "pepper": ["pimienta", "pimiento"],
     "salmonella": ["salmonela", "salmonella"],
@@ -64,6 +64,16 @@ STOPWORDS = {
 }
 
 
+def to_spanish(text):
+    if not text:
+        return ""
+    try:
+        res = GoogleTranslator(source="en", target="es").translate(text[:480])
+        return res or text
+    except Exception:
+        return text
+
+
 def make_id(prefix, text):
     h = hashlib.md5(text.encode("utf-8")).hexdigest()[:10]
     return f"{prefix}-{h}"
@@ -88,7 +98,6 @@ def extract_keywords(text):
 
 
 def extract_lots(text):
-    # Busca patrones habituales de lotes (ej: L260312, L-1234, Lote: ABC123)
     found = re.findall(r"(?:lote[s]?\s*[:\-]?\s*)([A-Z0-9\-\/]{3,20})", text, flags=re.IGNORECASE)
     extra = re.findall(r"\bL[\-\.]?\d{3,10}[A-Z0-9]*\b", text)
     lots = []
@@ -128,7 +137,6 @@ def fetch_aesan_alerts():
 
                 detail_text = title
                 lots = extract_lots(title)
-                # Leer la ficha oficial para extraer lotes y más detalles
                 try:
                     dr = requests.get(full_url, headers=HEADERS, timeout=10)
                     if dr.status_code == 200:
@@ -158,7 +166,6 @@ def fetch_aesan_alerts():
         except Exception:
             continue
 
-    # Respaldo oficial vía Google News RSS de aesan.gob.es si la web directa fallara
     if not alerts:
         try:
             rss_url = "https://news.google.com/rss/search?q=site:aesan.gob.es+alerta&hl=es&gl=ES&ceid=ES:es"
@@ -190,32 +197,62 @@ def fetch_aesan_alerts():
     return alerts
 
 
+def fetch_sanidad_es():
+    items = []
+    try:
+        rss_url = "https://news.google.com/rss/search?q=(%22Ministerio+de+Sanidad%22+OR+OMS)+(%22alerta+sanitaria%22+OR+brote+OR+gripe+OR+virus)&hl=es&gl=ES&ceid=ES:es"
+        r = requests.get(rss_url, headers=HEADERS, timeout=15)
+        if r.status_code == 200:
+            root = ET.fromstring(r.content)
+            for item in root.findall(".//item")[:4]:
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                pub = (item.findtext("pubDate") or "")[:16]
+                if not title:
+                    continue
+                items.append({
+                    "level": "España / Actualidad",
+                    "badgeClass": "tag-ok",
+                    "region": "España / Global",
+                    "source": "Sanidad / Medios ES",
+                    "title": title,
+                    "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado completo.",
+                    "updated": pub or "Reciente",
+                    "url": link,
+                })
+    except Exception:
+        pass
+    return items
+
+
 def fetch_who_alerts():
     items = []
     try:
         url = (
             "https://www.who.int/api/news/diseaseoutbreaknews"
-            "?$top=8&$orderby=PublicationDate%20desc"
+            "?$top=6&$orderby=PublicationDate%20desc"
             "&$select=Id,Title,PublicationDate,UrlName,Summary"
         )
         r = requests.get(url, headers=HEADERS, timeout=15)
         if r.status_code == 200:
             data = r.json().get("value", [])
             for entry in data:
-                title = (entry.get("Title") or "").strip()
-                summary = clean_html(entry.get("Summary") or "")
+                title_en = (entry.get("Title") or "").strip()
+                summary_en = clean_html(entry.get("Summary") or "")
                 pub_date = (entry.get("PublicationDate") or "")[:10]
                 url_name = entry.get("UrlName") or ""
                 link = f"https://www.who.int/emergencies/disease-outbreak-news/item/{url_name}" if url_name else "https://www.who.int/emergencies/disease-outbreak-news"
-                if not title:
+                if not title_en:
                     continue
+                title_es = to_spanish(title_en)
+                summary_es = to_spanish(summary_en[:350]) if summary_en else "Boletín oficial de brote epidemiológico publicado por la OMS."
                 items.append({
                     "level": "Alerta Mundial OMS",
                     "badgeClass": "tag-warn",
                     "region": "Global",
-                    "source": "OMS (Disease Outbreak News)",
-                    "title": title,
-                    "summary": (summary[:240] + "...") if len(summary) > 240 else (summary or "Boletín oficial de brote epidemiológico publicado por la OMS."),
+                    "source": "OMS (Traducido)",
+                    "title": title_es,
+                    "summary": (summary_es[:250] + "...") if len(summary_es) > 250 else summary_es,
                     "updated": pub_date or "Reciente",
                     "url": link,
                 })
@@ -231,20 +268,22 @@ def fetch_ecdc_alerts():
         r = requests.get(url, headers=HEADERS, timeout=15)
         if r.status_code == 200:
             root = ET.fromstring(r.content)
-            for item in root.findall(".//item")[:6]:
-                title = (item.findtext("title") or "").strip()
-                desc = clean_html(item.findtext("description") or "")
+            for item in root.findall(".//item")[:5]:
+                title_en = (item.findtext("title") or "").strip()
+                desc_en = clean_html(item.findtext("description") or "")
                 link = (item.findtext("link") or "").strip()
                 pub = (item.findtext("pubDate") or "")[:16]
-                if not title:
+                if not title_en:
                     continue
+                title_es = to_spanish(title_en)
+                desc_es = to_spanish(desc_en[:350]) if desc_en else "Actualización epidemiológica del centro europeo ECDC."
                 items.append({
                     "level": "Europa (ECDC)",
                     "badgeClass": "tag-blue",
                     "region": "Europa",
-                    "source": "ECDC Unión Europea",
-                    "title": title,
-                    "summary": (desc[:240] + "...") if len(desc) > 240 else (desc or "Actualización epidemiológica del centro europeo ECDC."),
+                    "source": "ECDC UE (Traducido)",
+                    "title": title_es,
+                    "summary": (desc_es[:250] + "...") if len(desc_es) > 250 else desc_es,
                     "updated": pub or "Reciente",
                     "url": link,
                 })
@@ -270,31 +309,26 @@ def main():
     fresh_food = fetch_aesan_alerts()
     fresh_ids = {a["id"] for a in fresh_food}
 
-    # Mantener historial: las alertas antiguas que ya no salen en portada pasan a "past"
     merged_food = list(fresh_food)
     for aid, old_item in old_food.items():
         if aid not in fresh_ids:
             old_item["status"] = "past"
             merged_food.append(old_item)
 
-    # Limitar historial a las 120 más recientes para que la app cargue rápido
     merged_food = merged_food[:120]
-
-    # Si no se pudo obtener ninguna nueva esta vez, conservar las existentes
     if not merged_food:
         merged_food = existing.get("food_alerts", [])
 
-    medical = fetch_ecdc_alerts() + fetch_who_alerts()
+    medical = fetch_sanidad_es() + fetch_ecdc_alerts() + fetch_who_alerts()
     if not medical:
         medical = existing.get("medical_alerts", [])
 
-    # Hora española aproximada (UTC+1/+2)
     now_es = datetime.now(timezone.utc) + timedelta(hours=1)
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "updated_label": now_es.strftime("%d/%m/%Y · %H:%M"),
         "food_alerts": merged_food,
-        "medical_alerts": medical[:16],
+        "medical_alerts": medical[:15],
     }
 
     os.makedirs("data", exist_ok=True)
