@@ -142,7 +142,7 @@
 
     function initApp(){
       $("headerLogo").innerHTML=SVG;
-      if("serviceWorker"in navigator){try{navigator.serviceWorker.register("./sw.js");}catch(e){}}
+      if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
       if(window.BarcodeDetectionAPI?.prepareZXingModule){try{window.BarcodeDetectionAPI.prepareZXingModule({fireImmediately:true});}catch(e){}}
     }
 
@@ -159,4 +159,126 @@
 
     async function loadAlerts(m=false){
       if(m)$("lastSyncText").textContent="Actualizando...";
-      try{const d=await(await fetch
+      try{const d=await(await fetch(`./data/alerts.json?t=${Date.now()}`)).json();FOOD=d.food_alerts||[];MED=d.medical_alerts||[];$("lastSyncText").textContent=d.updated_label||"Reciente";}
+      catch(e){$("lastSyncText").textContent="Sin conexión";}
+      renderHome();renderFoodList();renderMedicalList();renderPantry();
+    }
+
+    function renderHome(){
+      const act=FOOD.filter(a=>a.status==="active");
+      $("homeFoodCount").textContent=`${act.length} activas`;$("homeMedCount").textContent=`${MED.length} avisos`;$("pantryCount").textContent=getPantry().length;
+      $("homeUrgentBanner").innerHTML=act.length?`<div class="urgent-banner" onclick="openAlertModal('${act[0].id}')"><div class="urgent-icon">⚠️</div><div><h3>Última alerta alimentaria</h3><p>${act[0].title}</p></div></div>`:"";
+      if(MED.length){const m=MED[0];$("homeLatestMedical").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-size:.92rem;">Último aviso médico</strong><span class="tag ${m.badgeClass||'tag-blue'}" style="margin:0;">${m.source}</span></div><p class="muted" style="margin:0 0 8px;"><strong>${m.title}:</strong> ${m.summary}</p><button class="btn btn-soft" style="padding:8px 12px;font-size:.78rem;" onclick="goTo('medical')">Ver todas las alertas médicas →</button>`;}
+    }
+
+    function goTo(v){
+      if(v!=="scanner"&&camOn)stopCamera();
+      document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));$("view-"+v).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.nav===v));
+      if(v==="food")renderFoodList();if(v==="medical")renderMedicalList();if(v==="pantry")renderPantry();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    function hitBarcode(c){if(!c)return;if(navigator.vibrate)navigator.vibrate(100);$("cameraHint").textContent="✅ Código leído: "+c;$("barcodeInput").value=c;stopCamera();checkInput();}
+
+    async function startStream(deviceId=null){
+      if(stream)stream.getTracks().forEach(t=>t.stop());
+      const c=deviceId?{video:{deviceId:{exact:deviceId},width:{ideal:1920},height:{ideal:1080}},audio:false}:{video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false};
+      stream=await navigator.mediaDevices.getUserMedia(c);
+      const vid=$("camVideo");vid.srcObject=stream;await vid.play();
+      try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{focusMode:"continuous"}]});}catch(e){}
+      const devs=await navigator.mediaDevices.enumerateDevices();
+      lenses=devs.filter(d=>d.kind==="videoinput"&&!/front|frontal|user/i.test(d.label));
+      if(!lenses.length)lenses=devs.filter(d=>d.kind==="videoinput");
+      $("lensBtn").style.display=lenses.length>1?"inline-flex":"none";$("torchBtn").style.display="inline-flex";
+    }
+
+    async function toggleCamera(){
+      if(camOn){stopCamera();return;}
+      const hint=$("cameraHint");hint.style.display="block";hint.textContent="Preparando lector ZXing y cámara...";
+      try{
+        const det=await getDetector();$("scannerWrap").style.display="block";await startStream();
+        camOn=true;tries=0;$("cameraToggleBtn").textContent="⏹️ Detener cámara";
+        const cvs=document.createElement("canvas"),ctx=cvs.getContext("2d",{willReadFrequently:true});let busy=false;
+        scanTimer=setInterval(async()=>{
+          const v=$("camVideo");if(!camOn||busy||!v.videoWidth)return;busy=true;tries++;
+          try{
+            const s=Math.min(1,1000/v.videoWidth);cvs.width=Math.round(v.videoWidth*s);cvs.height=Math.round(v.videoHeight*s);
+            ctx.drawImage(v,0,0,cvs.width,cvs.height);const res=await det.detect(cvs);
+            if(res?.length&&res[0].rawValue){hitBarcode(res[0].rawValue);busy=false;return;}
+            hint.textContent=`Buscando barras... (intentos: ${tries}). Centra el código sobre la línea roja.`;
+          }catch(err){hint.textContent=`Error lector: ${err.message||err}`;}
+          busy=false;
+        },250);
+      }catch(e){stopCamera();hint.textContent=`Fallo al iniciar: ${e.message||e}`;}
+    }
+
+    async function switchLens(){if(!lenses.length)return;lensIdx=(lensIdx+1)%lenses.length;$("cameraHint").textContent=`Cambiando a lente ${lensIdx+1}/${lenses.length}...`;try{await startStream(lenses[lensIdx].deviceId);}catch(e){}}
+    async function toggleTorch(){const t=stream?.getVideoTracks()?.[0];if(!t)return;try{torch=!torch;await t.applyConstraints({advanced:[{torch}]});$("torchBtn").textContent=torch?"🔦 Apagar":"🔦 Luz";}catch(e){$("cameraHint").textContent="Tu móvil no permite flash desde la web.";}}
+
+    function stopCamera(){
+      if(scanTimer){clearInterval(scanTimer);scanTimer=null;}
+      if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+      camOn=false;torch=false;$("scannerWrap").style.display="none";$("torchBtn").style.display="none";$("lensBtn").style.display="none";
+      $("torchBtn").textContent="🔦 Luz";$("cameraToggleBtn").textContent="📷 Abrir escáner de código de barras";
+    }
+
+    async function scanPhotoFile(inp){
+      const f=inp.files?.[0];if(!f)return;if(camOn)stopCamera();
+      const hint=$("cameraHint");hint.style.display="block";hint.textContent="Cargando foto y motor ZXing...";const u=URL.createObjectURL(f);
+      try{
+        const det=await getDetector();
+        const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("Imagen ilegible"));i.src=u;});
+        const s=Math.min(1,1400/Math.max(img.width,img.height)),cvs=document.createElement("canvas");
+        cvs.width=Math.round(img.width*s);cvs.height=Math.round(img.height*s);cvs.getContext("2d").drawImage(img,0,0,cvs.width,cvs.height);
+        hint.textContent=`Analizando foto (${cvs.width}x${cvs.height})...`;
+        let found=await det.detect(cvs);
+        if(!found?.length){const rot=document.createElement("canvas");rot.width=cvs.height;rot.height=cvs.width;const rctx=rot.getContext("2d");rctx.translate(rot.width/2,rot.height/2);rctx.rotate(Math.PI/2);rctx.drawImage(cvs,-cvs.width/2,-cvs.height/2);found=await det.detect(rot);}
+        if(found?.length&&found[0].rawValue)hitBarcode(found[0].rawValue);
+        else hint.textContent="No se detectaron barras legibles en la foto. Acércate un poco más con buena luz.";
+      }catch(err){hint.textContent=`Error al leer foto: ${err.message||err}`;}
+      finally{URL.revokeObjectURL(u);inp.value="";}
+    }
+
+    async function checkInput(){
+      const raw=$("barcodeInput").value.trim(),box=$("scanResult");if(!raw)return;
+      box.innerHTML=`<div class="card">🔍 Consultando producto y cruzando con alertas...</div>`;
+      let p={code:raw,name:raw,brand:"Búsqueda manual",image:"",emoji:"🔎"};
+      if(/^\d{8,14}$/.test(raw)){
+        try{
+          const d=await(await fetch(`https://world.openfoodfacts.org/api/v2/product/${raw}.json`)).json();
+          if(d.status===1&&d.product)p={code:raw,name:d.product.product_name_es||d.product.product_name||"Producto",brand:d.product.brands||"Sin marca",image:d.product.image_front_small_url||"",emoji:"📦"};
+          else p={code:raw,name:"Código no registrado en Open Food Facts",brand:"Busca también por nombre (ej: 'pimienta')",image:"",emoji:"❓"};
+        }catch(e){}
+      }
+      lastProd=p;renderScanResult(p,findMatches(p.name+" "+p.brand));
+    }
+
+    function findMatches(txt){const q=txt.toLowerCase(),ws=q.split(/[\s,.;:()\-]+/).filter(w=>w.length>=4);return FOOD.filter(a=>(a.keywords||[]).some(k=>q.includes(k.toLowerCase()))||ws.some(w=>a.title.toLowerCase().includes(w)));}
+
+    function renderScanResult(p,ms){
+      const act=ms.find(m=>m.status==="active"),past=ms.find(m=>m.status==="past"),m=act||past;
+      let cls="status-ok",ttl="✅ Sin alertas relacionadas",msg="No constan alertas activas ni históricas para este producto.";
+      if(act){cls="status-danger";ttl=`🚨 ¡Posible alerta activa! (${ms.length})`;msg=act.title;}
+      else if(past){cls="status-warn";ttl="⚠️ Hubo una alerta en el pasado";msg=past.title;}
+      const thumb=p.image?`<img src="${p.image}" class="product-thumb"/>`:`<div class="product-thumb">${p.emoji}</div>`;
+      const lots=m?.affected_lots||[];
+      const lotBox=m?`<div class="lot-box"><div style="font-size:.82rem;font-weight:700;margin-bottom:6px;">🔎 Lotes:</div><div style="font-size:.78rem;color:var(--muted);margin-bottom:8px;">${lots.length?`Afectados: <strong>${lots.join(", ")}</strong>`:"Consulta los lotes en la ficha oficial."}</div>${lots.length?`<div class="input-group" style="margin-bottom:6px;"><input type="text" id="lotInput" placeholder="Tu lote..."/><button class="btn btn-primary" onclick="verifyLot('${m.id}')">Comprobar</button></div><div id="lotResult"></div>`:""}${m.url?`<a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Abrir ficha oficial →</a>`:""}</div>`:"";
+      $("scanResult").innerHTML=`<div class="status-box ${cls}"><div class="product-head">${thumb}<div><strong style="display:block;font-size:.98rem;">${p.name}</strong><span class="muted">${p.brand} · ${p.code}</span></div></div><div style="font-weight:700;margin-bottom:4px;">${ttl}</div><p style="margin:0;font-size:.85rem;">${msg}</p>${lotBox}<button class="btn btn-soft" style="width:100%;margin-top:12px;" onclick="saveToPantry()">⭐ Guardar en Nuestra Despensa</button></div>`;
+    }
+
+    function verifyLot(id){const a=FOOD.find(x=>x.id===id),v=$("lotInput").value.trim().toUpperCase();if(!v||!a)return;$("lotResult").innerHTML=(a.affected_lots||[]).some(l=>l.toUpperCase()===v)?`<div class="tag tag-danger" style="margin-top:6px;">❌ LOTE AFECTADO: No consumir</div>`:`<div class="tag tag-ok" style="margin-top:6px;">✅ No coincide con los lotes listados (${v})</div>`;}
+    function setFoodFilter(f,el){filter=f;document.querySelectorAll("#view-food .chip").forEach(c=>c.classList.remove("active-filter"));el.classList.add("active-filter");renderFoodList();}
+    function renderFoodList(){const q=($("foodSearch").value||"").toLowerCase(),l=FOOD.filter(a=>(filter==="all"||a.status===filter)&&(!q||(a.title+" "+(a.reason||"")).toLowerCase().includes(q)));$("foodList").innerHTML=l.length?l.map(a=>`<div class="card" style="cursor:pointer;" onclick="openAlertModal('${a.id}')"><span class="tag ${a.status==='active'?'tag-danger':'tag-warn'}">${a.status==='active'?'🔴 Activa':'🕒 Histórica'}</span><span class="tag tag-gray">${a.source}</span><h3 style="margin:6px 0;font-size:.96rem;">${a.title}</h3><p class="muted" style="margin:0 0 8px;">${a.reason||""}</p><div style="font-size:.78rem;font-weight:600;color:var(--primary);">Ver ficha y lotes →</div></div>`).join(""):`<div class="card muted">No hay alertas que coincidan.</div>`;}
+    function renderMedicalList(){$("medicalList").innerHTML=MED.length?MED.map(m=>`<div class="card"><span class="tag ${m.badgeClass||'tag-blue'}">${m.level}</span><span class="tag tag-gray">${m.region}</span><h3 style="margin:6px 0;font-size:.96rem;">${m.title}</h3><p class="muted" style="margin:0 0 8px;">${m.summary}</p><div style="display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--muted);"><span>${m.source} · ${m.updated}</span>${m.url?`<a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Leer →</a>`:""}</div></div>`).join(""):`<div class="card muted">Sin alertas médicas todavía.</div>`;}
+    function openAlertModal(id){const a=FOOD.find(x=>x.id===id);if(!a)return;const lots=(a.affected_lots||[]).length?a.affected_lots.join(", "):"Ver detalle en la ficha oficial";$("modalContent").innerHTML=`<span class="tag ${a.status==='active'?'tag-danger':'tag-warn'}">${a.status==='active'?'🔴 Alerta activa':'🕒 Alerta histórica'}</span><span class="tag tag-gray">${a.source}</span><h2 style="margin:8px 0 10px;font-size:1.12rem;">${a.title}</h2><p class="muted"><strong>Detalle:</strong> ${a.reason||""}</p><p class="muted"><strong>Lotes:</strong> ${lots}</p><div class="status-box ${a.status==='active'?'status-danger':'status-warn'}" style="margin-top:10px;"><strong>Recomendación:</strong> ${a.recommendation||"No consumir el producto afectado."}</div>${a.url?`<p style="margin-top:12px;"><a class="ext-link" href="${a.url}" target="_blank" rel="noopener">Abrir alerta oficial ↗</a></p>`:""}`;$("alertModal").classList.add("open");}
+    function closeModal(){$("alertModal").classList.remove("open");}
+    function getPantry(){return JSON.parse(localStorage.getItem("alertahogar_pantry")||"[]");}
+    function saveToPantry(){if(!lastProd)return;const p=getPantry();if(!p.some(x=>x.name===lastProd.name)){p.unshift(lastProd);localStorage.setItem("alertahogar_pantry",JSON.stringify(p));}renderHome();alert("Guardado en Nuestra Despensa");}
+    function removeFromPantry(i){const p=getPantry();p.splice(i,1);localStorage.setItem("alertahogar_pantry",JSON.stringify(p));renderHome();renderPantry();}
+    function renderPantry(){const p=getPantry();$("pantryList").innerHTML=p.length?p.map((x,i)=>{const act=findMatches(x.name+" "+x.brand).some(m=>m.status==="active");return `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><span class="tag ${act?'tag-danger':'tag-ok'}">${act?'⚠️ Alerta relacionada':'✅ Sin alertas'}</span><div style="font-weight:700;font-size:.95rem;">${x.name}</div><div class="muted" style="font-size:.78rem;">${x.brand}</div></div><button class="btn btn-soft" style="padding:8px 10px;" onclick="removeFromPantry(${i})">🗑️</button></div>`;}).join(""):`<div class="card muted">Todavía no has guardado productos.</div>`;}
+
+    initApp();loadAlerts();
+  </script>
+</body>
+</html>
