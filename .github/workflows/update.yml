@@ -21,7 +21,7 @@ jobs:
           python-version: "3.11"
 
       - name: Instalar librerías
-        run: pip install requests beautifulsoup4 pillow
+        run: pip install requests beautifulsoup4 pillow deep-translator
 
       - name: Generar iconos y recopilar alertas
         run: |
