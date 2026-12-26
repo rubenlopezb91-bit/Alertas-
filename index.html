@@ -308,7 +308,8 @@
       const fixed=(text||"").toUpperCase().replace(/\bL\s+(\d)/g,"L$1");
       const tokens=fixed.split(/[\s,;]+/).map(t=>t.replace(/^[^A-Z0-9]+|[^A-Z0-9]+$/g,""));
       return tokens.find(t=>{
-        if(!t||t.length<5||t.length>18||/[\/:]/.test(t))return false;
+        if(!t||t.length<5||t.length>18||/:/.test(t))return false;
+        if(/^\d{1,2}\/\d{2,4}$/.test(t)||/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(t))return false;
         if(/^(0[1-9]|1[0-2])20[23]\d$/.test(t)||/^20[23]\d$/.test(t)||/LITRO|ML|GR|KG|CONSUM/.test(t))return false;
         return (/[A-Z]/.test(t)&&/\d{3,}/.test(t))||/^\d{5,14}$/.test(t);
       })||"";
@@ -328,12 +329,13 @@
           const v=$("lotVideo");if(!lotCamOn||busy||!v.videoWidth)return;busy=true;
           try{
             const vw=v.videoWidth,vh=v.videoHeight,cw=Math.round(vw*0.6),ch=Math.round(vh*0.38);
-            cvs.width=cw;cvs.height=ch;ctx.filter="none";
-            ctx.drawImage(v,Math.round(vw*0.2),Math.round(vh*0.31),cw,ch,0,0,cw,ch);
-            const px=ctx.getImageData(0,0,cw,ch).data;let sum=0;for(let i=0;i<px.length;i+=40)sum+=(px[i]+px[i+1]+px[i+2])/3;
-            const dark=(sum/(px.length/40))<125;invertMode=!invertMode;
+            const dw=Math.round(cw*1.5),dh=Math.round(ch*1.5);
+            cvs.width=dw;cvs.height=dh;ctx.filter="none";
+            ctx.drawImage(v,Math.round(vw*0.2),Math.round(vh*0.31),cw,ch,0,0,dw,dh);
+            const px=ctx.getImageData(0,0,dw,dh).data;let sum=0;for(let i=0;i<px.length;i+=80)sum+=(px[i]+px[i+1]+px[i+2])/3;
+            const dark=(sum/(px.length/80))<125;invertMode=!invertMode;
             ctx.filter=(dark||invertMode)?"grayscale(1) invert(1) contrast(1.85)":"grayscale(1) contrast(1.75)";
-            ctx.drawImage(v,Math.round(vw*0.2),Math.round(vh*0.31),cw,ch,0,0,cw,ch);
+            ctx.drawImage(v,Math.round(vw*0.2),Math.round(vh*0.31),cw,ch,0,0,dw,dh);
 
             const {data:{text}}=await w.recognize(cvs);
             const clean=(text||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
@@ -360,8 +362,10 @@
       if(!norm)return;
       const allLots=[...new Set(lastMatches.flatMap(x=>x.affected_lots||[]))];
       const hit=allLots.some(l=>{const nl=l.toUpperCase().replace(/[^A-Z0-9]/g,"");return nl===norm||(cleanOcr&&cleanOcr.includes(nl));});
+      const near=!hit&&norm.length>=6&&allLots.find(l=>{const nl=l.toUpperCase().replace(/[^A-Z0-9]/g,"");return nl.length>=6&&nl.slice(0,6)===norm.slice(0,6);});
       const inText=!allLots.length&&lastMatches.some(a=>(a.reason+" "+a.title).toUpperCase().replace(/[^A-Z0-9]/g,"").includes(norm));
       if(hit||inText)$("lotResult").innerHTML=`<div class="tag tag-danger" style="margin-top:6px;">❌ LOTE AFECTADO (${raw}): No consumir</div>`;
+      else if(near)$("lotResult").innerHTML=`<div class="tag tag-warn" style="margin-top:6px;">⚠️ Muy parecido al lote afectado "${near}" (leído: ${raw}). Revisa la letra/barra final arriba.</div>`;
       else if(!allLots.length)$("lotResult").innerHTML=`<div class="tag tag-warn" style="margin-top:6px;">ℹ️ Leído "${raw}". Esta ficha no detalla lotes automáticos; revísalo en el comunicado AESAN.</div>`;
       else $("lotResult").innerHTML=`<div class="tag tag-ok" style="margin-top:6px;">✅ Lote "${raw}" seguro: no coincide con los afectados</div>`;
     }
