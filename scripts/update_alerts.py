@@ -1,4 +1,4 @@
-import json, os, re, hashlib
+import json, os, re, hashlib, time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 import requests
@@ -15,8 +15,23 @@ STOP = {"de", "la", "el", "en", "con", "por", "para", "del", "los", "las", "una"
 
 def to_es(txt):
     if not txt: return ""
-    try: return GoogleTranslator(source="en", target="es").translate(txt[:480]) or txt
-    except Exception: return txt
+    q = txt[:450]
+    try:
+        r = requests.get("https://translate.googleapis.com/translate_a/single", params={"client": "gtx", "sl": "en", "tl": "es", "dt": "t", "q": q}, headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
+        if r.status_code == 200:
+            res = "".join(p[0] for p in r.json()[0] if p and p[0])
+            if res and res.lower() != q.lower(): return res
+    except Exception: pass
+    try:
+        r = requests.get("https://api.mymemory.translated.net/get", params={"q": q, "langpair": "en|es"}, timeout=10)
+        if r.status_code == 200:
+            res = r.json().get("responseData", {}).get("translatedText", "")
+            if res and "MYMEMORY WARNING" not in res and res.lower() != q.lower(): return res
+    except Exception: pass
+    try:
+        return GoogleTranslator(source="en", target="es").translate(q) or txt
+    except Exception:
+        return txt
 
 def make_id(p, t): return f"{p}-{hashlib.md5(t.encode('utf-8')).hexdigest()[:10]}"
 
@@ -50,7 +65,7 @@ def extract_lots(txt):
         chunk = re.sub(r"\bL\s+(\d)", r"L\1", chunk)
         for part in re.split(r"[,;\s]+", chunk):
             p = part.strip(" .,:;()")
-            if not p or "/" in p and re.match(r"^\d{2}/\d{4}$", p): continue
+            if not p or ("/" in p and re.match(r"^\d{2}/\d{4}$", p)): continue
             if p.lower() in {"y", "de", "fin", "serie", "del"}: continue
             if re.match(r"^\d{1,4}$", p): continue
             if 4 <= len(p) <= 22 and any(c.isdigit() for c in p) and p not in lots:
@@ -146,7 +161,8 @@ def fetch_who_alerts():
                 se = clean_html(e.get("Summary") or "")
                 ses = to_es(se[:350]) if se else "Boletín oficial publicado por la OMS."
                 un = e.get("UrlName") or ""
-                items.append({"level": "Alerta Mundial OMS", "badgeClass": "tag-warn", "region": "Global", "source": "OMS (Traducido)", "title": to_es(te), "summary": (ses[:250] + "...") if len(ses) > 250 else ses, "updated": (e.get("PublicationDate") or "")[:10], "url": f"https://www.who.int/emergencies/disease-outbreak-news/item/{un}" if un else "https://www.who.int/emergencies/disease-outbreak-news"})
+                items.append({"level": "Alerta Mundial OMS", "badgeClass": "tag-warn", "region": "Global", "source": "OMS", "title": to_es(te), "summary": (ses[:250] + "...") if len(ses) > 250 else ses, "updated": (e.get("PublicationDate") or "")[:10], "url": f"https://www.who.int/emergencies/disease-outbreak-news/item/{un}" if un else "https://www.who.int/emergencies/disease-outbreak-news"})
+                time.sleep(0.2)
     except Exception: pass
     return items
 
@@ -160,7 +176,8 @@ def fetch_ecdc_alerts():
                 if not te: continue
                 de = clean_html(it.findtext("description") or "")
                 des = to_es(de[:350]) if de else "Actualización epidemiológica del centro europeo ECDC."
-                items.append({"level": "Europa (ECDC)", "badgeClass": "tag-blue", "region": "Europa", "source": "ECDC UE (Traducido)", "title": to_es(te), "summary": (des[:250] + "...") if len(des) > 250 else des, "updated": (it.findtext("pubDate") or "")[:16], "url": (it.findtext("link") or "").strip()})
+                items.append({"level": "Europa (ECDC)", "badgeClass": "tag-blue", "region": "Europa", "source": "ECDC UE", "title": to_es(te), "summary": (des[:250] + "...") if len(des) > 250 else des, "updated": (it.findtext("pubDate") or "")[:16], "url": (it.findtext("link") or "").strip()})
+                time.sleep(0.2)
     except Exception: pass
     return items
 
