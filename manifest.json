@@ -4,13 +4,14 @@
   "description": "Alertas alimentarias, escáner de productos y avisos médicos para la familia",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f3f6f8",
+  "background_color": "#0f172a",
   "theme_color": "#0f766e",
   "icons": [
     {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230f766e'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-size='56'>🛡️</text></svg>",
-      "sizes": "192x192",
-      "type": "image/svg+xml"
+      "src": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='512' y2='512' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%231e293b'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3ClinearGradient id='sh' x1='120' y1='72' x2='392' y2='440' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23cbd5e1'/%3E%3Cstop offset='50%25' stop-color='%2394a3b8'/%3E%3Cstop offset='100%25' stop-color='%23475569'/%3E%3C/linearGradient%3E%3ClinearGradient id='cr' x1='174' y1='166' x2='338' y2='330' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2334d399'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='url(%23bg)'/%3E%3Cpath d='M256 72C316 96 366 106 404 112Q420 115 420 132C420 264 376 368 266 436Q256 442 246 436C136 368 92 264 92 132Q92 115 108 112C146 106 196 96 256 72Z' fill='url(%23sh)'/%3E%3Cpath d='M256 88C310 109 357 119 396 124Q405 126 405 137C405 259 364 355 262 420Q256 424 250 420C148 355 107 259 107 137Q107 126 116 124C155 119 202 109 256 88Z' fill='none' stroke='rgba(255,255,255,0.42)' stroke-width='5'/%3E%3Cg fill='url(%23cr)'%3E%3Crect x='228' y='166' width='56' height='164' rx='14'/%3E%3Crect x='174' y='220' width='164' height='56' rx='14'/%3E%3C/g%3E%3C/svg%3E",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
