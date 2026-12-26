@@ -76,7 +76,7 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-row">
-        <div class="brand"><div class="brand-icon" id="headerLogo"></div><div><h1>AlertaHogar</h1><p>Cuidado familiar · v3.4</p></div></div>
+        <div class="brand"><div class="brand-icon" id="headerLogo"></div><div><h1>AlertaHogar</h1><p>Cuidado familiar · v3.5</p></div></div>
         <button class="sync-btn" onclick="loadAlerts(true)">🔄 Recargar</button>
       </div>
       <div class="sync-status"><span><span class="dot-live"></span>Última act.: <strong id="lastSyncText">Cargando...</strong></span><span>4x/día auto</span></div>
@@ -160,7 +160,7 @@
       if(ocrWorker)return ocrWorker;
       if(!window.Tesseract)await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=res;s.onerror=()=>rej(new Error("Sin conexión para OCR"));document.head.appendChild(s);});
       ocrWorker=await Tesseract.createWorker("eng");
-      await ocrWorker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/",tessedit_pageseg_mode:"7"});
+      await ocrWorker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/: ",tessedit_pageseg_mode:"11"});
       return ocrWorker;
     }
 
@@ -264,8 +264,8 @@
     }
 
     function findMatches(txt){
-      const q=txt.toLowerCase(),ws=q.split(/[\s,.;:()\-]+/).filter(w=>w.length>=4);
-      return FOOD.filter(a=>(a.keywords||[]).some(k=>new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}`,'i').test(q))||ws.some(w=>a.title.toLowerCase().includes(w)));
+      const q=txt.toLowerCase();
+      return FOOD.filter(a=>(a.keywords||[]).some(k=>new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}`,'i').test(q)));
     }
 
     function renderScanResult(p,ms,isCode){
@@ -300,6 +300,12 @@
       $("lotLensBtn").style.display=lotLenses.length>1?"inline-flex":"none";
     }
 
+    function pickLotToken(text){
+      const tokens=(text||"").toUpperCase().split(/[\s,;]+/);
+      return tokens.find(t=>/^[A-Z0-9\-\/]{5,18}$/.test(t)&&/[A-Z]/.test(t)&&/\d{2,}/.test(t)&&!/LITRO|ML|GR|KG/.test(t))
+          ||tokens.find(t=>/^\d{5,14}$/.test(t)&&!/^202\d$/.test(t))||"";
+    }
+
     async function toggleLotCam(id){
       if(lotCamOn){stopLotCam();return;}
       if(camOn)stopCamera();
@@ -308,28 +314,31 @@
         const w=await getOcrWorker();$("lotWrap").style.display="block";await startLotStream();
         lotCamOn=true;$("lotCamBtn").textContent="⏹️ Cerrar cámara";
         const cvs=document.createElement("canvas"),ctx=cvs.getContext("2d",{willReadFrequently:true}),a=FOOD.find(z=>z.id===id);
-        let busy=false,lastGuess="",same=0;
+        let busy=false,invertMode=false;
         lotTimer=setInterval(async()=>{
           const v=$("lotVideo");if(!lotCamOn||busy||!v.videoWidth)return;busy=true;
           try{
             const vw=v.videoWidth,vh=v.videoHeight,cw=Math.round(vw*0.6),ch=Math.round(vh*0.38);
-            cvs.width=cw;cvs.height=ch;ctx.filter="grayscale(1) contrast(1.75)";
+            cvs.width=cw;cvs.height=ch;
+            ctx.filter="none";ctx.drawImage(v,Math.round(vw*0.2),Math.round(vh*0.31),cw,ch,0,0,cw,ch);
+            // Comprobar brillo medio para saber si la etiqueta es oscura con letras blancas
+            const px=ctx.getImageData(0,0,cw,ch).data;let sum=0;for(let i=0;i<px.length;i+=40)sum+=(px[i]+px[i+1]+px[i+2])/3;
+            const dark=(sum/(px.length/40))<125;invertMode=!invertMode;
+            ctx.filter=(dark||invertMode)?"grayscale(1) invert(1) contrast(1.85)":"grayscale(1) contrast(1.75)";
             ctx.drawImage(v,Math.round(vw*0.2),Math.round(vh*0.31),cw,ch,0,0,cw,ch);
+
             const {data:{text}}=await w.recognize(cvs);
             const clean=(text||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
             const hit=(a?.affected_lots||[]).find(l=>clean.includes(l.toUpperCase().replace(/[^A-Z0-9]/g,"")));
-            const tok=(text||"").toUpperCase().match(/[A-Z0-9\-\/]{4,18}/g)||[];
-            const guess=hit||tok.find(t=>/\d/.test(t))||"";
-            if(hit){if(navigator.vibrate)navigator.vibrate(120);$("lotInput").value=hit;stopLotCam();verifyLot(id,clean);busy=false;return;}
+            const guess=hit||pickLotToken(text);
             if(guess){
-              if(guess===lastGuess)same++;else{lastGuess=guess;same=1;}
-              $("lotInput").value=guess;
-              out.innerHTML=`<div class="tag tag-blue" style="margin-top:6px;">🔎 Leyendo: ${guess} (mantén firme...)</div>`;
-              if(same>=2){if(navigator.vibrate)navigator.vibrate(80);stopLotCam();verifyLot(id,clean);busy=false;return;}
-            }else out.innerHTML=`<div class="tag tag-gray" style="margin-top:6px;">Separa el móvil 15 cm y encuadra el lote en el cuadro verde</div>`;
+              if(navigator.vibrate)navigator.vibrate(100);
+              $("lotInput").value=guess;stopLotCam();verifyLot(id,clean);busy=false;return;
+            }
+            out.innerHTML=`<div class="tag tag-gray" style="margin-top:6px;">Apunta al lote dentro del cuadro verde (a 15 cm)...</div>`;
           }catch(e){}
           busy=false;
-        },550);
+        },480);
       }catch(e){stopLotCam();out.innerHTML=`<div class="tag tag-warn" style="margin-top:6px;">Error cámara: ${e.message||e}</div>`;}
     }
 
@@ -340,13 +349,13 @@
       const a=FOOD.find(x=>x.id===id),raw=$("lotInput").value.trim().toUpperCase(),norm=raw.replace(/[^A-Z0-9]/g,"");
       if(!norm||!a)return;
       const hit=(a.affected_lots||[]).some(l=>{const nl=l.toUpperCase().replace(/[^A-Z0-9]/g,"");return nl===norm||(cleanOcr&&cleanOcr.includes(nl));});
-      $("lotResult").innerHTML=hit?`<div class="tag tag-danger" style="margin-top:6px;">❌ LOTE AFECTADO (${raw}): No consumir</div>`:`<div class="tag tag-ok" style="margin-top:6px;">✅ Leído "${raw}": no coincide con los lotes listados</div>`;
+      $("lotResult").innerHTML=hit?`<div class="tag tag-danger" style="margin-top:6px;">❌ LOTE AFECTADO (${raw}): No consumir</div>`:`<div class="tag tag-ok" style="margin-top:6px;">✅ Lote "${raw}" seguro: no coincide con los afectados</div>`;
     }
 
     function setFoodFilter(f,el){filter=f;document.querySelectorAll("#view-food .chip").forEach(c=>c.classList.remove("active-filter"));el.classList.add("active-filter");renderFoodList();}
     function renderFoodList(){const q=($("foodSearch").value||"").toLowerCase(),l=FOOD.filter(a=>(filter==="all"||a.status===filter)&&(!q||(a.title+" "+(a.reason||"")).toLowerCase().includes(q)));$("foodList").innerHTML=l.length?l.map(a=>`<div class="card" style="cursor:pointer;" onclick="openAlertModal('${a.id}')"><span class="tag ${a.status==='active'?'tag-danger':'tag-warn'}">${a.status==='active'?'🔴 Activa':'🕒 Histórica'}</span><span class="tag tag-gray">${a.source}</span><h3 style="margin:6px 0;font-size:.96rem;">${a.title}</h3><p class="muted" style="margin:0 0 8px;">${a.reason||""}</p><div style="font-size:.78rem;font-weight:600;color:var(--primary);">Ver motivo, marcas y lotes →</div></div>`).join(""):`<div class="card muted">No hay alertas que coincidan.</div>`;}
     function renderMedicalList(){$("medicalList").innerHTML=MED.length?MED.map(m=>`<div class="card"><span class="tag ${m.badgeClass||'tag-blue'}">${m.level}</span><span class="tag tag-gray">${m.region}</span><h3 style="margin:6px 0;font-size:.96rem;">${m.title}</h3><p class="muted" style="margin:0 0 8px;">${m.summary}</p><div style="display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--muted);"><span>${m.source} · ${m.updated}</span>${m.url?`<a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Leer →</a>`:""}</div></div>`).join(""):`<div class="card muted">Sin alertas médicas todavía.</div>`;}
-    function openAlertModal(id){const a=FOOD.find(x=>x.id===id);if(!a)return;const lots=(a.affected_lots||[]).length?a.affected_lots.join(", "):"Ver detalle en la ficha oficial",br=(a.brands||[]).join(", ");$("modalContent").innerHTML=`<span class="tag ${a.status==='active'?'tag-danger':'tag-warn'}">${a.status==='active'?'🔴 Alerta activa':'🕒 Alerta histórica'}</span><span class="tag tag-gray">${a.source}</span><h2 style="margin:8px 0 10px;font-size:1.12rem;">${a.title}</h2><p class="muted"><strong>Por qué existe esta alerta:</strong> ${a.reason||""}</p>${br?`<p class="muted"><strong>Marcas:</strong> ${br}</p>`:""}<p class="muted"><strong>Lotes:</strong> ${lots}</p><div class="status-box ${a.status==='active'?'status-danger':'status-warn'}" style="margin-top:10px;"><strong>Recomendación:</strong> ${a.recommendation||"No consumir el producto afectado."}</div>${a.url?`<p style="margin-top:12px;"><a class="ext-link" href="${a.url}" target="_blank" rel="noopener">Abrir alerta oficial ↗</a></p>`:""}`;$("alertModal").classList.add("open");}
+    function openAlertModal(id){const a=FOOD.find(x=>x.id===id);if(!a)return;const lots=(a.affected_lots||[]).length?a.affected_lots.join(", "):"Ver detalle en la ficha oficial",br=(a.brands||[]).join(", ");$("modalContent").innerHTML=`<span class="tag ${a.status==='active'?'tag-danger':'tag-warn'}">${a.status==='active'?'🔴 Alerta activa':'🕒 Alerta histórica'}</span><span class="tag tag-gray">${a.source}</span><h2 style="margin:8px 0 10px;font-size:1.12rem;">${a.title}</h2><p class="muted"><strong>Por qué existe esta alerta:</strong> ${a.reason||""}</p>${br?`<p class="muted"><strong>Marcas:</strong> ${br}</p>`:""}<p class="muted"><strong>Lotes:</strong> ${lots}</p><div class="status-box ${a.status==='active'?'status-danger':'status-warn'}" style="margin-top:10px;"><strong>Recomendación:</strong> ${a.recommendation||"No consumir el producto afectado."}</div>${a.url?`<p style="margin-top:12px;"><a class="ext-link" href="${m=a.url}" target="_blank" rel="noopener">Abrir alerta oficial ↗</a></p>`:""}`;$("alertModal").classList.add("open");}
     function closeModal(){$("alertModal").classList.remove("open");}
     function getPantry(){return JSON.parse(localStorage.getItem("alertahogar_pantry")||"[]");}
     function saveToPantry(){if(!lastProd)return;const p=getPantry();if(!p.some(x=>x.name===lastProd.name)){p.unshift(lastProd);localStorage.setItem("alertahogar_pantry",JSON.stringify(p));}renderHome();alert("Guardado en Nuestra Despensa");}
