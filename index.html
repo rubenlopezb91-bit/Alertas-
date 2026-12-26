@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AlertaHogar · Salud y Alimentos en Familia</title>
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="./manifest.json" />
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+  <style>
+    :root {
+      --bg: #f3f6f8;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --ok: #16a34a;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #e2e8f0;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: 92px;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.12);
+    }
+    header.topbar {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: white;
+      padding: 20px 20px 26px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+    }
+    .topbar-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 14px;
+      background: rgba(255,255,255,0.2); display: grid; place-items: center; font-size: 20px;
+    }
+    .brand h1 { margin: 0; font-size: 1.25rem; font-weight: 700; }
+    .brand p { margin: 2px 0 0; font-size: 0.78rem; opacity: 0.88; }
+    .sync-btn {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: white; padding: 8px 12px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .sync-status {
+      margin-top: 14px; background: rgba(255,255,255,0.14);
+      padding: 8px 12px; border-radius: 12px; font-size: 0.76rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .dot-live {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: #4ade80; margin-right: 6px; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.3);
+    }
+    main { padding: 18px 16px 20px; }
+    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .urgent-banner {
+      background: linear-gradient(135deg, #fee2e2 0%, #fff1f2 100%);
+      border: 1px solid var(--danger-border); border-radius: var(--radius);
+      padding: 14px 16px; margin-bottom: 18px; display: flex; gap: 12px;
+      align-items: flex-start; cursor: pointer; box-shadow: var(--shadow);
+    }
+    .urgent-icon {
+      background: var(--danger); color: white; width: 34px; height: 34px;
+      border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; font-size: 17px;
+    }
+    .urgent-banner h3 { margin: 0 0 3px; font-size: 0.9rem; color: #991b1b; }
+    .urgent-banner p { margin: 0; font-size: 0.8rem; color: #7f1d1d; line-height: 1.35; }
+    .section-title {
+      font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted); margin: 0 0 12px 4px;
+    }
+    .hero-btn {
+      width: 100%; border: none; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: white; border-radius: 24px; padding: 20px; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      cursor: pointer; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); margin-bottom: 14px;
+    }
+    .hero-btn h2 { margin: 0 0 5px; font-size: 1.12rem; }
+    .hero-btn p { margin: 0; font-size: 0.82rem; color: #cbd5e1; line-height: 1.35; }
+    .hero-badge {
+      width: 56px; height: 56px; border-radius: 18px;
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+      display: grid; place-items: center; font-size: 26px; flex-shrink: 0;
+    }
+    .bento-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .menu-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 16px; text-align: left; cursor: pointer; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 138px; position: relative;
+    }
+    .menu-card.full { grid-column: span 2; min-height: auto; flex-direction: row; align-items: center; gap: 14px; }
+    .menu-icon {
+      width: 44px; height: 44px; border-radius: 14px;
+      display: grid; place-items: center; font-size: 22px; margin-bottom: 12px;
+    }
+    .menu-card.full .menu-icon { margin-bottom: 0; flex-shrink: 0; }
+    .menu-card h3 { margin: 0 0 4px; font-size: 0.96rem; color: var(--text); }
+    .menu-card p { margin: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.3; }
+    .count-pill {
+      position: absolute; top: 14px; right: 14px;
+      font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .view-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .back-btn {
+      width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 18px; cursor: pointer; display: grid; place-items: center;
+    }
+    .view-header h2 { margin: 0; font-size: 1.15rem; }
+    .input-group { display: flex; gap: 8px; margin-bottom: 10px; }
+    input[type="text"], input[type="search"] {
+      width: 100%; padding: 12px 14px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--surface-soft); font-size: 0.95rem; outline: none;
+    }
+    input:focus { border-color: var(--primary); background: white; }
+    .btn {
+      border: none; border-radius: 14px; padding: 12px 16px;
+      font-weight: 600; font-size: 0.9rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-dark { background: #0f172a; color: white; width: 100%; }
+    .btn-soft { background: var(--surface-soft); border: 1px solid var(--border); color: var(--text); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+      padding: 7px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .chip.active-filter { background: var(--primary); color: white; border-color: var(--primary); }
+    #reader { width: 100%; border-radius: 16px; overflow: hidden; margin-top: 12px; background: #0f172a; }
+    .status-box { border-radius: 18px; padding: 16px; margin-top: 14px; border: 1px solid; }
+    .status-danger { background: var(--danger-bg); border-color: var(--danger-border); }
+    .status-warn { background: var(--warn-bg); border-color: var(--warn-border); }
+    .status-ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .product-head { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+    .product-thumb {
+      width: 58px; height: 58px; border-radius: 14px; object-fit: cover;
+      background: white; border: 1px solid var(--border); display: grid; place-items: center;
+      font-size: 26px; flex-shrink: 0;
+    }
+    .tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px; margin-right: 6px; margin-bottom: 6px;
+    }
+    .tag-danger { background: #fee2e2; color: #b91c1c; }
+    .tag-warn { background: #fef3c7; color: #b45309; }
+    .tag-ok { background: #dcfce7; color: #15803d; }
+    .tag-blue { background: #dbeafe; color: #1d4ed8; }
+    .tag-gray { background: #f1f5f9; color: #475569; }
+    .lot-box {
+      margin-top: 12px; background: white; border-radius: 14px;
+      padding: 12px; border: 1px solid var(--border);
+    }
+    nav.bottom-nav {
+      position: fixed; bottom: 0; width: 100%; max-width: 460px;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border); display: grid;
+      grid-template-columns: repeat(4, 1fr); padding: 8px 6px 12px; z-index: 20;
+    }
+    .nav-item {
+      border: none; background: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 0.7rem; font-weight: 600; cursor: pointer;
+    }
+    .nav-item span.ico { font-size: 1.25rem; }
+    .nav-item.active { color: var(--primary); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: flex-end; justify-content: center; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 460px; background: white;
+      border-top-left-radius: 26px; border-top-right-radius: 26px;
+      padding: 20px; max-height: 85vh; overflow-y: auto;
+    }
+    .muted { color: var(--muted); font-size: 0.84rem; line-height: 1.45; }
+    a.ext-link { color: var(--primary); font-weight: 600; font-size: 0.84rem; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-icon">🛡️</div>
+          <div>
+            <h1>AlertaHogar</h1>
+            <p>Cuidado familiar · Alimentos y Salud</p>
+          </div>
+        </div>
+        <button class="sync-btn" onclick="loadAlerts(true)">🔄 Recargar</button>
+      </div>
+      <div class="sync-status">
+        <span><span class="dot-live"></span>Última act.: <strong id="lastSyncText">Cargando...</strong></span>
+        <span>4x/día auto</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- INICIO -->
+      <section id="view-home" class="view active">
+        <div id="homeUrgentBanner"></div>
+
+        <p class="section-title">Accesos rápidos</p>
+
+        <button class="hero-btn" onclick="goTo('scanner')">
+          <div>
+            <h2>Escanear o Comprobar Producto</h2>
+            <p>Lee el código de barras con la cámara, escribe sus dígitos o busca por nombre y lote.</p>
+          </div>
+          <div class="hero-badge">📷</div>
+        </button>
+
+        <div class="bento-grid">
+          <button class="menu-card" onclick="goTo('food')">
+            <span class="count-pill tag-danger" id="homeFoodCount">0 activas</span>
+            <div class="menu-icon" style="background:#fef2f2;">🥗</div>
+            <div>
+              <h3>Alertas Alimentarias</h3>
+              <p>Productos retirados e historial de seguridad</p>
+            </div>
+          </button>
+
+          <button class="menu-card" onclick="goTo('medical')">
+            <span class="count-pill tag-blue" id="homeMedCount">0 avisos</span>
+            <div class="menu-icon" style="background:#eff6ff;">🌍</div>
+            <div>
+              <h3>Alertas Médicas</h3>
+              <p>OMS, Europa (ECDC), virus, gripe y brotes</p>
+            </div>
+          </button>
+
+          <button class="menu-card full" onclick="goTo('pantry')">
+            <div class="menu-icon" style="background:#f0fdf4;">⭐</div>
+            <div>
+              <h3>Nuestra Despensa (<span id="pantryCount">0</span> productos)</h3>
+              <p>Guarda lo que compráis en casa para revisarlo de un vistazo</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="card" id="homeLatestMedical"></div>
+      </section>
+
+      <!-- ESCÁNER -->
+      <section id="view-scanner" class="view">
+        <div class="view-header">
+          <button class="back-btn" onclick="goTo('home')">←</button>
+          <h2>Comprobar Producto</h2>
+        </div>
+
+        <div class="card">
+          <button class="btn btn-dark" id="cameraToggleBtn" onclick="toggleCamera()">
+            📷 Abrir cámara para escanear código
+          </button>
+          <div id="reader" style="display:none;"></div>
+          <p id="cameraHint" class="muted" style="margin:8px 0 0; font-size:0.76rem; display:none;"></p>
+
+          <div style="margin:16px 0 8px; font-size:0.84rem; font-weight:600;">
+            O introduce código de barras / nombre del alimento:
+          </div>
+          <div class="input-group">
+            <input type="text" id="barcodeInput" placeholder="Ej: 8480000... o 'pimienta'" />
+            <button class="btn btn-primary" onclick="checkInput()">Buscar</button>
+          </div>
+        </div>
+
+        <div id="scanResult"></div>
+      </section>
+
+      <!-- ALERTAS ALIMENTARIAS -->
+      <section id="view-food" class="view">
+        <div class="view-header">
+          <button class="back-btn" onclick="goTo('home')">←</button>
+          <h2>Alertas Alimentarias</h2>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <input type="search" id="foodSearch" placeholder="Buscar alimento, marca o toxina..." oninput="renderFoodList()" />
+          <div class="chips">
+            <button class="chip active-filter" onclick="setFoodFilter('all', this)">Todas</button>
+            <button class="chip" onclick="setFoodFilter('active', this)">🔴 Activas</button>
+            <button class="chip" onclick="setFoodFilter('past', this)">🕒 Históricas</button>
+          </div>
+        </div>
+
+        <div id="foodList"></div>
+      </section>
+
+      <!-- ALERTAS MÉDICAS -->
+      <section id="view-medical" class="view">
+        <div class="view-header">
+          <button class="back-btn" onclick="goTo('home')">←</button>
+          <h2>Alertas Médicas Mundiales</h2>
+        </div>
+        <div id="medicalList"></div>
+      </section>
+
+      <!-- MI DESPENSA -->
+      <section id="view-pantry" class="view">
+        <div class="view-header">
+          <button class="back-btn" onclick="goTo('home')">←</button>
+          <h2>Nuestra Despensa</h2>
+        </div>
+        <p class="muted" style="margin-top:0;">Productos guardados en este teléfono. Se comparan automáticamente con las alertas actuales.</p>
+        <div id="pantryList"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-nav="home" onclick="goTo('home')"><span class="ico">🏠</span><span>Inicio</span></button>
+      <button class="nav-item" data-nav="scanner" onclick="goTo('scanner')"><span class="ico">📷</span><span>Escáner</span></button>
+      <button class="nav-item" data-nav="food" onclick="goTo('food')"><span class="ico">🥗</span><span>Alimentos</span></button>
+      <button class="nav-item" data-nav="medical" onclick="goTo('medical')"><span class="ico">🌍</span><span>Salud</span></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="alertModal" onclick="closeModal()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div id="modalContent"></div>
+      <button class="btn btn-soft" style="width:100%; margin-top:14px;" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    let FOOD_ALERTS = [];
+    let MEDICAL_ALERTS = [];
+    let currentFoodFilter = "all";
+    let html5Scanner = null;
+    let cameraRunning = false;
+    let lastCheckedProduct = null;
+
+    async function loadAlerts(manual = false) {
+      const label = document.getElementById("lastSyncText");
+      if (manual) label.textContent = "Actualizando...";
+      try {
+        const res = await fetch(`./data/alerts.json?t=${Date.now()}`);
+        const data = await res.json();
+        FOOD_ALERTS = data.food_alerts || [];
+        MEDICAL_ALERTS = data.medical_alerts || [];
+        label.textContent = data.updated_label || "Reciente";
+      } catch (e) {
+        label.textContent = "Sin conexión";
+      }
+      renderHomeWidgets();
+      renderFoodList();
+      renderMedicalList();
+      renderPantry();
+    }
+
+    function renderHomeWidgets() {
+      const activeList = FOOD_ALERTS.filter(a => a.status === "active");
+      document.getElementById("homeFoodCount").textContent = `${activeList.length} activas`;
+      document.getElementById("homeMedCount").textContent = `${MEDICAL_ALERTS.length} avisos`;
+      document.getElementById("pantryCount").textContent = getPantry().length;
+
+      const banner = document.getElementById("homeUrgentBanner");
+      if (activeList.length > 0) {
+        const top = activeList[0];
+        banner.innerHTML = `
+          <div class="urgent-banner" onclick="openAlertModal('${top.id}')">
+            <div class="urgent-icon">⚠️</div>
+            <div>
+              <h3>Última alerta alimentaria</h3>
+              <p>${top.title}</p>
+            </div>
+          </div>`;
+      } else {
+        banner.innerHTML = "";
+      }
+
+      const medBox = document.getElementById("homeLatestMedical");
+      if (MEDICAL_ALERTS.length > 0) {
+        const m = MEDICAL_ALERTS[0];
+        medBox.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:0.92rem;">Último aviso médico</strong>
+            <span class="tag ${m.badgeClass || 'tag-blue'}" style="margin:0;">${m.source}</span>
+          </div>
+          <p class="muted" style="margin:0 0 8px;"><strong>${m.title}:</strong> ${m.summary}</p>
+          <button class="btn btn-soft" style="padding:8px 12px; font-size:0.78rem;" onclick="goTo('medical')">Ver todas las alertas médicas →</button>`;
+      }
+    }
+
+    function goTo(viewName) {
+      if (viewName !== "scanner" && cameraRunning) stopCamera();
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + viewName).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === viewName);
+      });
+      if (viewName === "food") renderFoodList();
+      if (viewName === "medical") renderMedicalList();
+      if (viewName === "pantry") renderPantry();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function toggleCamera() {
+      const readerEl = document.getElementById("reader");
+      const btn = document.getElementById("cameraToggleBtn");
+      const hint = document.getElementById("cameraHint");
+
+      if (cameraRunning) { await stopCamera(); return; }
+      if (typeof Html5Qrcode === "undefined") {
+        hint.style.display = "block";
+        hint.textContent = "No se pudo cargar la cámara. Usa la búsqueda manual.";
+        return;
+      }
+
+      readerEl.style.display = "block";
+      hint.style.display = "block";
+      hint.textContent = "Apunta al código de barras del envase...";
+      btn.textContent = "⏹️ Detener cámara";
+
+      try {
+        html5Scanner = new Html5Qrcode("reader");
+        await html5Scanner.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 250, height: 140 } },
+          (decodedText) => {
+            document.getElementById("barcodeInput").value = decodedText;
+            stopCamera();
+            checkInput();
+          },
+          () => {}
+        );
+        cameraRunning = true;
+      } catch (err) {
+        readerEl.style.display = "none";
+        btn.textContent = "📷 Abrir cámara para escanear código";
+        hint.textContent = "Permite el acceso a la cámara en tu navegador o escribe el código manualmente.";
+      }
+    }
+
+    async function stopCamera() {
+      if (html5Scanner && cameraRunning) {
+        try { await html5Scanner.stop(); } catch (e) {}
+      }
+      cameraRunning = false;
+      document.getElementById("reader").style.display = "none";
+      document.getElementById("cameraToggleBtn").textContent = "📷 Abrir cámara para escanear código";
+    }
+
+    async function checkInput() {
+      const raw = document.getElementById("barcodeInput").value.trim();
+      const resultBox = document.getElementById("scanResult");
+      if (!raw) return;
+
+      resultBox.innerHTML = `<div class="card">🔍 Consultando producto y cruzando con alertas oficiales...</div>`;
+      const isDigits = /^\d{8,14}$/.test(raw);
+      let product = { code: raw, name: raw, brand: "Búsqueda manual", image: "", emoji: "🔎" };
+
+      if (isDigits) {
+        try {
+          const resp = await fetch(`https://world.openfoodfacts.org/api/v2/product/${raw}.json`);
+          const data = await resp.json();
+          if (data.status === 1 && data.product) {
+            product = {
+              code: raw,
+              name: data.product.product_name_es || data.product.product_name || "Producto registrado",
+              brand: data.product.brands || "Marca no especificada",
+              image: data.product.image_front_small_url || "",
+              emoji: "📦"
+            };
+          } else {
+            product = {
+              code: raw,
+              name: "Código no encontrado en Open Food Facts",
+              brand: "Prueba escribiendo el nombre del alimento (ej: 'pimienta')",
+              image: "",
+              emoji: "❓"
+            };
+          }
+        } catch (e) {}
+      }
+
+      lastCheckedProduct = product;
+      const matches = findMatchingAlerts(product.name + " " + product.brand);
+      renderScanResult(product, matches);
+    }
+
+    function findMatchingAlerts(text) {
+      const q = text.toLowerCase();
+      const words = q.split(/[\s,.;:()\-]+/).filter(w => w.length >= 4);
+      return FOOD_ALERTS.filter(a => {
+        const kws = a.keywords || [];
+        return kws.some(k => q.includes(k.toLowerCase())) ||
+               words.some(w => a.title.toLowerCase().includes(w));
+      });
+    }
+
+    function renderScanResult(product, matches) {
+      const box = document.getElementById("scanResult");
+      const activeMatch = matches.find(m => m.status === "active");
+      const pastMatch = matches.find(m => m.status === "past");
+      const mainAlert = activeMatch || pastMatch;
+
+      let statusClass = "status-ok";
+      let statusTitle = "✅ Sin alertas relacionadas";
+      let statusMsg = "No constan alertas activas ni históricas coincidentes con este producto.";
+
+      if (activeMatch) {
+        statusClass = "status-danger";
+        statusTitle = `🚨 ¡Posible alerta activa relacionada! (${matches.length})`;
+        statusMsg = `${activeMatch.title}`;
+      } else if (pastMatch) {
+        statusClass = "status-warn";
+        statusTitle = "⚠️ Hubo una alerta relacionada en el pasado";
+        statusMsg = `${pastMatch.title}`;
+      }
+
+      const thumbHtml = product.image
+        ? `<img src="${product.image}" class="product-thumb" alt="Producto" />`
+        : `<div class="product-thumb">${product.emoji}</div>`;
+
+      const lots = mainAlert && mainAlert.affected_lots ? mainAlert.affected_lots : [];
+      const lotSection = mainAlert ? `
+        <div class="lot-box">
+          <div style="font-size:0.82rem; font-weight:700; margin-bottom:6px;">
+            🔎 Verificación de lote:
+          </div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">
+            ${lots.length ? `Lotes detectados: <strong>${lots.join(", ")}</strong>` : "Consulta los lotes exactos en la ficha oficial de la alerta."}
+          </div>
+          ${lots.length ? `
+            <div class="input-group" style="margin-bottom:6px;">
+              <input type="text" id="lotInput" placeholder="Escribe tu lote..." />
+              <button class="btn btn-primary" onclick="verifyLot('${mainAlert.id}')">Comprobar</button>
+            </div>
+            <div id="lotResult"></div>
+          ` : ""}
+          ${mainAlert.url ? `<a class="ext-link" href="${mainAlert.url}" target="_blank" rel="noopener">Abrir ficha oficial →</a>` : ""}
+        </div>` : "";
+
+      box.innerHTML = `
+        <div class="status-box ${statusClass}">
+          <div class="product-head">
+            ${thumbHtml}
+            <div>
+              <strong style="display:block; font-size:0.98rem;">${product.name}</strong>
+              <span class="muted">${product.brand} · ${product.code}</span>
+            </div>
+          </div>
+          <div style="font-weight:700; font-size:0.96rem; margin-bottom:4px;">${statusTitle}</div>
+          <p style="margin:0; font-size:0.85rem; line-height:1.45;">${statusMsg}</p>
+          ${lotSection}
+          <button class="btn btn-soft" style="width:100%; margin-top:12px;" onclick="saveToPantry()">
+            ⭐ Guardar en Nuestra Despensa
+          </button>
+        </div>`;
+    }
+
+    function verifyLot(alertId) {
+      const a = FOOD_ALERTS.find(x => x.id === alertId);
+      const val = document.getElementById("lotInput").value.trim().toUpperCase();
+      const out = document.getElementById("lotResult");
+      if (!val || !a) return;
+      const hit = (a.affected_lots || []).some(l => l.toUpperCase() === val);
+      out.innerHTML = hit
+        ? `<div class="tag tag-danger" style="margin-top:6px;">❌ LOTE AFECTADO: No consumir este envase</div>`
+        : `<div class="tag tag-ok" style="margin-top:6px;">✅ No coincide con los lotes listados (${val})</div>`;
+    }
+
+    function setFoodFilter(filter, el) {
+      currentFoodFilter = filter;
+      document.querySelectorAll("#view-food .chip").forEach(c => c.classList.remove("active-filter"));
+      el.classList.add("active-filter");
+      renderFoodList();
+    }
+
+    function renderFoodList() {
+      const q = (document.getElementById("foodSearch").value || "").toLowerCase();
+      const list = FOOD_ALERTS.filter(a => {
+        const matchesFilter = currentFoodFilter === "all" || a.status === currentFoodFilter;
+        const matchesText = !q || (a.title + " " + (a.reason || "")).toLowerCase().includes(q);
+        return matchesFilter && matchesText;
+      });
+      const container = document.getElementById("foodList");
+      if (!list.length) {
+        container.innerHTML = `<div class="card muted">No hay alertas que coincidan con tu búsqueda.</div>`;
+        return;
+      }
+      container.innerHTML = list.map(a => `
+        <div class="card" style="cursor:pointer;" onclick="openAlertModal('${a.id}')">
+          <span class="tag ${a.status === 'active' ? 'tag-danger' : 'tag-warn'}">
+            ${a.status === 'active' ? '🔴 Activa' : '🕒 Histórica'}
+          </span>
+          <span class="tag tag-gray">${a.source}</span>
+          <h3 style="margin:6px 0 6px; font-size:0.96rem;">${a.title}</h3>
+          <p class="muted" style="margin:0 0 8px;">${a.reason || ""}</p>
+          <div style="font-size:0.78rem; font-weight:600; color:var(--primary);">Ver ficha y lotes →</div>
+        </div>
+      `).join("");
+    }
+
+    function renderMedicalList() {
+      const container = document.getElementById("medicalList");
+      if (!MEDICAL_ALERTS.length) {
+        container.innerHTML = `<div class="card muted">Sin alertas médicas registradas todavía.</div>`;
+        return;
+      }
+      container.innerHTML = MEDICAL_ALERTS.map(m => `
+        <div class="card">
+          <span class="tag ${m.badgeClass || 'tag-blue'}">${m.level}</span>
+          <span class="tag tag-gray">${m.region}</span>
+          <h3 style="margin:6px 0 6px; font-size:0.96rem;">${m.title}</h3>
+          <p class="muted" style="margin:0 0 8px;">${m.summary}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; color:var(--muted);">
+            <span>${m.source} · ${m.updated}</span>
+            ${m.url ? `<a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Leer →</a>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openAlertModal(id) {
+      const a = FOOD_ALERTS.find(x => x.id === id);
+      if (!a) return;
+      const lots = (a.affected_lots || []).length ? a.affected_lots.join(", ") : "Ver detalle en la ficha oficial";
+      document.getElementById("modalContent").innerHTML = `
+        <span class="tag ${a.status === 'active' ? 'tag-danger' : 'tag-warn'}">
+          ${a.status === 'active' ? '🔴 Alerta activa' : '🕒 Alerta histórica'}
+        </span>
+        <span class="tag tag-gray">${a.source}</span>
+        <h2 style="margin:8px 0 10px; font-size:1.12rem;">${a.title}</h2>
+        <p class="muted"><strong>Detalle:</strong> ${a.reason || ""}</p>
+        <p class="muted"><strong>Lotes:</strong> ${lots}</p>
+        <div class="status-box ${a.status === 'active' ? 'status-danger' : 'status-warn'}" style="margin-top:10px;">
+          <strong>Recomendación:</strong> ${a.recommendation || "No consumir el producto afectado."}
+        </div>
+        ${a.url ? `<p style="margin-top:12px;"><a class="ext-link" href="${a.url}" target="_blank" rel="noopener">Abrir alerta oficial completa ↗</a></p>` : ""}
+      `;
+      document.getElementById("alertModal").classList.add("open");
+    }
+
+    function closeModal() { document.getElementById("alertModal").classList.remove("open"); }
+
+    function getPantry() { return JSON.parse(localStorage.getItem("alertahogar_pantry") || "[]"); }
+
+    function saveToPantry() {
+      if (!lastCheckedProduct) return;
+      const pantry = getPantry();
+      if (!pantry.some(p => p.name === lastCheckedProduct.name)) {
+        pantry.unshift(lastCheckedProduct);
+        localStorage.setItem("alertahogar_pantry", JSON.stringify(pantry));
+      }
+      renderHomeWidgets();
+      alert("Guardado en Nuestra Despensa");
+    }
+
+    function removeFromPantry(index) {
+      const pantry = getPantry();
+      pantry.splice(index, 1);
+      localStorage.setItem("alertahogar_pantry", JSON.stringify(pantry));
+      renderHomeWidgets();
+      renderPantry();
+    }
+
+    function renderPantry() {
+      const pantry = getPantry();
+      const box = document.getElementById("pantryList");
+      if (!pantry.length) {
+        box.innerHTML = `<div class="card muted">Todavía no has guardado productos. Busca o escanea uno y pulsa <strong>"Guardar en Nuestra Despensa"</strong>.</div>`;
+        return;
+      }
+      box.innerHTML = pantry.map((p, idx) => {
+        const hasActive = findMatchingAlerts(p.name + " " + p.brand).some(m => m.status === "active");
+        return `
+          <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <span class="tag ${hasActive ? 'tag-danger' : 'tag-ok'}">${hasActive ? '⚠️ Alerta relacionada' : '✅ Sin alertas'}</span>
+              <div style="font-weight:700; font-size:0.95rem;">${p.name}</div>
+              <div class="muted" style="font-size:0.78rem;">${p.brand}</div>
+            </div>
+            <button class="btn btn-soft" style="padding:8px 10px;" onclick="removeFromPantry(${idx})">🗑️</button>
+          </div>`;
+      }).join("");
+    }
+
+    loadAlerts();
+  </script>
+</body>
+</html>
