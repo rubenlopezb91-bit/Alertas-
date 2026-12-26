@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
-  <script src="https://cdn.jsdelivr.net/npm/barcode-detector@3/dist/iife/ponyfill.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/barcode-detector@3/dist/iife/polyfill.min.js"></script>
   <style>
     :root{--bg:#f3f6f8;--surface:#fff;--soft:#f8fafc;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--primary:#0f766e;--danger:#dc2626;--danger-bg:#fef2f2;--danger-bd:#fecaca;--warn-bg:#fffbeb;--warn-bd:#fde68a;--ok-bg:#f0fdf4;--ok-bd:#bbf7d0;--shadow:0 8px 24px rgba(15,23,42,.06);--r:20px}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -74,7 +74,7 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-row">
-        <div class="brand"><div class="brand-icon" id="headerLogo"></div><div><h1>AlertaHogar</h1><p>Cuidado familiar · v3.1</p></div></div>
+        <div class="brand"><div class="brand-icon" id="headerLogo"></div><div><h1>AlertaHogar</h1><p>Cuidado familiar · v3.2</p></div></div>
         <button class="sync-btn" onclick="loadAlerts(true)">🔄 Recargar</button>
       </div>
       <div class="sync-status"><span><span class="dot-live"></span>Última act.: <strong id="lastSyncText">Cargando...</strong></span><span>4x/día auto</span></div>
@@ -103,8 +103,8 @@
           </div>
           <div class="scanner-wrap" id="scannerWrap"><video id="camVideo" autoplay playsinline muted></video><div class="laser-guide"></div></div>
           <p id="cameraHint" class="muted" style="margin:8px 0 0;font-size:.76rem;display:none;"></p>
-          <div style="margin:16px 0 8px;font-size:.84rem;font-weight:600;">O escribe los números del código / nombre:</div>
-          <div class="input-group"><input type="text" id="barcodeInput" placeholder="Ej: 8480000... o 'pimienta'" /><button class="btn btn-primary" onclick="checkInput()">Buscar</button></div>
+          <div style="margin:16px 0 8px;font-size:.84rem;font-weight:600;">O escribe el código, producto o marca:</div>
+          <div class="input-group"><input type="text" id="barcodeInput" placeholder="Ej: 8480000... o nombre del producto" /><button class="btn btn-primary" onclick="checkInput()">Buscar</button></div>
         </div>
         <div id="scanResult"></div>
       </section>
@@ -148,11 +148,7 @@
 
     async function getDetector(){
       if(detector)return detector;
-      if(window.BarcodeDetectionAPI?.BarcodeDetector){
-        await window.BarcodeDetectionAPI.prepareZXingModule({fireImmediately:true});
-        detector=new window.BarcodeDetectionAPI.BarcodeDetector({formats:FORMATS});
-        return detector;
-      }
+      if(window.BarcodeDetectionAPI?.BarcodeDetector){await window.BarcodeDetectionAPI.prepareZXingModule({fireImmediately:true});detector=new window.BarcodeDetectionAPI.BarcodeDetector({formats:FORMATS});return detector;}
       if(typeof BarcodeDetector!=="undefined"){detector=new BarcodeDetector({formats:FORMATS});return detector;}
       throw new Error("El motor ZXing no cargó. Recarga con Internet.");
     }
@@ -240,43 +236,83 @@
       finally{URL.revokeObjectURL(u);inp.value="";}
     }
 
-    async function checkInput(){
-      const raw=$("barcodeInput").value.trim(),box=$("scanResult");if(!raw)return;
-      box.innerHTML=`<div class="card">🔍 Consultando producto y cruzando con alertas...</div>`;
-      let p={code:raw,name:raw,brand:"Búsqueda manual",image:"",emoji:"🔎"};
-      if(/^\d{8,14}$/.test(raw)){
+    async function lookupOpenCatalog(code){
+      const hosts=["world.openfoodfacts.org","world.openproductsfacts.org","world.openbeautyfacts.org"];
+      for(const h of hosts){
         try{
-          const d=await(await fetch(`https://world.openfoodfacts.org/api/v2/product/${raw}.json`)).json();
-          if(d.status===1&&d.product)p={code:raw,name:d.product.product_name_es||d.product.product_name||"Producto",brand:d.product.brands||"Sin marca",image:d.product.image_front_small_url||"",emoji:"📦"};
-          else p={code:raw,name:"Código no registrado en Open Food Facts",brand:"Busca también por nombre (ej: 'pimienta')",image:"",emoji:"❓"};
+          const d=await(await fetch(`https://${h}/api/v2/product/${code}.json`)).json();
+          if(d.status===1&&d.product){
+            return {found:true,code,name:d.product.product_name_es||d.product.product_name||"Producto registrado",brand:d.product.brands||"Marca no indicada",image:d.product.image_front_small_url||"",emoji:"📦"};
+          }
         }catch(e){}
       }
-      lastProd=p;renderScanResult(p,findMatches(p.name+" "+p.brand));
+      return {found:false,code,name:"Código no registrado en el catálogo abierto",brand:"No aparece en Open Food Facts",image:"",emoji:"❓"};
     }
 
-    function findMatches(txt){const q=txt.toLowerCase(),ws=q.split(/[\s,.;:()\-]+/).filter(w=>w.length>=4);return FOOD.filter(a=>(a.keywords||[]).some(k=>q.includes(k.toLowerCase()))||ws.some(w=>a.title.toLowerCase().includes(w)));}
+    async function checkInput(){
+      const raw=$("barcodeInput").value.trim(),box=$("scanResult");if(!raw)return;
+      box.innerHTML=`<div class="card">🔍 Identificando producto y comprobando alertas oficiales...</div>`;
+      const isCode=/^\d{8,14}$/.test(raw);
+      let p={found:true,code:raw,name:raw,brand:"Búsqueda por nombre",image:"",emoji:"🔎"};
+      let ms=[];
+      if(isCode){
+        const direct=FOOD.filter(a=>(a.barcodes||[]).includes(raw));
+        p=await lookupOpenCatalog(raw);
+        ms=direct.length?direct:(p.found?findMatches(p.name+" "+p.brand):[]);
+      }else{
+        ms=findMatches(raw);
+      }
+      lastProd=p;
+      renderScanResult(p,ms,isCode);
+    }
 
-    function renderScanResult(p,ms){
+    function findMatches(txt){
+      const q=txt.toLowerCase();
+      const ws=q.split(/[\s,.;:()\-]+/).filter(w=>w.length>=4);
+      return FOOD.filter(a=>(a.keywords||[]).some(k=>new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}`,'i').test(q))||ws.some(w=>a.title.toLowerCase().includes(w)));
+    }
+
+    function renderScanResult(p,ms,isCode){
+      if(isCode&&!p.found&&!ms.length){
+        $("scanResult").innerHTML=`
+          <div class="status-box status-warn">
+            <div class="product-head"><div class="product-thumb">❓</div><div><strong style="display:block;font-size:.98rem;">Producto no identificado por código</strong><span class="muted">Código ${p.code}</span></div></div>
+            <p style="margin:0 0 8px;font-size:.85rem;line-height:1.45;">Este código concreto no figura en la base pública de supermercados ni aparece directamente en alertas de AESAN. <strong>Para confirmarlo al 100 %</strong>, escribe el nombre del alimento o la marca de la etiqueta:</p>
+            <div class="input-group" style="margin-bottom:0;"><input type="text" id="manualNameFallback" placeholder="Ej: pimienta, queso, galletas..."/><button class="btn btn-primary" onclick="$('barcodeInput').value=$('manualNameFallback').value;checkInput()">Comprobar</button></div>
+          </div>`;
+        return;
+      }
+
       const act=ms.find(m=>m.status==="active"),past=ms.find(m=>m.status==="past"),m=act||past;
-      let cls="status-ok",ttl="✅ Sin alertas relacionadas",msg="No constan alertas activas ni históricas para este producto.";
-      if(act){cls="status-danger";ttl=`🚨 ¡Posible alerta activa! (${ms.length})`;msg=act.title;}
+      let cls="status-ok",ttl="✅ Sin alertas relacionadas",msg="Este producto no coincide con ninguna alerta alimentaria activa ni pasada en nuestra base de datos.";
+      if(act){cls="status-danger";ttl=`🚨 ¡Alerta alimentaria relacionada!`;msg=act.title;}
       else if(past){cls="status-warn";ttl="⚠️ Hubo una alerta en el pasado";msg=past.title;}
+
       const thumb=p.image?`<img src="${p.image}" class="product-thumb"/>`:`<div class="product-thumb">${p.emoji}</div>`;
-      const lots=m?.affected_lots||[];
-      const lotBox=m?`<div class="lot-box"><div style="font-size:.82rem;font-weight:700;margin-bottom:6px;">🔎 Lotes:</div><div style="font-size:.78rem;color:var(--muted);margin-bottom:8px;">${lots.length?`Afectados: <strong>${lots.join(", ")}</strong>`:"Consulta los lotes en la ficha oficial."}</div>${lots.length?`<div class="input-group" style="margin-bottom:6px;"><input type="text" id="lotInput" placeholder="Tu lote..."/><button class="btn btn-primary" onclick="verifyLot('${m.id}')">Comprobar</button></div><div id="lotResult"></div>`:""}${m.url?`<a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Abrir ficha oficial →</a>`:""}</div>`:"";
-      $("scanResult").innerHTML=`<div class="status-box ${cls}"><div class="product-head">${thumb}<div><strong style="display:block;font-size:.98rem;">${p.name}</strong><span class="muted">${p.brand} · ${p.code}</span></div></div><div style="font-weight:700;margin-bottom:4px;">${ttl}</div><p style="margin:0;font-size:.85rem;">${msg}</p>${lotBox}<button class="btn btn-soft" style="width:100%;margin-top:12px;" onclick="saveToPantry()">⭐ Guardar en Nuestra Despensa</button></div>`;
+      const lots=m?.affected_lots||[],brands=(m?.brands||[]).join(", ");
+      const detailHtml=m?`
+        <p style="margin:8px 0 0;font-size:.84rem;line-height:1.45;"><strong>Motivo:</strong> ${m.reason||""}</p>
+        ${brands?`<p style="margin:6px 0 0;font-size:.82rem;"><strong>Marcas afectadas:</strong> ${brands}</p>`:""}
+        <div class="lot-box">
+          <div style="font-size:.82rem;font-weight:700;margin-bottom:6px;">🔎 Comprobación de lote:</div>
+          <div style="font-size:.78rem;color:var(--muted);margin-bottom:8px;">${lots.length?`Lotes afectados: <strong>${lots.join(", ")}</strong>`:"Revisa los lotes o formatos exactos en la ficha oficial."}</div>
+          ${lots.length?`<div class="input-group" style="margin-bottom:6px;"><input type="text" id="lotInput" placeholder="Escribe tu lote..."/><button class="btn btn-primary" onclick="verifyLot('${m.id}')">Comprobar</button></div><div id="lotResult"></div>`:""}
+          ${m.url?`<a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Ver comunicado oficial AESAN →</a>`:""}
+        </div>`:"";
+
+      $("scanResult").innerHTML=`<div class="status-box ${cls}"><div class="product-head">${thumb}<div><strong style="display:block;font-size:.98rem;">${p.name}</strong><span class="muted">${p.brand} · ${p.code}</span></div></div><div style="font-weight:700;margin-bottom:4px;">${ttl}</div><p style="margin:0;font-size:.85rem;">${msg}</p>${detailHtml}<button class="btn btn-soft" style="width:100%;margin-top:12px;" onclick="saveToPantry()">⭐ Guardar en Nuestra Despensa</button></div>`;
     }
 
     function verifyLot(id){const a=FOOD.find(x=>x.id===id),v=$("lotInput").value.trim().toUpperCase();if(!v||!a)return;$("lotResult").innerHTML=(a.affected_lots||[]).some(l=>l.toUpperCase()===v)?`<div class="tag tag-danger" style="margin-top:6px;">❌ LOTE AFECTADO: No consumir</div>`:`<div class="tag tag-ok" style="margin-top:6px;">✅ No coincide con los lotes listados (${v})</div>`;}
     function setFoodFilter(f,el){filter=f;document.querySelectorAll("#view-food .chip").forEach(c=>c.classList.remove("active-filter"));el.classList.add("active-filter");renderFoodList();}
-    function renderFoodList(){const q=($("foodSearch").value||"").toLowerCase(),l=FOOD.filter(a=>(filter==="all"||a.status===filter)&&(!q||(a.title+" "+(a.reason||"")).toLowerCase().includes(q)));$("foodList").innerHTML=l.length?l.map(a=>`<div class="card" style="cursor:pointer;" onclick="openAlertModal('${a.id}')"><span class="tag ${a.status==='active'?'tag-danger':'tag-warn'}">${a.status==='active'?'🔴 Activa':'🕒 Histórica'}</span><span class="tag tag-gray">${a.source}</span><h3 style="margin:6px 0;font-size:.96rem;">${a.title}</h3><p class="muted" style="margin:0 0 8px;">${a.reason||""}</p><div style="font-size:.78rem;font-weight:600;color:var(--primary);">Ver ficha y lotes →</div></div>`).join(""):`<div class="card muted">No hay alertas que coincidan.</div>`;}
+    function renderFoodList(){const q=($("foodSearch").value||"").toLowerCase(),l=FOOD.filter(a=>(filter==="all"||a.status===filter)&&(!q||(a.title+" "+(a.reason||"")).toLowerCase().includes(q)));$("foodList").innerHTML=l.length?l.map(a=>`<div class="card" style="cursor:pointer;" onclick="openAlertModal('${a.id}')"><span class="tag ${a.status==='active'?'tag-danger':'tag-warn'}">${a.status==='active'?'🔴 Activa':'🕒 Histórica'}</span><span class="tag tag-gray">${a.source}</span><h3 style="margin:6px 0;font-size:.96rem;">${a.title}</h3><p class="muted" style="margin:0 0 8px;">${a.reason||""}</p><div style="font-size:.78rem;font-weight:600;color:var(--primary);">Ver motivo, marcas y lotes →</div></div>`).join(""):`<div class="card muted">No hay alertas que coincidan.</div>`;}
     function renderMedicalList(){$("medicalList").innerHTML=MED.length?MED.map(m=>`<div class="card"><span class="tag ${m.badgeClass||'tag-blue'}">${m.level}</span><span class="tag tag-gray">${m.region}</span><h3 style="margin:6px 0;font-size:.96rem;">${m.title}</h3><p class="muted" style="margin:0 0 8px;">${m.summary}</p><div style="display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--muted);"><span>${m.source} · ${m.updated}</span>${m.url?`<a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Leer →</a>`:""}</div></div>`).join(""):`<div class="card muted">Sin alertas médicas todavía.</div>`;}
-    function openAlertModal(id){const a=FOOD.find(x=>x.id===id);if(!a)return;const lots=(a.affected_lots||[]).length?a.affected_lots.join(", "):"Ver detalle en la ficha oficial";$("modalContent").innerHTML=`<span class="tag ${a.status==='active'?'tag-danger':'tag-warn'}">${a.status==='active'?'🔴 Alerta activa':'🕒 Alerta histórica'}</span><span class="tag tag-gray">${a.source}</span><h2 style="margin:8px 0 10px;font-size:1.12rem;">${a.title}</h2><p class="muted"><strong>Detalle:</strong> ${a.reason||""}</p><p class="muted"><strong>Lotes:</strong> ${lots}</p><div class="status-box ${a.status==='active'?'status-danger':'status-warn'}" style="margin-top:10px;"><strong>Recomendación:</strong> ${a.recommendation||"No consumir el producto afectado."}</div>${a.url?`<p style="margin-top:12px;"><a class="ext-link" href="${a.url}" target="_blank" rel="noopener">Abrir alerta oficial ↗</a></p>`:""}`;$("alertModal").classList.add("open");}
+    function openAlertModal(id){const a=FOOD.find(x=>x.id===id);if(!a)return;const lots=(a.affected_lots||[]).length?a.affected_lots.join(", "):"Ver detalle en la ficha oficial",br=(a.brands||[]).join(", ");$("modalContent").innerHTML=`<span class="tag ${a.status==='active'?'tag-danger':'tag-warn'}">${a.status==='active'?'🔴 Alerta activa':'🕒 Alerta histórica'}</span><span class="tag tag-gray">${a.source}</span><h2 style="margin:8px 0 10px;font-size:1.12rem;">${a.title}</h2><p class="muted"><strong>Por qué existe esta alerta:</strong> ${a.reason||""}</p>${br?`<p class="muted"><strong>Marcas:</strong> ${br}</p>`:""}<p class="muted"><strong>Lotes:</strong> ${lots}</p><div class="status-box ${a.status==='active'?'status-danger':'status-warn'}" style="margin-top:10px;"><strong>Recomendación:</strong> ${a.recommendation||"No consumir el producto afectado."}</div>${a.url?`<p style="margin-top:12px;"><a class="ext-link" href="${a.url}" target="_blank" rel="noopener">Abrir alerta oficial ↗</a></p>`:""}`;$("alertModal").classList.add("open");}
     function closeModal(){$("alertModal").classList.remove("open");}
     function getPantry(){return JSON.parse(localStorage.getItem("alertahogar_pantry")||"[]");}
     function saveToPantry(){if(!lastProd)return;const p=getPantry();if(!p.some(x=>x.name===lastProd.name)){p.unshift(lastProd);localStorage.setItem("alertahogar_pantry",JSON.stringify(p));}renderHome();alert("Guardado en Nuestra Despensa");}
     function removeFromPantry(i){const p=getPantry();p.splice(i,1);localStorage.setItem("alertahogar_pantry",JSON.stringify(p));renderHome();renderPantry();}
-    function renderPantry(){const p=getPantry();$("pantryList").innerHTML=p.length?p.map((x,i)=>{const act=findMatches(x.name+" "+x.brand).some(m=>m.status==="active");return `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><span class="tag ${act?'tag-danger':'tag-ok'}">${act?'⚠️ Alerta relacionada':'✅ Sin alertas'}</span><div style="font-weight:700;font-size:.95rem;">${x.name}</div><div class="muted" style="font-size:.78rem;">${x.brand}</div></div><button class="btn btn-soft" style="padding:8px 10px;" onclick="removeFromPantry(${i})">🗑️</button></div>`;}).join(""):`<div class="card muted">Todavía no has guardado productos.</div>`;}
+    function renderPantry(){const p=getPantry();$("pantryList").innerHTML=p.length?p.map((x,i)=>{const act=x.found!==false&&findMatches(x.name+" "+x.brand).some(m=>m.status==="active");return `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><span class="tag ${act?'tag-danger':'tag-ok'}">${act?'⚠️ Alerta relacionada':'✅ Sin alertas'}</span><div style="font-weight:700;font-size:.95rem;">${x.name}</div><div class="muted" style="font-size:.78rem;">${x.brand}</div></div><button class="btn btn-soft" style="padding:8px 10px;" onclick="removeFromPantry(${i})">🗑️</button></div>`;}).join(""):`<div class="card muted">Todavía no has guardado productos.</div>`;}
 
     initApp();loadAlerts();
   </script>
