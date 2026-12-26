@@ -10,8 +10,8 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; AlertaHogarBot/1.0)"}
 
 NOISE = ["first_page", "arrow_forward_ios", "arrow_forward", "arrow_back", "error_outline", "calendar_today", "expand_more", "Volver atrás", "cookie", "pill", "search", "close", "share"]
 BAD_TITLES = ["buscador de alertas", "red de alerta alimentaria", "laboratorio de biotoxinas", "control oficial y red", "alertas alimentarias de interés", "datos abiertos"]
-BILINGUAL = {"pepper": ["pimienta", "pimiento"], "salmonella": ["salmonela", "salmonella"], "listeria": ["listeria"], "cheese": ["queso"], "milk": ["leche"], "chicken": ["pollo"], "egg": ["huevo", "huevos"], "peanut": ["cacahuete"], "chocolate": ["chocolate", "cacao"], "oil": ["aceite"], "sauce": ["salsa"], "spice": ["especias", "pimienta"], "gluten": ["gluten"], "soy": ["soja"]}
-STOP = {"de", "la", "el", "en", "con", "por", "para", "del", "los", "las", "una", "uno", "unos", "unas", "y", "o", "a", "al", "se", "su", "posible", "presencia", "alerta", "alimentaria", "alimentarias", "producto", "productos", "varios", "lotes", "lote", "marca", "marcas", "sobre", "ampliación", "ampliacion", "información", "informacion", "procedente", "procedentes", "españa", "espana", "brasil", "francia", "italia", "alemania", "altamente", "tóxicas", "toxicas", "tóxica", "toxica", "semillas", "ver", "más", "mas", "aesan", "ref", "comerciales", "nombre", "envase", "diferentes", "presentaciones", "mezcla"}
+BILINGUAL = {"pepper": ["pimienta", "pimiento"], "salmonella": ["salmonela", "salmonella"], "listeria": ["listeria"], "cheese": ["queso"], "milk": ["leche"], "chicken": ["pollo"], "egg": ["huevo", "huevos"], "peanut": ["cacahuete"], "chocolate": ["chocolate", "cacao"], "sauce": ["salsa"], "spice": ["especias", "pimienta"], "gluten": ["gluten"], "soy": ["soja"]}
+STOP = {"de", "la", "el", "en", "con", "por", "para", "del", "los", "las", "una", "uno", "unos", "unas", "y", "o", "a", "al", "se", "su", "posible", "presencia", "alerta", "alimentaria", "alimentarias", "producto", "productos", "varios", "varias", "lotes", "lote", "marca", "marcas", "sobre", "ampliación", "ampliacion", "información", "informacion", "procedente", "procedentes", "españa", "espana", "brasil", "francia", "italia", "alemania", "altamente", "tóxicas", "toxicas", "tóxica", "toxica", "semillas", "ver", "más", "mas", "aesan", "ref", "comerciales", "nombre", "envase", "diferentes", "presentaciones", "mezcla", "mezclas", "aceite", "oliva", "virgen", "extra", "grano", "bolsa", "bote", "sazonadores"}
 
 def to_es(txt):
     if not txt: return ""
@@ -39,27 +39,32 @@ def extract_keywords(title, brands, detail):
             kws.append(w)
             for bw in BILINGUAL.get(w, []):
                 if bw not in kws: kws.append(bw)
-    for ph in ["pimienta rosa", "pimienta multicolor", "aceite picante", "salsa barbacoa", "pasta blanda"]:
+    for ph in ["pimienta rosa", "pimienta multicolor", "pimienta variada", "aceite picante", "salsa barbacoa", "pasta blanda"]:
         if ph in (title + " " + detail).lower() and ph not in kws: kws.insert(0, ph)
-    return kws[:20]
+    return kws[:25]
 
 def extract_lots(txt):
     lots = []
-    for c in re.findall(r"N[úu]mero[s]?\s+de\s+lote[s]?\s*[:\-]\s*([^\n\.;]+)", txt, flags=re.I):
-        for p in re.split(r"[,;y\s]+", c):
-            p = p.strip(" .,:;")
-            if 3 <= len(p) <= 22 and any(x.isdigit() for x in p) and p not in lots: lots.append(p)
-    if not lots:
-        for m in re.findall(r"\bL[\-\.]?\d{3,12}[A-Z0-9]*\b", txt):
-            if m not in lots: lots.append(m)
-    return lots[:12]
+    pat = r"(?:N[úu]mero[s]?\s+de\s+lote[s]?(?:\s+y\s+fecha[^:\n]{0,40})?|Lote[s]?)\s*[:\-]\s*([^\n]+?)(?=\s+(?:Peso|Volumen|Temperatura|Fecha|Aspecto|Formato|Marca|Nombre|Se adjunta|EAN|C[óo]digo|Etiqueta|Según)|\.|\n|$)"
+    for chunk in re.findall(pat, txt, flags=re.I):
+        chunk = re.sub(r"\bL\s+(\d)", r"L\1", chunk)
+        for part in re.split(r"[,;\s]+", chunk):
+            p = part.strip(" .,:;()")
+            if not p or "/" in p and re.match(r"^\d{2}/\d{4}$", p): continue
+            if p.lower() in {"y", "de", "fin", "serie", "del"}: continue
+            if re.match(r"^\d{1,4}$", p): continue
+            if 4 <= len(p) <= 22 and any(c.isdigit() for c in p) and p not in lots:
+                lots.append(p)
+    return lots[:45]
 
 def extract_brands(txt):
     out = []
-    for b in re.findall(r"(?:Nombre\s+de\s+marca(?:\s+comercial)?|Marca[s]?)\s*[:\s]+([^\.;\n]{2,45})", txt, flags=re.I):
-        b = b.strip(" .,:;")
-        if b and b.lower() not in {"comercial", "comerciales"} and b not in out: out.append(b)
-    return out[:8]
+    pat = r"(?:Nombre\s+de\s+marca(?:\s+comercial)?|MARCA|Marca)\s*[:\s]+([^\.;\n]{2,40}?)(?=\s+(?:Nombre|Aspecto|Formato|Peso|Volumen|Temperatura|N[úu]mero|Lote|Fecha|EAN)|\.|;|•|\n|$)"
+    for b in re.findall(pat, txt):
+        b = b.strip(" .,:;•\"")
+        if b and 2 <= len(b) <= 35 and b.lower() not in {"comercial", "comerciales", "varias"} and b not in out:
+            out.append(b)
+    return out[:10]
 
 def extract_reason(detail, title):
     i = detail.find("La Agencia Española de Seguridad Alimentaria")
@@ -104,17 +109,18 @@ def fetch_aesan_alerts():
                         if m: detail = m
                 except Exception: pass
                 brands = extract_brands(detail)
+                barcodes = re.findall(r"(?:C[óo]digo[s]?\s+de\s+barras|EAN)\s*[:\s]+(\d{8,14})", detail, flags=re.I)
                 alerts.append({
                     "id": make_id("aesan", title[:80]), "status": "active", "title": title[:190],
                     "keywords": extract_keywords(title, brands, detail),
-                    "barcodes": list(dict.fromkeys(re.findall(r"C[óo]digo[s]?\s+de\s+barras\s*[:\s]+(\d{8,14})", detail, flags=re.I)))[:12],
+                    "barcodes": list(dict.fromkeys(barcodes))[:15],
                     "brands": brands or ["Ver ficha oficial AESAN"],
                     "reason": extract_reason(detail, title),
                     "affected_lots": extract_lots(detail),
                     "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
                     "source": "AESAN (España)", "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "url": furl,
                 })
-                if len(alerts) >= 20: return alerts
+                if len(alerts) >= 24: return alerts
         except Exception: continue
     return alerts
 
