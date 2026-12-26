@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-26T18:52:11.896917+00:00",
-  "updated_label": "26/12/2026 · 19:52",
+  "updated_at": "2026-12-26T19:43:51.133168+00:00",
+  "updated_label": "26/12/2026 · 20:43",
   "food_alerts": [
     {
       "id": "aesan-6957fea8ae",
@@ -1289,7 +1289,7 @@
       "region": "Europa",
       "source": "ECDC UE",
       "title": "Panorama mundial del dengue",
-      "summary": "Cada mes, el ECDC ofrece una descripción epidemiológica detallada de la transmisión mundial del dengue en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
+      "summary": "Cada mes, el ECDC proporciona una descripción epidemiológica detallada de la transmisión mundial del dengue en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
       "updated": "Mon, 28 Sep 2026",
       "url": "https://www.ecdc.europa.eu/en/dengue-monthly"
     },
@@ -1329,7 +1329,7 @@
       "region": "Global",
       "source": "OMS",
       "title": "Infección por el virus Nipah-India",
-      "summary": "Por primera vez se han notificado casos y muertes por infección por el virus Nipah (NiV) en el estado de Telangana, en la India. Entre el 7 y el 17 de diciembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de...",
+      "summary": "Se han notificado por primera vez casos y muertes por infección por el virus Nipah (NiV) en el estado de Telangana de la India. Entre el 7 y el 17 de diciembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de ...",
       "updated": "2026-12-19",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON634"
     },
