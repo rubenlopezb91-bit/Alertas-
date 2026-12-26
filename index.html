@@ -55,7 +55,7 @@
     #camVideo{width:100%;max-height:300px;object-fit:cover;display:block}
     #lotVideo{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
     .laser-guide{position:absolute;left:8%;right:8%;top:50%;height:3px;background:rgba(239,68,68,.9);box-shadow:0 0 10px #ef4444;pointer-events:none;border-radius:4px}
-    .lot-guide{position:absolute;left:20%;top:31%;width:60%;height:38%;border:2px solid #4ade80;border-radius:10px;box-shadow:0 0 0 999px rgba(15,23,42,.52);pointer-events:none}
+    .lot-guide{position:absolute;left:16%;top:40%;width:68%;height:20%;border:2px solid #4ade80;border-radius:10px;box-shadow:0 0 0 999px rgba(15,23,42,.58);pointer-events:none}
     .status-box{border-radius:18px;padding:16px;margin-top:14px;border:1px solid}
     .status-danger{background:var(--danger-bg);border-color:var(--danger-bd)}.status-warn{background:var(--warn-bg);border-color:var(--warn-bd)}.status-ok{background:var(--ok-bg);border-color:var(--ok-bd)}
     .product-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
@@ -157,7 +157,7 @@
       if(ocrWorker)return ocrWorker;
       if(!window.Tesseract)await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=res;s.onerror=()=>rej(new Error("Sin conexión para OCR"));document.head.appendChild(s);});
       ocrWorker=await Tesseract.createWorker("eng");
-      await ocrWorker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/: ",tessedit_pageseg_mode:"11"});
+      await ocrWorker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/: ",tessedit_pageseg_mode:"6"});
       return ocrWorker;
     }
 
@@ -306,13 +306,22 @@
 
     function pickLotToken(text){
       const fixed=(text||"").toUpperCase().replace(/\bL\s+(\d)/g,"L$1");
-      const tokens=fixed.split(/[\s,;]+/).map(t=>t.replace(/^[^A-Z0-9]+|[^A-Z0-9]+$/g,""));
-      return tokens.find(t=>{
-        if(!t||t.length<5||t.length>18||/:/.test(t))return false;
-        if(/^\d{1,2}\/\d{2,4}$/.test(t)||/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(t))return false;
-        if(/^(0[1-9]|1[0-2])20[23]\d$/.test(t)||/^20[23]\d$/.test(t)||/LITRO|ML|GR|KG|CONSUM/.test(t))return false;
-        return (/[A-Z]/.test(t)&&/\d{3,}/.test(t))||/^\d{5,14}$/.test(t);
-      })||"";
+      const mAfter=fixed.match(/\b(?:LOTE|LOT)\s*[:\.\-]?\s*([A-Z0-9\-\/]{4,18})/);
+      if(mAfter&&/\d/.test(mAfter[1])&&!/^\d{1,2}\/\d{2,4}$/.test(mAfter[1]))return mAfter[1];
+      const words=fixed.split(/[\s,;]+/);
+      const candidates=[];
+      for(let i=0;i<words.length;i++){
+        const prev=(words[i-1]||"").replace(/[^A-Z0-9]/g,"");
+        if(/^(TEL|TLF|TFNO|FAX|CP|CIF|NIF|34|ES)$/.test(prev))continue;
+        const t=words[i].replace(/^[^A-Z0-9]+|[^A-Z0-9]+$/g,"");
+        if(!t||t.length<5||t.length>18||/:/.test(t))continue;
+        if(/^\d{1,2}\/\d{2,4}$/.test(t)||/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(t))continue;
+        if(/^(0[1-9]|1[0-2])20[23]\d$/.test(t)||/^20[23]\d$/.test(t)||/LITRO|ML|GR|KG|CONSUM/.test(t))continue;
+        if(/^[6789]\d{8}$/.test(t)||/^84\d{11}$/.test(t)||/^[0-5]\d{4}$/.test(t))continue;
+        if(/[A-Z]/.test(t)&&/\d{3,}/.test(t))candidates.unshift(t);
+        else if(/^\d{5,14}$/.test(t))candidates.push(t);
+      }
+      return candidates[0]||"";
     }
 
     async function toggleLotCam(){
@@ -328,14 +337,14 @@
         lotTimer=setInterval(async()=>{
           const v=$("lotVideo");if(!lotCamOn||busy||!v.videoWidth)return;busy=true;
           try{
-            const vw=v.videoWidth,vh=v.videoHeight,cw=Math.round(vw*0.6),ch=Math.round(vh*0.38);
-            const dw=Math.round(cw*1.5),dh=Math.round(ch*1.5);
+            const vw=v.videoWidth,vh=v.videoHeight,cw=Math.round(vw*0.68),ch=Math.round(vh*0.20);
+            const dw=Math.round(cw*1.6),dh=Math.round(ch*1.6);
             cvs.width=dw;cvs.height=dh;ctx.filter="none";
-            ctx.drawImage(v,Math.round(vw*0.2),Math.round(vh*0.31),cw,ch,0,0,dw,dh);
+            ctx.drawImage(v,Math.round(vw*0.16),Math.round(vh*0.40),cw,ch,0,0,dw,dh);
             const px=ctx.getImageData(0,0,dw,dh).data;let sum=0;for(let i=0;i<px.length;i+=80)sum+=(px[i]+px[i+1]+px[i+2])/3;
             const dark=(sum/(px.length/80))<125;invertMode=!invertMode;
             ctx.filter=(dark||invertMode)?"grayscale(1) invert(1) contrast(1.85)":"grayscale(1) contrast(1.75)";
-            ctx.drawImage(v,Math.round(vw*0.2),Math.round(vh*0.31),cw,ch,0,0,dw,dh);
+            ctx.drawImage(v,Math.round(vw*0.16),Math.round(vh*0.40),cw,ch,0,0,dw,dh);
 
             const {data:{text}}=await w.recognize(cvs);
             const clean=(text||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
@@ -347,7 +356,7 @@
               $("lotInput").value=guess;
               out.innerHTML=`<div class="tag tag-blue" style="margin-top:6px;">🔎 Leyendo: ${guess} (mantén firme un instante...)</div>`;
               if(same>=2){if(navigator.vibrate)navigator.vibrate(90);stopLotCam();verifyLot(clean);busy=false;return;}
-            }else out.innerHTML=`<div class="tag tag-gray" style="margin-top:6px;">Separa el móvil 15 cm y centra solo el lote en el cuadro verde</div>`;
+            }else out.innerHTML=`<div class="tag tag-gray" style="margin-top:6px;">Encuadra SOLO la línea del lote dentro de la ranura verde</div>`;
           }catch(e){}
           busy=false;
         },480);
