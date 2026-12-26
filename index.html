@@ -69,6 +69,7 @@
     .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}.modal-backdrop.open{display:flex}
     .modal-sheet{width:100%;max-width:460px;background:#fff;border-radius:26px 26px 0 0;padding:20px;max-height:85vh;overflow-y:auto}
     .muted{color:var(--muted);font-size:.84rem;line-height:1.45}a.ext-link{color:var(--primary);font-weight:600;font-size:.84rem;text-decoration:none}
+    details.opt-lot{margin-top:10px}details.opt-lot summary{font-size:.8rem;font-weight:600;color:var(--primary);cursor:pointer}
   </style>
 </head>
 <body>
@@ -138,6 +139,7 @@
     let FOOD=[],MED=[],filter="all",camOn=false,torch=false,stream=null,scanTimer=null,detector=null,lenses=[],lensIdx=0,lastProd=null,tries=0;
     let lotCamOn=false,lotStream=null,lotTimer=null,ocrWorker=null,lotLenses=[],lotLensIdx=0,lastMatches=[];
     const $=id=>document.getElementById(id);
+    const normStr=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 
     function initApp(){
       $("headerLogo").innerHTML=SVG;
@@ -207,13 +209,16 @@
         scanTimer=setInterval(async()=>{
           const v=$("camVideo");if(!camOn||busy||!v.videoWidth)return;busy=true;tries++;
           try{
-            const s=Math.min(1,1000/v.videoWidth);cvs.width=Math.round(v.videoWidth*s);cvs.height=Math.round(v.videoHeight*s);
-            ctx.drawImage(v,0,0,cvs.width,cvs.height);const res=await det.detect(cvs);
+            const vw=v.videoWidth,vh=v.videoHeight,band=(tries%2===1);
+            const sy=band?Math.round(vh*0.22):0,sh=band?Math.round(vh*0.56):vh;
+            const s=Math.min(1,960/vw);cvs.width=Math.round(vw*s);cvs.height=Math.round(sh*s);
+            ctx.drawImage(v,0,sy,vw,sh,0,0,cvs.width,cvs.height);
+            const res=await det.detect(cvs);
             if(res?.length&&res[0].rawValue){hitBarcode(res[0].rawValue);busy=false;return;}
-            hint.textContent=`Buscando barras... (intentos: ${tries}). Centra el código sobre la línea roja.`;
+            hint.textContent=`Buscando código... (${tries}). Centra las rayas sobre la línea roja.`;
           }catch(err){hint.textContent=`Error lector: ${err.message||err}`;}
           busy=false;
-        },250);
+        },160);
       }catch(e){stopCamera();hint.textContent=`Fallo al iniciar: ${e.message||e}`;}
     }
 
@@ -264,21 +269,36 @@
       return FOOD.filter(a=>(a.keywords||[]).some(k=>new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}`,'i').test(q)));
     }
 
+    function isBrandExcluded(prodBrand,ms,allBrands){
+      if(!allBrands.length)return false;
+      const pb=normStr(prodBrand);
+      if(!pb||pb.includes("marca no indicada")||pb.includes("busqueda por nombre"))return false;
+      const pWords=pb.split(/[\s,;\/\-]+/).filter(w=>w.length>=3);
+      if(!pWords.length)return false;
+      const alertCorpus=normStr(allBrands.join(" ")+" "+ms.map(x=>x.title+" "+(x.reason||"")).join(" "));
+      return !pWords.some(w=>alertCorpus.includes(w));
+    }
+
     function renderScanResult(p,ms,isCode){
       if(isCode&&!p.found&&!ms.length){
         $("scanResult").innerHTML=`<div class="status-box status-warn"><div class="product-head"><div class="product-thumb">❓</div><div><strong style="display:block;font-size:.98rem;">Producto no identificado por código</strong><span class="muted">Código ${p.code}</span></div></div><p style="margin:0 0 8px;font-size:.85rem;">No figura en el catálogo público ni en códigos de AESAN. Escribe el nombre o marca de la etiqueta para confirmarlo al 100 %:</p><div class="input-group" style="margin-bottom:0;"><input type="text" id="manualNameFallback" placeholder="Ej: pimienta, queso, galletas..."/><button class="btn btn-primary" onclick="$('barcodeInput').value=$('manualNameFallback').value;checkInput()">Comprobar</button></div></div>`;
         return;
       }
       const act=ms.find(m=>m.status==="active"),past=ms.find(m=>m.status==="past"),m=act||past;
-      let cls="status-ok",ttl="✅ Sin alertas relacionadas",msg="Este producto no coincide con ninguna alerta alimentaria en nuestra base de datos.";
-      if(act){cls="status-danger";ttl=`🚨 ¡Alerta alimentaria relacionada! (${ms.length})`;msg=act.title;}
-      else if(past){cls="status-warn";ttl="⚠️ Hubo una alerta en el pasado";msg=past.title;}
-      const thumb=p.image?`<img src="${p.image}" class="product-thumb"/>`:`<div class="product-thumb">${p.emoji}</div>`;
       const allLots=[...new Set(ms.flatMap(x=>x.affected_lots||[]))];
-      const allBrands=[...new Set(ms.flatMap(x=>x.brands||[]).filter(b=>b!=="Ver ficha oficial AESAN"))];
-      const detailHtml=m?`
-        <p style="margin:8px 0 0;font-size:.84rem;"><strong>Motivo:</strong> ${m.reason||""}</p>
-        ${allBrands.length?`<p style="margin:6px 0 0;font-size:.82rem;"><strong>Marcas afectadas:</strong> ${allBrands.join(", ")}</p>`:""}
+      const allBrands=[...new Set(ms.flatMap(x=>x.brands||[]).filter(b=>b&&b.length<=35&&!/ver ficha|ver enlace/i.test(b)))];
+      const brandSafe=Boolean(m)&&!(isCode&&ms.some(x=>(x.barcodes||[]).includes(p.code)))&&isBrandExcluded(p.brand,ms,allBrands);
+
+      let cls="status-ok",ttl="✅ Sin alertas relacionadas",msg="Este producto no coincide con ninguna alerta alimentaria en nuestra base de datos.";
+      if(brandSafe){
+        cls="status-ok";
+        ttl=`✅ Tu marca ("${p.brand}") no está afectada`;
+        msg=`Existe una alerta sobre productos similares, pero afecta únicamente a: ${allBrands.join(", ")}. No necesitas comprobar el lote.`;
+      }else if(act){cls="status-danger";ttl=`🚨 ¡Alerta alimentaria relacionada! (${ms.length})`;msg=act.title;}
+      else if(past){cls="status-warn";ttl="⚠️ Hubo una alerta en el pasado";msg=past.title;}
+
+      const thumb=p.image?`<img src="${p.image}" class="product-thumb"/>`:`<div class="product-thumb">${p.emoji}</div>`;
+      const lotBox=m?`
         <div class="lot-box">
           <div style="font-size:.82rem;font-weight:700;margin-bottom:6px;">🔎 Comprobación de lote:</div>
           <div style="font-size:.78rem;color:var(--muted);margin-bottom:8px;">${allLots.length?`Lotes afectados: <strong>${allLots.join(", ")}</strong>`:"Consulta también la ficha oficial por si hubiera lotes nuevos."}</div>
@@ -288,6 +308,11 @@
           <div id="lotResult"></div>
           ${m.url?`<div style="margin-top:8px;"><a class="ext-link" href="${m.url}" target="_blank" rel="noopener">Ver comunicado oficial AESAN →</a></div>`:""}
         </div>`:"";
+
+      const detailHtml=m?(brandSafe
+        ?`<details class="opt-lot"><summary>Ver marcas afectadas y comprobar lote igualmente</summary>${lotBox}</details>`
+        :`<p style="margin:8px 0 0;font-size:.84rem;"><strong>Motivo:</strong> ${m.reason||""}</p>${allBrands.length?`<p style="margin:6px 0 0;font-size:.82rem;"><strong>Marcas afectadas:</strong> ${allBrands.join(", ")}</p>`:""}${lotBox}`):"";
+
       $("scanResult").innerHTML=`<div class="status-box ${cls}"><div class="product-head">${thumb}<div><strong style="display:block;font-size:.98rem;">${p.name}</strong><span class="muted">${p.brand} · ${p.code}</span></div></div><div style="font-weight:700;margin-bottom:4px;">${ttl}</div><p style="margin:0;font-size:.85rem;">${msg}</p>${detailHtml}<button class="btn btn-soft" style="width:100%;margin-top:12px;" onclick="saveToPantry()">⭐ Guardar en Nuestra Despensa</button></div>`;
     }
 
@@ -308,8 +333,7 @@
       const fixed=(text||"").toUpperCase().replace(/\bL\s+(\d)/g,"L$1");
       const mAfter=fixed.match(/\b(?:LOTE|LOT)\s*[:\.\-]?\s*([A-Z0-9\-\/]{4,18})/);
       if(mAfter&&/\d/.test(mAfter[1])&&!/^\d{1,2}\/\d{2,4}$/.test(mAfter[1]))return mAfter[1];
-      const words=fixed.split(/[\s,;]+/);
-      const candidates=[];
+      const words=fixed.split(/[\s,;]+/),candidates=[];
       for(let i=0;i<words.length;i++){
         const prev=(words[i-1]||"").replace(/[^A-Z0-9]/g,"");
         if(/^(TEL|TLF|TFNO|FAX|CP|CIF|NIF|34|ES)$/.test(prev))continue;
