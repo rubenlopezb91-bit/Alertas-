@@ -6,6 +6,8 @@
   <title>AlertaHogar · Salud y Alimentos en Familia</title>
   <meta name="theme-color" content="#0f766e" />
   <link rel="manifest" href="./manifest.json" />
+  <link id="faviconLink" rel="icon" type="image/png" href="" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <script src="https://unpkg.com/html5-qrcode" defer></script>
   <style>
     :root {
@@ -57,8 +59,9 @@
     .topbar-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 40px; height: 40px; border-radius: 14px;
-      background: rgba(255,255,255,0.2); display: grid; place-items: center; font-size: 20px;
+      width: 42px; height: 42px; border-radius: 13px;
+      overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
     }
     .brand h1 { margin: 0; font-size: 1.25rem; font-weight: 700; }
     .brand p { margin: 2px 0 0; font-size: 0.78rem; opacity: 0.88; }
@@ -215,7 +218,7 @@
     <header class="topbar">
       <div class="topbar-row">
         <div class="brand">
-          <div class="brand-icon">🛡️</div>
+          <div class="brand-icon" id="headerLogo"></div>
           <div>
             <h1>AlertaHogar</h1>
             <p>Cuidado familiar · Alimentos y Salud</p>
@@ -230,7 +233,6 @@
     </header>
 
     <main>
-      <!-- INICIO -->
       <section id="view-home" class="view active">
         <div id="homeUrgentBanner"></div>
 
@@ -275,7 +277,6 @@
         <div class="card" id="homeLatestMedical"></div>
       </section>
 
-      <!-- ESCÁNER -->
       <section id="view-scanner" class="view">
         <div class="view-header">
           <button class="back-btn" onclick="goTo('home')">←</button>
@@ -301,7 +302,6 @@
         <div id="scanResult"></div>
       </section>
 
-      <!-- ALERTAS ALIMENTARIAS -->
       <section id="view-food" class="view">
         <div class="view-header">
           <button class="back-btn" onclick="goTo('home')">←</button>
@@ -320,7 +320,6 @@
         <div id="foodList"></div>
       </section>
 
-      <!-- ALERTAS MÉDICAS -->
       <section id="view-medical" class="view">
         <div class="view-header">
           <button class="back-btn" onclick="goTo('home')">←</button>
@@ -329,7 +328,6 @@
         <div id="medicalList"></div>
       </section>
 
-      <!-- MI DESPENSA -->
       <section id="view-pantry" class="view">
         <div class="view-header">
           <button class="back-btn" onclick="goTo('home')">←</button>
@@ -356,6 +354,53 @@
   </div>
 
   <script>
+    /* Icono moderno incrustado: escudo gris metálico + cruz verde esmeralda */
+    const APP_ICON_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+        <defs>
+          <linearGradient id="bgG" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+          <linearGradient id="shG" x1="120" y1="72" x2="392" y2="440" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#cbd5e1"/>
+            <stop offset="50%" stop-color="#94a3b8"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+          <!-- Si algún día quieres la cruz roja, cambia #34d399 y #059669 por #f87171 y #dc2626 -->
+          <linearGradient id="crG" x1="174" y1="166" x2="338" y2="330" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#34d399"/>
+            <stop offset="100%" stop-color="#059669"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" fill="url(#bgG)"/>
+        <path d="M256 72C316 96 366 106 404 112Q420 115 420 132C420 264 376 368 266 436Q256 442 246 436C136 368 92 264 92 132Q92 115 108 112C146 106 196 96 256 72Z" fill="url(#shG)"/>
+        <path d="M256 88C310 109 357 119 396 124Q405 126 405 137C405 259 364 355 262 420Q256 424 250 420C148 355 107 259 107 137Q107 126 116 124C155 119 202 109 256 88Z" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="5"/>
+        <g fill="url(#crG)">
+          <rect x="228" y="166" width="56" height="164" rx="14"/>
+          <rect x="174" y="220" width="164" height="56" rx="14"/>
+        </g>
+      </svg>`;
+
+    function initAppIcons() {
+      document.getElementById("headerLogo").innerHTML = APP_ICON_SVG;
+      const blob = new Blob([APP_ICON_SVG], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, 180, 180);
+        URL.revokeObjectURL(url);
+        const pngDataUrl = canvas.toDataURL("image/png");
+        document.getElementById("faviconLink").href = pngDataUrl;
+        document.getElementById("appleTouchIcon").href = pngDataUrl;
+      };
+      img.src = url;
+    }
+
     let FOOD_ALERTS = [];
     let MEDICAL_ALERTS = [];
     let currentFoodFilter = "all";
@@ -710,6 +755,7 @@
       }).join("");
     }
 
+    initAppIcons();
     loadAlerts();
   </script>
 </body>
