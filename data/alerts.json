@@ -1,0 +1,31 @@
+{
+  "updated_at": "2026-12-26T06:00:00Z",
+  "updated_label": "Pendiente de primera sincronización",
+  "food_alerts": [
+    {
+      "id": "seed-pimienta",
+      "status": "active",
+      "title": "Presencia de semillas tóxicas en pimienta rosa y mezclas de pimientas",
+      "keywords": ["pimienta", "pimienta rosa", "pepper", "pink pepper", "especias", "abrus"],
+      "brands": ["Consultar ficha oficial AESAN"],
+      "reason": "Alerta de referencia inicial mientras se ejecuta la primera sincronización automática.",
+      "affected_lots": [],
+      "recommendation": "No consumir los lotes afectados y revisar la alerta oficial.",
+      "source": "AESAN",
+      "date": "Referencia inicial",
+      "url": "https://www.aesan.gob.es/AECOSAN/web/seguridad_alimentaria/subseccion/alertas_alimentarias.htm"
+    }
+  ],
+  "medical_alerts": [
+    {
+      "level": "Vigilancia",
+      "badgeClass": "tag-blue",
+      "region": "Global",
+      "source": "OMS / ECDC",
+      "title": "Esperando primera actualización automática",
+      "summary": "Cuando ejecutes el flujo en GitHub Actions (Paso 4), aquí aparecerán las alertas reales de la OMS y el ECDC.",
+      "updated": "Inicio",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news"
+    }
+  ]
+}
