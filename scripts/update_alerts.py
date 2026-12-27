@@ -8,8 +8,8 @@ from deep_translator import GoogleTranslator
 DATA_PATH = "data/alerts.json"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; AlertaHogarBot/1.0)"}
 
-NOISE = ["first_page", "arrow_forward_ios", "arrow_forward", "arrow_back", "error_outline", "calendar_today", "expand_more", "Volver atrás", "cookie", "pill", "search", "close", "share"]
-BAD_TITLES = ["buscador de alertas", "red de alerta alimentaria", "laboratorio de biotoxinas", "control oficial y red", "alertas alimentarias de interés", "datos abiertos"]
+NOISE = ["first_page", "last_page", "arrow_forward_ios", "arrow_forward", "arrow_back", "error_outline", "calendar_today", "expand_more", "expand_less", "Volver atrás", "Imprimir", "cookie", "pill", "search", "close", "share", "menu"]
+DIRTY_MARKERS = ["buscador de alertas", "red de alerta alimentaria", "laboratorio de biotoxinas", "control oficial y red", "datos abiertos", "error_outline", "arrow_back", "arrow_forward", "first_page", "calendar_today", "volver atrás"]
 BILINGUAL = {"pepper": ["pimienta", "pimiento"], "salmonella": ["salmonela", "salmonella"], "listeria": ["listeria"], "cheese": ["queso"], "milk": ["leche"], "chicken": ["pollo"], "egg": ["huevo", "huevos"], "peanut": ["cacahuete"], "chocolate": ["chocolate", "cacao"], "sauce": ["salsa"], "spice": ["especias", "pimienta"], "gluten": ["gluten"], "soy": ["soja"]}
 STOP = {"de", "la", "el", "en", "con", "por", "para", "del", "los", "las", "una", "uno", "unos", "unas", "y", "o", "a", "al", "se", "su", "posible", "presencia", "alerta", "alimentaria", "alimentarias", "producto", "productos", "varios", "varias", "lotes", "lote", "marca", "marcas", "sobre", "ampliación", "ampliacion", "información", "informacion", "procedente", "procedentes", "españa", "espana", "brasil", "francia", "italia", "alemania", "altamente", "tóxicas", "toxicas", "tóxica", "toxica", "semillas", "ver", "más", "mas", "aesan", "ref", "comerciales", "nombre", "envase", "diferentes", "presentaciones", "mezcla", "mezclas", "aceite", "oliva", "virgen", "extra", "grano", "bolsa", "bote", "sazonadores"}
 
@@ -36,7 +36,7 @@ def to_es(txt):
 def make_id(p, t): return f"{p}-{hashlib.md5(t.encode('utf-8')).hexdigest()[:10]}"
 
 def strip_noise(txt):
-    for w in NOISE: txt = re.sub(rf"\b{re.escape(w)}\b", " ", txt or "")
+    for w in NOISE: txt = re.sub(rf"\b{re.escape(w)}\b", " ", txt or "", flags=re.I)
     return " ".join(txt.split())
 
 def clean_html(raw):
@@ -82,10 +82,15 @@ def extract_brands(txt):
     return out[:10]
 
 def extract_reason(detail, title):
-    i = detail.find("La Agencia Española de Seguridad Alimentaria")
-    if i == -1: i = detail.find("Se recomienda")
-    body = re.sub(r"^.*?poblaci[óo]n\.\s*", "", detail[i:] if i != -1 else detail)
-    return (body[:300] + ("..." if len(body) > 300 else "")) if len(body) >= 30 else title
+    i = -1
+    for anchor in ["La Agencia Española de Seguridad Alimentaria", "La AESAN", "Se ha tenido conocimiento", "Se recomienda"]:
+        i = detail.find(anchor)
+        if i != -1: break
+    body = detail[i:] if i != -1 else re.sub(r"^.*?Alertas\s+alimentarias[^\.]{0,80}\.\s*", "", detail, flags=re.I)
+    body = strip_noise(re.sub(r"^.*?poblaci[óo]n\.\s*", "", body))
+    if len(body) < 30 or body.lower().startswith("alertas alimentarias"):
+        return title
+    return body[:300] + ("..." if len(body) > 300 else "")
 
 def fetch_aesan_alerts():
     alerts, seen = [], set()
@@ -111,10 +116,10 @@ def fetch_aesan_alerts():
                 cand = gtxt if ltxt.lower() in {"ver más", "ver mas", "leer más", "leer mas"} else ltxt
                 if len(cand) < 25: cand = ptxt
                 low = cand.lower()
-                if any(b in low for b in BAD_TITLES): continue
+                if any(b in low for b in DIRTY_MARKERS): continue
                 if not any(k in low for k in ["(ref.", "alerta por", "ampliación de información", "ampliacion de informacion"]): continue
                 seen.add(furl)
-                title = re.sub(r"\s*Ver m[áa]s.*$", "", re.sub(r"^\d{1,2}\s+[A-Za-záéíóú]+\s+\d{4}\s*", "", cand)).strip()
+                title = strip_noise(re.sub(r"\s*Ver m[áa]s.*$", "", re.sub(r"^\d{1,2}\s+[A-Za-záéíóú]+\s+\d{4}\s*", "", cand))).strip()
                 detail = title
                 try:
                     dr = requests.get(furl, headers=HEADERS, timeout=10)
@@ -187,7 +192,8 @@ def main():
         try:
             with open(DATA_PATH, "r", encoding="utf-8") as f:
                 for a in json.load(f).get("food_alerts", []):
-                    if a.get("id") != "seed-pimienta" and not any(b in a.get("title", "").lower() for b in BAD_TITLES):
+                    blob = (a.get("title", "") + " " + a.get("reason", "")).lower()
+                    if a.get("id") != "seed-pimienta" and not any(b in blob for b in DIRTY_MARKERS):
                         old[a["id"]] = a
         except Exception: pass
     fresh = fetch_aesan_alerts()
