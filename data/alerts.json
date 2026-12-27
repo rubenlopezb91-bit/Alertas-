@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T02:56:47.143552+00:00",
-  "updated_label": "27/12/2026 · 03:56",
+  "updated_at": "2026-12-27T03:57:10.024528+00:00",
+  "updated_label": "27/12/2026 · 04:57",
   "food_alerts": [
     {
       "id": "aesan-6957fea8ae",
@@ -1258,10 +1258,10 @@
       "badgeClass": "tag-ok",
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
-      "title": "La OMS alerta de la reaparición del MERS en China once años después con tres casos y una muerte - El Confidencial",
+      "title": "La OMS vincula genéticamente los casos de MERS en China con un brote en camellos de Kazajistán - El Mundo",
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
-      "updated": "Sat, 26 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZ0h6VDVlYXRtd0sxZmRQZVI1akViSmx0VVQ0amV0TUVvM053VFBhdTZKYlc4elM2UVdJX1hJVXRfVWp2OTA1dXBiOHJhSHlibkxGSFVoaHYwcTBFWHpRZkptbHpqUXNTdTJBTTV0RWRKQkxtZF9YUDRobTkzY0Znb1BhcXc3SUUyVmthUA?oc=5"
+      "updated": "Thu, 24 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9YeVZwb19yT3ZfSDdtYjhHNzRQNXpTWHpHLUJrZS1FR2doTVo4eXB0QWxWd0dXdGljQTBESlBiWGFDNzJLWTUxNzdwcy1zS0taVG1qY3hGYlZyNGJHbEs2WjdBSEhmUkNqS0hYWXl4RjdTeGZRV2NMZNIBeEFVX3lxTE9lckVoOVlKejBVUkFjdzBWSU9zTmhMMjh4U1VLZTRsd09RNVB3VGVXcnZBQ0R3R1BId3lqaGRORWZQQzQwREs4VHVaVGV0LXdtOU5UVjVNcEwydWF2ekY4d05YQ04yM2hZaHp5WXFZZUFzcWp3RExvTw?oc=5"
     },
     {
       "level": "Europa (ECDC)",
@@ -1289,7 +1289,7 @@
       "region": "Europa",
       "source": "ECDC UE",
       "title": "Panorama mundial del dengue",
-      "summary": "Cada mes, el ECDC ofrece una descripción epidemiológica detallada de la transmisión mundial del dengue en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
+      "summary": "Cada mes, el ECDC proporciona una descripción epidemiológica detallada de la transmisión mundial del dengue en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
       "updated": "Mon, 28 Sep 2026",
       "url": "https://www.ecdc.europa.eu/en/dengue-monthly"
     },
@@ -1299,7 +1299,7 @@
       "region": "Europa",
       "source": "ECDC UE",
       "title": "Actualización epidemiológica – 11 de agosto de 2026: Caso importado de hantavirus de los Andes en la UE/EEE",
-      "summary": "El 6 de agosto de 2026, las autoridades de salud pública francesas informaron de un caso importado de infección por hantavirus de los Andes en un viajero procedente de Argentina.",
+      "summary": "El 6 de agosto de 2026, las autoridades de salud pública francesas notificaron un caso importado de infección por hantavirus de los Andes en un viajero procedente de Argentina.",
       "updated": "Thu, 20 Aug 2026",
       "url": "https://www.ecdc.europa.eu/en/news-events/epidemiological-update-11-august-2026-imported-case-andes-hantavirus-eueea"
     },
@@ -1329,7 +1329,7 @@
       "region": "Global",
       "source": "OMS",
       "title": "Infección por el virus Nipah-India",
-      "summary": "Por primera vez se han notificado casos y muertes por infección por el virus Nipah (NiV) en el estado de Telangana, en la India. Entre el 7 y el 17 de diciembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de...",
+      "summary": "Se han notificado por primera vez casos y muertes por infección por el virus Nipah (NiV) en el estado de Telangana de la India. Entre el 7 y el 17 de diciembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de ...",
       "updated": "2026-12-19",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON634"
     },
