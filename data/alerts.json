@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T16:45:40.892153+00:00",
-  "updated_label": "27/12/2026 · 17:45",
+  "updated_at": "2026-12-27T17:40:08.052196+00:00",
+  "updated_label": "27/12/2026 · 18:40",
   "food_alerts": [
     {
       "id": "aesan-6957fea8ae",
@@ -652,7 +652,7 @@
       "region": "Europa",
       "source": "ECDC UE",
       "title": "Actualización epidemiológica – 11 de agosto de 2026: Caso importado de hantavirus de los Andes en la UE/EEE",
-      "summary": "El 6 de agosto de 2026, las autoridades de salud pública francesas notificaron un caso importado de infección por hantavirus de los Andes en un viajero procedente de Argentina.",
+      "summary": "El 6 de agosto de 2026, las autoridades de salud pública francesas informaron de un caso importado de infección por hantavirus de los Andes en un viajero procedente de Argentina.",
       "updated": "Thu, 20 Aug 2026",
       "url": "https://www.ecdc.europa.eu/en/news-events/epidemiological-update-11-august-2026-imported-case-andes-hantavirus-eueea"
     },
