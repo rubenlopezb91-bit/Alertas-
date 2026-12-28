@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T13:11:42.689547+00:00",
-  "updated_label": "28/12/2026 · 14:11",
+  "updated_at": "2026-12-28T14:19:44.535136+00:00",
+  "updated_label": "28/12/2026 · 15:19",
   "food_alerts": [
     {
       "id": "aesan-6957fea8ae",
@@ -324,28 +324,63 @@
       "url": "https://www.aesan.gob.es/alertas/2026_95"
     },
     {
-      "id": "aesan-74aa077f4a",
+      "id": "aesan-1ddc2c8fe1",
       "status": "active",
-      "title": "Alerta por sospecha de semillas de Abrus precatorius, altamente tóxicas, en pollo 5 pimientas procedente de España (Ref. ES2026/747).",
+      "title": "Ampliación de información sobre la alerta por presencia de semillas de Abrus precatorius, altamente tóxicas, en pimienta rosa y mezcla de pimientas procedentes de Brasil (Ref. ES2026/747)",
       "keywords": [
-        "pollo",
-        "pimientas"
+        "pimienta variada",
+        "pimienta rosa",
+        "pimienta",
+        "rosa",
+        "pimientas",
+        "corte",
+        "inglés",
+        "especies",
+        "teixidor",
+        "gurmalia",
+        "copima",
+        "casa"
       ],
-      "barcodes": [
-        "8436611291827"
-      ],
+      "barcodes": [],
       "brands": [
-        "Ver ficha oficial AESAN"
+        "El Corte Inglés",
+        "Especies Teixidor",
+        "Gurmalia",
+        "Copima",
+        "Casa Pià"
       ],
-      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) ha sido informada por la Comunidad Autónoma de Aragón, a través del Sistema Coordinado de Intercambio Rápido de Información (SCIRI), de la sospecha de semillas de Abrus precatorius, altamente tóxicas en pollo a las 5 Pimientas. Se reco...",
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) amplía la información relativa a la alerta por presencia de semillas de Abrus precatorius, altamente tóxicas, en pimienta rosa y mezcla de pimientas procedentes de Brasil (Ref. ES2026/747) Se incluyen en la alerta bolsas de pimienta va...",
       "affected_lots": [
-        "L26349",
-        "8436611291827"
+        "52926A",
+        "52926B",
+        "54326",
+        "54326A",
+        "L251201",
+        "L260651",
+        "L262451",
+        "L263851",
+        "L262051",
+        "L264651",
+        "L263401",
+        "L-261901",
+        "L-264601",
+        "-L261851",
+        "L-262951",
+        "L-263551",
+        "L-264651",
+        "L262151",
+        "L261151",
+        "L261351",
+        "L262251",
+        "L262551",
+        "L263151",
+        "L262851",
+        "L264851"
       ],
       "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
       "source": "AESAN (España)",
       "date": "2026-12-28",
-      "url": "https://www.aesan.gob.es/alertas/2026_91"
+      "url": "https://www.aesan.gob.es/alertas/2026_94_amp"
     },
     {
       "id": "aesan-df17a03f32",
@@ -455,6 +490,30 @@
       "url": "https://www.aesan.gob.es/alertas/2026_68"
     },
     {
+      "id": "aesan-2d2d2e3c31",
+      "status": "active",
+      "title": "Alerta por presencia de sildenafilo y tadalafilo en complemento alimenticio procedente de Colombia. (Ref.ES2026/769)",
+      "keywords": [
+        "complemento",
+        "alimenticio"
+      ],
+      "barcodes": [
+        "8436611291827"
+      ],
+      "brands": [
+        "Ver ficha oficial AESAN"
+      ],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) ha sido informada por la Comunidad Autónoma de Aragón, a través del Sistema Coordinado de Intercambio Rápido de Información (SCIRI), de la sospecha de semillas de Abrus precatorius, altamente tóxicas en pollo a las 5 Pimientas. Se reco...",
+      "affected_lots": [
+        "L26349",
+        "8436611291827"
+      ],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
+      "source": "AESAN (España)",
+      "date": "2026-12-28",
+      "url": "https://www.aesan.gob.es/alertas/2026_91"
+    },
+    {
       "id": "aesan-69d197ad0d",
       "status": "active",
       "title": "Alerta por presencia de sildenafilo en complemento alimenticio procedente de Perú (Ref. ES2026/654)",
@@ -556,23 +615,28 @@
       "url": "https://www.aesan.gob.es/alertas/2026_66"
     },
     {
-      "id": "aesan-2d2d2e3c31",
-      "status": "active",
-      "title": "Alerta por presencia de sildenafilo y tadalafilo en complemento alimenticio procedente de Turquía. (Ref.ES2026/370)",
+      "id": "aesan-74aa077f4a",
+      "status": "past",
+      "title": "Alerta por sospecha de semillas de Abrus precatorius, altamente tóxicas, en pollo 5 pimientas procedente de España (Ref. ES2026/747).",
       "keywords": [
-        "complemento",
-        "alimenticio"
+        "pollo",
+        "pimientas"
       ],
-      "barcodes": [],
+      "barcodes": [
+        "8436611291827"
+      ],
       "brands": [
         "Ver ficha oficial AESAN"
       ],
-      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) informa de la retirada del producto ERKEXIN comercializado como complemento alimenticio por presencia de sildenafilo y tadalafilo no declarados en el etiquetado, y que puede producir reacciones adversas de diversa gravedad. Se recomien...",
-      "affected_lots": [],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) ha sido informada por la Comunidad Autónoma de Aragón, a través del Sistema Coordinado de Intercambio Rápido de Información (SCIRI), de la sospecha de semillas de Abrus precatorius, altamente tóxicas en pollo a las 5 Pimientas. Se reco...",
+      "affected_lots": [
+        "L26349",
+        "8436611291827"
+      ],
       "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
       "source": "AESAN (España)",
       "date": "2026-12-28",
-      "url": "https://www.aesan.gob.es/alertas/2026_50"
+      "url": "https://www.aesan.gob.es/alertas/2026_91"
     }
   ],
   "medical_alerts": [
@@ -581,10 +645,10 @@
       "badgeClass": "tag-ok",
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
-      "title": "La OMS reclama reforzar la vigilancia veterinaria del MERS tras la aparición de tres casos humanos en China - Diario Veterinario",
+      "title": "Coronavirus MERS: la OMS pone el foco en su expansión geográfica tras los tres casos de China - Gaceta Médica",
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
       "updated": "Mon, 28 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWTdmak1ERS11eWdQSERCVXNaTW9zdGtYa3lPcXJxMFlSX0NWNkpQc0pkRk9kUnNNNG1NSWJWSTRLNTYtNHlKZXViQTU2TS1zRC1id2F1clM1bzhXeHJaY2g2a2tUTVhSM3VDOHJ4U1dxWW02cjVRdGV5QzBJUksxRW5raENtZEJnMUFlcnJLa2tqVFFsekpV?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNY1N3cUpsMGd3VFc1SXZfc2ExY0VQNVB3V1FXUkNpN3NraHdCdmRJMnVBSHFDcXRadWJfaThXSTdtX0RRc3J0d2puMlRpVTdtaTdVVEZWRlpld2hJSzFtTVdObEEzVnBkU01vWGcwcURGOUItbmhmRWVQOTk5U0dEQ0ZLcDRtNk9zSWViYVdNT0ZKVUE?oc=5"
     },
     {
       "level": "España / Actualidad",
@@ -601,20 +665,20 @@
       "badgeClass": "tag-ok",
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
-      "title": "Los primeros datos del 'Gripometro' sitúan la vacunación frente a la gripe lejos del objetivo OMS - Diariofarma",
+      "title": "La OMS reclama reforzar la vigilancia veterinaria del MERS tras la aparición de tres casos humanos en China - Diario Veterinario",
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
-      "updated": "Wed, 23 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZW8wMG50Tm1mTFdodlJUcDM3ckgtR25rZmRHSTk4Zlh1TGswbHdKSlhRV1c1X0M1dE5YSFAxYWNyYUkzcHpFSHNKRGNFY1dRdkp4Z3NLN0k0dk1fNndBNVhZaVU5cDFCZDNsQVd0bUJJVXgwY0YyNjUwTEptUlZKSjBoVTdxWEp0Z3RCRlBaTHUzbHBLdTdONU1NdV9WU0xFcDNRMHo5WlpRa1VOZEZKa1VYSGJIZHg1b21kU1pLSXdGTExPY215eVVR?oc=5"
+      "updated": "Mon, 28 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWTdmak1ERS11eWdQSERCVXNaTW9zdGtYa3lPcXJxMFlSX0NWNkpQc0pkRk9kUnNNNG1NSWJWSTRLNTYtNHlKZXViQTU2TS1zRC1id2F1clM1bzhXeHJaY2g2a2tUTVhSM3VDOHJ4U1dxWW02cjVRdGV5QzBJUksxRW5raENtZEJnMUFlcnJLa2tqVFFsekpV?oc=5"
     },
     {
       "level": "España / Actualidad",
       "badgeClass": "tag-ok",
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
-      "title": "La OMS vincula genéticamente los casos de MERS en China con un brote en camellos de Kazajistán - El Mundo",
+      "title": "Los primeros datos del 'Gripometro' sitúan la vacunación frente a la gripe lejos del objetivo OMS - Diariofarma",
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
-      "updated": "Thu, 24 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9YeVZwb19yT3ZfSDdtYjhHNzRQNXpTWHpHLUJrZS1FR2doTVo4eXB0QWxWd0dXdGljQTBESlBiWGFDNzJLWTUxNzdwcy1zS0taVG1qY3hGYlZyNGJHbEs2WjdBSEhmUkNqS0hYWXl4RjdTeGZRV2NMZNIBeEFVX3lxTE9lckVoOVlKejBVUkFjdzBWSU9zTmhMMjh4U1VLZTRsd09RNVB3VGVXcnZBQ0R3R1BId3lqaGRORWZQQzQwREs4VHVaVGV0LXdtOU5UVjVNcEwydWF2ekY4d05YQ04yM2hZaHp5WXFZZUFzcWp3RExvTw?oc=5"
+      "updated": "Wed, 23 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZW8wMG50Tm1mTFdodlJUcDM3ckgtR25rZmRHSTk4Zlh1TGswbHdKSlhRV1c1X0M1dE5YSFAxYWNyYUkzcHpFSHNKRGNFY1dRdkp4Z3NLN0k0dk1fNndBNVhZaVU5cDFCZDNsQVd0bUJJVXgwY0YyNjUwTEptUlZKSjBoVTdxWEp0Z3RCRlBaTHUzbHBLdTdONU1NdV9WU0xFcDNRMHo5WlpRa1VOZEZKa1VYSGJIZHg1b21kU1pLSXdGTExPY215eVVR?oc=5"
     },
     {
       "level": "Europa (ECDC)",
