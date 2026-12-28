@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T14:19:44.535136+00:00",
-  "updated_label": "28/12/2026 · 15:19",
+  "updated_at": "2026-12-28T15:56:58.871814+00:00",
+  "updated_label": "28/12/2026 · 16:56",
   "food_alerts": [
     {
       "id": "aesan-6957fea8ae",
@@ -497,21 +497,16 @@
         "complemento",
         "alimenticio"
       ],
-      "barcodes": [
-        "8436611291827"
-      ],
+      "barcodes": [],
       "brands": [
         "Ver ficha oficial AESAN"
       ],
-      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) ha sido informada por la Comunidad Autónoma de Aragón, a través del Sistema Coordinado de Intercambio Rápido de Información (SCIRI), de la sospecha de semillas de Abrus precatorius, altamente tóxicas en pollo a las 5 Pimientas. Se reco...",
-      "affected_lots": [
-        "L26349",
-        "8436611291827"
-      ],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) informa de la retirada del producto VILTALFER comercializado como complemento alimenticio por presencia de sildenafilo y tadalafilo no declarados en el etiquetado, y que puede producir reacciones adversas de diversa gravedad. Se recomi...",
+      "affected_lots": [],
       "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
       "source": "AESAN (España)",
       "date": "2026-12-28",
-      "url": "https://www.aesan.gob.es/alertas/2026_91"
+      "url": "https://www.aesan.gob.es/alertas/2026_100"
     },
     {
       "id": "aesan-69d197ad0d",
@@ -706,7 +701,7 @@
       "region": "Europa",
       "source": "ECDC UE",
       "title": "Panorama mundial del dengue",
-      "summary": "Cada mes, el ECDC proporciona una descripción epidemiológica detallada de la transmisión mundial del dengue en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
+      "summary": "Cada mes, el ECDC ofrece una descripción epidemiológica detallada de la transmisión mundial del dengue en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
       "updated": "Mon, 28 Sep 2026",
       "url": "https://www.ecdc.europa.eu/en/dengue-monthly"
     },
@@ -746,7 +741,7 @@
       "region": "Global",
       "source": "OMS",
       "title": "Infección por el virus Nipah-India",
-      "summary": "Se han notificado por primera vez casos y muertes por infección por el virus Nipah (NiV) en el estado de Telangana de la India. Entre el 7 y el 17 de diciembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de ...",
+      "summary": "Por primera vez se han notificado casos y muertes por infección por el virus Nipah (NiV) en el estado de Telangana, en la India. Entre el 7 y el 17 de diciembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de...",
       "updated": "2026-12-19",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON634"
     },
