@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T10:14:04.899583+00:00",
-  "updated_label": "28/12/2026 · 11:14",
+  "updated_at": "2026-12-28T11:05:29.139747+00:00",
+  "updated_label": "28/12/2026 · 12:05",
   "food_alerts": [
     {
       "id": "aesan-6957fea8ae",
@@ -581,6 +581,16 @@
       "badgeClass": "tag-ok",
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
+      "title": "China descarta vínculos entre los tres casos de coronavirus MERS y la OMS evalúa la evolución del virus - ConSalud",
+      "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
+      "updated": "Mon, 28 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNSEtlNEZvanp6MjNVV2ZkaU9HUE82eHNtTmN2d055TGdyUFltX0JhY2g4LThFT1hHWkZMWHBHQngwdTRUX2hsN2dkNkRxQl9jQUxNRmhnQzROb1RnYTRURVBiTWktNFRFN1phelctMkI0RjJ3NXJmTmJobjlnZHdrYlUtMC1nTzhhdm5hQ2k1MGtRVDB0Z3Y0OThFdEFELWRydi16bkY3WlE1QnBjYW9qVENYcVlaQlBmbXgtUGVZeWdVT2djU0oxYzJRN0w4clVrYUo2bzBTQUhYdw?oc=5"
+    },
+    {
+      "level": "España / Actualidad",
+      "badgeClass": "tag-ok",
+      "region": "España / Global",
+      "source": "Sanidad / Medios ES",
       "title": "La OMS reclama reforzar la vigilancia veterinaria del MERS tras la aparición de tres casos humanos en China - Diario Veterinario",
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
       "updated": "Mon, 28 Dec 2026",
@@ -595,16 +605,6 @@
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
       "updated": "Wed, 23 Dec 2026",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZW8wMG50Tm1mTFdodlJUcDM3ckgtR25rZmRHSTk4Zlh1TGswbHdKSlhRV1c1X0M1dE5YSFAxYWNyYUkzcHpFSHNKRGNFY1dRdkp4Z3NLN0k0dk1fNndBNVhZaVU5cDFCZDNsQVd0bUJJVXgwY0YyNjUwTEptUlZKSjBoVTdxWEp0Z3RCRlBaTHUzbHBLdTdONU1NdV9WU0xFcDNRMHo5WlpRa1VOZEZKa1VYSGJIZHg1b21kU1pLSXdGTExPY215eVVR?oc=5"
-    },
-    {
-      "level": "España / Actualidad",
-      "badgeClass": "tag-ok",
-      "region": "España / Global",
-      "source": "Sanidad / Medios ES",
-      "title": "El ébola supera los 14.000 casos en el Congo: la OMS alerta de las dificultades para frenar el brote - El Distrito",
-      "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
-      "updated": "Mon, 28 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4tR2xka1NEb1A3Skg3S1hYVzZjMmxPemQ2MkpyTGJsZVJnYXBjc1lCdlUzYW82UHVCZXFqNERUYTBHQl93amdEMm9MUVVCWHJ5OU9KMXU2MUZ2SExhY1QyaFZRcHdmNnF3QjM5Q0tfdUJaNVh3ZWlmV1ZoVQ?oc=5"
     },
     {
       "level": "España / Actualidad",
