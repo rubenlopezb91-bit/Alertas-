@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T20:51:34.106676+00:00",
-  "updated_label": "28/12/2026 · 21:51",
+  "updated_at": "2026-12-28T21:48:30.136899+00:00",
+  "updated_label": "28/12/2026 · 22:48",
   "food_alerts": [
     {
       "id": "aesan-6957fea8ae",
@@ -691,7 +691,7 @@
       "region": "Europa",
       "source": "ECDC UE",
       "title": "Panorama mundial de la enfermedad por el virus Chikungunya",
-      "summary": "Cada mes, el ECDC ofrece una panorámica epidemiológica detallada de la transmisión mundial de la enfermedad por el virus chikungunya en su informe semanal sobre amenazas (Informe sobre amenazas de enfermedades transmisibles).",
+      "summary": "Cada mes, el ECDC ofrece una descripción epidemiológica detallada de la transmisión mundial de la enfermedad por el virus chikungunya en su informe semanal sobre amenazas (Informe sobre amenazas de enfermedades transmisibles).",
       "updated": "Mon, 05 Oct 2026",
       "url": "https://www.ecdc.europa.eu/en/chikungunya-monthly"
     },
@@ -710,7 +710,7 @@
       "badgeClass": "tag-blue",
       "region": "Europa",
       "source": "ECDC UE",
-      "title": "Actualización epidemiológica – 11 de agosto de 2026: Caso importado de hantavirus Andes en la UE/EEE",
+      "title": "Informe epidemiológico – 11 de agosto de 2026: Caso importado de hantavirus Andes en la UE/EEE",
       "summary": "El 6 de agosto de 2026, las autoridades sanitarias francesas notificaron un caso importado de infección por el hantavirus Andes en un viajero procedente de Argentina.",
       "updated": "Thu, 20 Aug 2026",
       "url": "https://www.ecdc.europa.eu/en/news-events/epidemiological-update-11-august-2026-imported-case-andes-hantavirus-eueea"
@@ -741,7 +741,7 @@
       "region": "Global",
       "source": "OMS",
       "title": "Infección por el virus Nipah - India",
-      "summary": "Se han notificado por primera vez casos y muertes por infección por el virus Nipah (VNI) en el estado indio de Telangana. Entre el 7 y el 17 de diciembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de la Ind...",
+      "summary": "Se han notificado por primera vez casos y muertes por infección por el virus Nipah (VNi) en el estado indio de Telangana. Entre el 7 y el 17 de diciembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de la Ind...",
       "updated": "2026-12-19",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON634"
     },
@@ -761,7 +761,7 @@
       "region": "Global",
       "source": "OMS",
       "title": "Mpox, clado Ia - Alemania",
-      "summary": "El 11 de noviembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de Alemania notificó a la OMS cinco casos de mpox del clado Ia procedentes de los estados de Hamburgo y Schleswig-Holstein. Se trata de las prim...",
+      "summary": "El 11 de noviembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de Alemania notificó a la OMS cinco casos de mpox del clado Ia procedentes de los Estados federados de Hamburgo y Schleswig-Holstein. Se trata d...",
       "updated": "2026-12-18",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON633"
     },
