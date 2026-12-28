@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T11:55:58.598791+00:00",
-  "updated_label": "28/12/2026 · 12:55",
+  "updated_at": "2026-12-28T13:11:42.689547+00:00",
+  "updated_label": "28/12/2026 · 14:11",
   "food_alerts": [
     {
       "id": "aesan-6957fea8ae",
@@ -581,20 +581,20 @@
       "badgeClass": "tag-ok",
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
-      "title": "China descarta vínculos entre los tres casos de coronavirus MERS y la OMS evalúa la evolución del virus - ConSalud",
+      "title": "La OMS reclama reforzar la vigilancia veterinaria del MERS tras la aparición de tres casos humanos en China - Diario Veterinario",
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
       "updated": "Mon, 28 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNSEtlNEZvanp6MjNVV2ZkaU9HUE82eHNtTmN2d055TGdyUFltX0JhY2g4LThFT1hHWkZMWHBHQngwdTRUX2hsN2dkNkRxQl9jQUxNRmhnQzROb1RnYTRURVBiTWktNFRFN1phelctMkI0RjJ3NXJmTmJobjlnZHdrYlUtMC1nTzhhdm5hQ2k1MGtRVDB0Z3Y0OThFdEFELWRydi16bkY3WlE1QnBjYW9qVENYcVlaQlBmbXgtUGVZeWdVT2djU0oxYzJRN0w4clVrYUo2bzBTQUhYdw?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWTdmak1ERS11eWdQSERCVXNaTW9zdGtYa3lPcXJxMFlSX0NWNkpQc0pkRk9kUnNNNG1NSWJWSTRLNTYtNHlKZXViQTU2TS1zRC1id2F1clM1bzhXeHJaY2g2a2tUTVhSM3VDOHJ4U1dxWW02cjVRdGV5QzBJUksxRW5raENtZEJnMUFlcnJLa2tqVFFsekpV?oc=5"
     },
     {
       "level": "España / Actualidad",
       "badgeClass": "tag-ok",
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
-      "title": "La OMS reclama reforzar la vigilancia veterinaria del MERS tras la aparición de tres casos humanos en China - Diario Veterinario",
+      "title": "China descarta vínculos entre los tres casos de coronavirus MERS y la OMS evalúa la evolución del virus - ConSalud",
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
       "updated": "Mon, 28 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWTdmak1ERS11eWdQSERCVXNaTW9zdGtYa3lPcXJxMFlSX0NWNkpQc0pkRk9kUnNNNG1NSWJWSTRLNTYtNHlKZXViQTU2TS1zRC1id2F1clM1bzhXeHJaY2g2a2tUTVhSM3VDOHJ4U1dxWW02cjVRdGV5QzBJUksxRW5raENtZEJnMUFlcnJLa2tqVFFsekpV?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNSEtlNEZvanp6MjNVV2ZkaU9HUE82eHNtTmN2d055TGdyUFltX0JhY2g4LThFT1hHWkZMWHBHQngwdTRUX2hsN2dkNkRxQl9jQUxNRmhnQzROb1RnYTRURVBiTWktNFRFN1phelctMkI0RjJ3NXJmTmJobjlnZHdrYlUtMC1nTzhhdm5hQ2k1MGtRVDB0Z3Y0OThFdEFELWRydi16bkY3WlE1QnBjYW9qVENYcVlaQlBmbXgtUGVZeWdVT2djU0oxYzJRN0w4clVrYUo2bzBTQUhYdw?oc=5"
     },
     {
       "level": "España / Actualidad",
@@ -642,7 +642,7 @@
       "region": "Europa",
       "source": "ECDC UE",
       "title": "Panorama mundial del dengue",
-      "summary": "Cada mes, el ECDC ofrece una descripción epidemiológica detallada de la transmisión mundial del dengue en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
+      "summary": "Cada mes, el ECDC proporciona una descripción epidemiológica detallada de la transmisión mundial del dengue en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
       "updated": "Mon, 28 Sep 2026",
       "url": "https://www.ecdc.europa.eu/en/dengue-monthly"
     },
@@ -682,7 +682,7 @@
       "region": "Global",
       "source": "OMS",
       "title": "Infección por el virus Nipah-India",
-      "summary": "Por primera vez se han notificado casos y muertes por infección por el virus Nipah (NiV) en el estado de Telangana, en la India. Entre el 7 y el 17 de diciembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de...",
+      "summary": "Se han notificado por primera vez casos y muertes por infección por el virus Nipah (NiV) en el estado de Telangana de la India. Entre el 7 y el 17 de diciembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de ...",
       "updated": "2026-12-19",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON634"
     },
