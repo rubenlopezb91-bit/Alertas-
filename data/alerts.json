@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T19:00:41.160391+00:00",
-  "updated_label": "29/12/2026 · 20:00",
+  "updated_at": "2026-12-29T19:57:06.007943+00:00",
+  "updated_label": "29/12/2026 · 20:57",
   "food_alerts": [
     {
       "id": "aesan-1ddc2c8fe1",
@@ -744,7 +744,7 @@
       "region": "Europa",
       "source": "ECDC UE",
       "title": "Panorama mundial del dengue",
-      "summary": "Cada mes, el ECDC ofrece una descripción epidemiológica detallada de la transmisión mundial del dengue en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
+      "summary": "Cada mes, el ECDC proporciona una descripción epidemiológica detallada de la transmisión mundial del dengue en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
       "updated": "Mon, 28 Sep 2026",
       "url": "https://www.ecdc.europa.eu/en/dengue-monthly"
     },
@@ -754,7 +754,7 @@
       "region": "Europa",
       "source": "ECDC UE",
       "title": "Actualización epidemiológica – 11 de agosto de 2026: Caso importado de hantavirus de los Andes en la UE/EEE",
-      "summary": "El 6 de agosto de 2026, las autoridades de salud pública francesas informaron de un caso importado de infección por hantavirus de los Andes en un viajero procedente de Argentina.",
+      "summary": "El 6 de agosto de 2026, las autoridades de salud pública francesas notificaron un caso importado de infección por hantavirus de los Andes en un viajero procedente de Argentina.",
       "updated": "Thu, 20 Aug 2026",
       "url": "https://www.ecdc.europa.eu/en/news-events/epidemiological-update-11-august-2026-imported-case-andes-hantavirus-eueea"
     },
