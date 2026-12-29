@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T01:56:27.521513+00:00",
-  "updated_label": "29/12/2026 · 02:56",
+  "updated_at": "2026-12-29T04:07:51.464266+00:00",
+  "updated_label": "29/12/2026 · 05:07",
   "food_alerts": [
     {
       "id": "aesan-6957fea8ae",
@@ -660,20 +660,20 @@
       "badgeClass": "tag-ok",
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
-      "title": "La OMS reclama reforzar la vigilancia veterinaria del MERS tras la aparición de tres casos humanos en China - Diario Veterinario",
+      "title": "Los primeros datos del 'Gripometro' sitúan la vacunación frente a la gripe lejos del objetivo OMS - Diariofarma",
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
-      "updated": "Mon, 28 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWTdmak1ERS11eWdQSERCVXNaTW9zdGtYa3lPcXJxMFlSX0NWNkpQc0pkRk9kUnNNNG1NSWJWSTRLNTYtNHlKZXViQTU2TS1zRC1id2F1clM1bzhXeHJaY2g2a2tUTVhSM3VDOHJ4U1dxWW02cjVRdGV5QzBJUksxRW5raENtZEJnMUFlcnJLa2tqVFFsekpV?oc=5"
+      "updated": "Wed, 23 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZW8wMG50Tm1mTFdodlJUcDM3ckgtR25rZmRHSTk4Zlh1TGswbHdKSlhRV1c1X0M1dE5YSFAxYWNyYUkzcHpFSHNKRGNFY1dRdkp4Z3NLN0k0dk1fNndBNVhZaVU5cDFCZDNsQVd0bUJJVXgwY0YyNjUwTEptUlZKSjBoVTdxWEp0Z3RCRlBaTHUzbHBLdTdONU1NdV9WU0xFcDNRMHo5WlpRa1VOZEZKa1VYSGJIZHg1b21kU1pLSXdGTExPY215eVVR?oc=5"
     },
     {
       "level": "España / Actualidad",
       "badgeClass": "tag-ok",
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
-      "title": "Los primeros datos del 'Gripometro' sitúan la vacunación frente a la gripe lejos del objetivo OMS - Diariofarma",
+      "title": "La OMS vincula genéticamente los casos de MERS en China con un brote en camellos de Kazajistán - El Mundo",
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
-      "updated": "Wed, 23 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZW8wMG50Tm1mTFdodlJUcDM3ckgtR25rZmRHSTk4Zlh1TGswbHdKSlhRV1c1X0M1dE5YSFAxYWNyYUkzcHpFSHNKRGNFY1dRdkp4Z3NLN0k0dk1fNndBNVhZaVU5cDFCZDNsQVd0bUJJVXgwY0YyNjUwTEptUlZKSjBoVTdxWEp0Z3RCRlBaTHUzbHBLdTdONU1NdV9WU0xFcDNRMHo5WlpRa1VOZEZKa1VYSGJIZHg1b21kU1pLSXdGTExPY215eVVR?oc=5"
+      "updated": "Thu, 24 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9YeVZwb19yT3ZfSDdtYjhHNzRQNXpTWHpHLUJrZS1FR2doTVo4eXB0QWxWd0dXdGljQTBESlBiWGFDNzJLWTUxNzdwcy1zS0taVG1qY3hGYlZyNGJHbEs2WjdBSEhmUkNqS0hYWXl4RjdTeGZRV2NMZNIBeEFVX3lxTE9lckVoOVlKejBVUkFjdzBWSU9zTmhMMjh4U1VLZTRsd09RNVB3VGVXcnZBQ0R3R1BId3lqaGRORWZQQzQwREs4VHVaVGV0LXdtOU5UVjVNcEwydWF2ekY4d05YQ04yM2hZaHp5WXFZZUFzcWp3RExvTw?oc=5"
     },
     {
       "level": "Europa (ECDC)",
@@ -741,7 +741,7 @@
       "region": "Global",
       "source": "OMS",
       "title": "Infección por el virus Nipah-India",
-      "summary": "Por primera vez se han notificado casos y muertes por infección por el virus Nipah (NiV) en el estado de Telangana, en la India. Entre el 7 y el 17 de diciembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de...",
+      "summary": "Se han notificado por primera vez casos y muertes por infección por el virus Nipah (NiV) en el estado de Telangana de la India. Entre el 7 y el 17 de diciembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de ...",
       "updated": "2026-12-19",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON634"
     },
