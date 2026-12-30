@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T17:51:49.610607+00:00",
-  "updated_label": "30/12/2026 · 18:51",
+  "updated_at": "2026-12-30T18:58:42.858174+00:00",
+  "updated_label": "30/12/2026 · 19:58",
   "food_alerts": [
     {
       "id": "aesan-25ddf6f03d",
@@ -648,6 +648,16 @@
       "badgeClass": "tag-ok",
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
+      "title": "EEUU registra un repunte de COVID-19 y gripe: estas son las cifras que encienden las alertas - Infobae",
+      "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
+      "updated": "Wed, 30 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOOXdaN1prc3Rjd2s0dUVzVkVYbUVKdW4yXzdzNXZWVXItZWFGV1NVWjlwNko3ZXJ6SXpqUmxUSVIyaWhQcjJxR0d4UGZiNDhCSjlmQnk2MFVubG5idWVVMWlJS2pMdkhweGVWMkczM1llOFUyU3MxMU0zbFAxWjdXWXI1M0phZDF1cGxRajdrMUJpcXRJUmVSdWl6d2p0UHI5RDl3NTltNUppekZhVkppbFVXZjNuRGRvajdIWFpjV1BmeEJvTDMzNlNTYUVIdHcyTTRHQk9DRXNrQdIB9AFBVV95cUxPbUNtS21mQWVZMWVydWcxTGoyd0QzU3g2YmszSmI5d0NXeFFhYTRaamQyX3N2V2l2dnZydktOQWZmYk9UWkEteC0yY0ZkSE0xN0JMN1BJRG5hRG55MDZ2T1dHcS1PMlV2M0NJQktWSHJ1cFFXZEFJYUxLYkdNb0pVS2EtMUQweDQ5SWNXM0xWdGxuNEJVZmJkSWlUZE8zcEd0SktVMzVOcVFrRkQ5Uks5eDNGMUxEeENuWVFZejg4RXFoOERfOEZOcmFwdE1DeEhMUkkwSkFBQ004d0RjR05qM1g1OVBDVkh1TmVTd0pQVzU0azFm?oc=5"
+    },
+    {
+      "level": "España / Actualidad",
+      "badgeClass": "tag-ok",
+      "region": "España / Global",
+      "source": "Sanidad / Medios ES",
       "title": "Coronavirus MERS: la OMS pone el foco en su expansión geográfica tras los tres casos de China - Gaceta Médica",
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
       "updated": "Mon, 28 Dec 2026",
@@ -672,16 +682,6 @@
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
       "updated": "Thu, 24 Dec 2026",
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9YeVZwb19yT3ZfSDdtYjhHNzRQNXpTWHpHLUJrZS1FR2doTVo4eXB0QWxWd0dXdGljQTBESlBiWGFDNzJLWTUxNzdwcy1zS0taVG1qY3hGYlZyNGJHbEs2WjdBSEhmUkNqS0hYWXl4RjdTeGZRV2NMZNIBeEFVX3lxTE9lckVoOVlKejBVUkFjdzBWSU9zTmhMMjh4U1VLZTRsd09RNVB3VGVXcnZBQ0R3R1BId3lqaGRORWZQQzQwREs4VHVaVGV0LXdtOU5UVjVNcEwydWF2ekY4d05YQ04yM2hZaHp5WXFZZUFzcWp3RExvTw?oc=5"
-    },
-    {
-      "level": "España / Actualidad",
-      "badgeClass": "tag-ok",
-      "region": "España / Global",
-      "source": "Sanidad / Medios ES",
-      "title": "La OMS urge a los países a compartir información sobre el coronavirus MERS tras resurgir con nuevos casos en China - 20 Minutos",
-      "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
-      "updated": "Sat, 26 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOTWZ1U0lKOUpfazVNWTVUSGZueERfV1NaWFpzMXZvMW83bk94T3RBME1Xa3hyMVJhZjVVWVJyRWRUS1FEMDctZVlnME54b2g0ajU5V1dKdmNDQnQ1LU9yN0IxS2JLVmF5YVM0ZFhuV0k3VjQtNmNSckQ0Y192Y2JaNm5EaEFHY2d4a0lDaU9NNFhOaWtpLTRqTkY4Y2hkN21OSTBIVnVGQ0RXS21SSFQ5elhrZWZCbnlFbkxMT2VTSjNlQ1JvRmkyRVFFcl9YcXE4eENkd3FRX3ZEanhEV1RzQkFlUDhGeVEya29n0gHwAUFVX3lxTE9fTHNMRjVmX2oxUlEzcHBFTk1Dc3ZWUWljNlYzUVhaOC1lMU1HTVh6NWpRRFJzTDlUYU5SdWY0b1AtMVdFUFJDamlxLTRHdThSY1A5a0lRSUhPSll6VFBJUzVFZlMxZmpJY0pxaHNWWjhnZm5rT3ZVb2FwWlZfYWpMQV9xMVBUQ05zU3pld1FJVGtOWjdZSkJMOWdycXNlTjFIaU9mODU4aVBqcUR0eFVBZ2JuUG9KWFB6R2FoaHQ5LWVDSlhfS3FOOGd1Z3B5SkxjeWY5a012RFpnU0NtRjJJbnhYUDNydXFLdE43XzZSUw?oc=5"
     },
     {
       "level": "Europa (ECDC)",
