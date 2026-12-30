@@ -1,34 +1,7 @@
 {
-  "updated_at": "2026-12-30T16:55:16.918329+00:00",
-  "updated_label": "30/12/2026 · 17:55",
+  "updated_at": "2026-12-30T17:51:49.610607+00:00",
+  "updated_label": "30/12/2026 · 18:51",
   "food_alerts": [
-    {
-      "id": "aesan-25ddf6f03d",
-      "status": "active",
-      "title": "Alerta por posible presencia de semillas de Abrus precatorius en sazonadores que contienen pimienta rosa procedentes de España con materia prima de Brasil (Ref. ES2026/774)",
-      "keywords": [
-        "pimienta rosa",
-        "que",
-        "contienen",
-        "pimienta",
-        "rosa",
-        "the",
-        "saffron",
-        "company"
-      ],
-      "barcodes": [],
-      "brands": [
-        "The Saffron Company JJ"
-      ],
-      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) ha sido informada por la Comunidad Autónoma de Valencia, a través del Sistema Coordinado de Intercambio Rápido de Información (SCIRI), de la posible presencia de semillas de Abrus precatorius en sazonadores que contienen pimienta rosa ...",
-      "affected_lots": [
-        "26141"
-      ],
-      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
-      "source": "AESAN (España)",
-      "date": "2026-12-30",
-      "url": "https://www.aesan.gob.es/alertas/2026_102"
-    },
     {
       "id": "aesan-25ddf6f03d",
       "status": "active",
@@ -56,6 +29,33 @@
       "source": "AESAN (España)",
       "date": "2026-12-30",
       "url": "https://www.aesan.gob.es/alertas/2026_103"
+    },
+    {
+      "id": "aesan-25ddf6f03d",
+      "status": "active",
+      "title": "Alerta por posible presencia de semillas de Abrus precatorius en sazonadores que contienen pimienta rosa procedentes de España con materia prima de Brasil (Ref. ES2026/774)",
+      "keywords": [
+        "pimienta rosa",
+        "que",
+        "contienen",
+        "pimienta",
+        "rosa",
+        "the",
+        "saffron",
+        "company"
+      ],
+      "barcodes": [],
+      "brands": [
+        "The Saffron Company JJ"
+      ],
+      "reason": "La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) ha sido informada por la Comunidad Autónoma de Valencia, a través del Sistema Coordinado de Intercambio Rápido de Información (SCIRI), de la posible presencia de semillas de Abrus precatorius en sazonadores que contienen pimienta rosa ...",
+      "affected_lots": [
+        "26141"
+      ],
+      "recommendation": "Comprobar producto, marca y lote en la ficha oficial. No consumir si coincide.",
+      "source": "AESAN (España)",
+      "date": "2026-12-30",
+      "url": "https://www.aesan.gob.es/alertas/2026_102"
     },
     {
       "id": "aesan-1ddc2c8fe1",
