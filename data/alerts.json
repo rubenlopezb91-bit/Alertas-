@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T02:08:20.691448+00:00",
-  "updated_label": "30/12/2026 · 03:08",
+  "updated_at": "2026-12-30T02:59:13.862098+00:00",
+  "updated_label": "30/12/2026 · 03:59",
   "food_alerts": [
     {
       "id": "aesan-1ddc2c8fe1",
@@ -713,18 +713,18 @@
       "badgeClass": "tag-ok",
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
-      "title": "La OMS urge a los países a compartir información sobre el coronavirus MERS tras resurgir con nuevos casos en China - 20 Minutos",
+      "title": "China descarta vínculos entre los tres casos de coronavirus MERS y la OMS evalúa la evolución del virus - ConSalud",
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
-      "updated": "Sat, 26 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOTWZ1U0lKOUpfazVNWTVUSGZueERfV1NaWFpzMXZvMW83bk94T3RBME1Xa3hyMVJhZjVVWVJyRWRUS1FEMDctZVlnME54b2g0ajU5V1dKdmNDQnQ1LU9yN0IxS2JLVmF5YVM0ZFhuV0k3VjQtNmNSckQ0Y192Y2JaNm5EaEFHY2d4a0lDaU9NNFhOaWtpLTRqTkY4Y2hkN21OSTBIVnVGQ0RXS21SSFQ5elhrZWZCbnlFbkxMT2VTSjNlQ1JvRmkyRVFFcl9YcXE4eENkd3FRX3ZEanhEV1RzQkFlUDhGeVEya29n0gHwAUFVX3lxTE9fTHNMRjVmX2oxUlEzcHBFTk1Dc3ZWUWljNlYzUVhaOC1lMU1HTVh6NWpRRFJzTDlUYU5SdWY0b1AtMVdFUFJDamlxLTRHdThSY1A5a0lRSUhPSll6VFBJUzVFZlMxZmpJY0pxaHNWWjhnZm5rT3ZVb2FwWlZfYWpMQV9xMVBUQ05zU3pld1FJVGtOWjdZSkJMOWdycXNlTjFIaU9mODU4aVBqcUR0eFVBZ2JuUG9KWFB6R2FoaHQ5LWVDSlhfS3FOOGd1Z3B5SkxjeWY5a012RFpnU0NtRjJJbnhYUDNydXFLdE43XzZSUw?oc=5"
+      "updated": "Mon, 28 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNSEtlNEZvanp6MjNVV2ZkaU9HUE82eHNtTmN2d055TGdyUFltX0JhY2g4LThFT1hHWkZMWHBHQngwdTRUX2hsN2dkNkRxQl9jQUxNRmhnQzROb1RnYTRURVBiTWktNFRFN1phelctMkI0RjJ3NXJmTmJobjlnZHdrYlUtMC1nTzhhdm5hQ2k1MGtRVDB0Z3Y0OThFdEFELWRydi16bkY3WlE1QnBjYW9qVENYcVlaQlBmbXgtUGVZeWdVT2djU0oxYzJRN0w4clVrYUo2bzBTQUhYdw?oc=5"
     },
     {
       "level": "Europa (ECDC)",
       "badgeClass": "tag-blue",
       "region": "Europa",
       "source": "ECDC UE",
-      "title": "Enfermedad del Ébola: brote en varios países en 2026",
-      "summary": "Desde mayo de 2026, se ha producido un brote de enfermedad por el virus del Ébola causado por el virus Bundibugyo en la República Democrática del Congo (RDC).",
+      "title": "Ebola disease: Multi-country outbreak 2026",
+      "summary": "Since May 2026, an Ebola virus disease outbreak caused by Bundibugyo virus has been ongoing in the Democratic Republic of the Congo (DRC).",
       "updated": "Fri, 04 Dec 2026",
       "url": "https://www.ecdc.europa.eu/en/ebola-disease-multi-country-outbreak-2026"
     },
@@ -733,8 +733,8 @@
       "badgeClass": "tag-blue",
       "region": "Europa",
       "source": "ECDC UE",
-      "title": "Panorama mundial de la enfermedad por virus chikungunya",
-      "summary": "Cada mes, el ECDC proporciona una descripción epidemiológica detallada de la transmisión mundial de la enfermedad por el virus chikungunya en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
+      "title": "Chikungunya virus disease worldwide overview",
+      "summary": "Every month ECDC provides detailed epidemiological overview of the worldwide transmission of chikungunya virus disease in its weekly threat report (Communicable Diseases Threat Report).",
       "updated": "Mon, 05 Oct 2026",
       "url": "https://www.ecdc.europa.eu/en/chikungunya-monthly"
     },
@@ -743,8 +743,8 @@
       "badgeClass": "tag-blue",
       "region": "Europa",
       "source": "ECDC UE",
-      "title": "Panorama mundial del dengue",
-      "summary": "Cada mes, el ECDC ofrece una descripción epidemiológica detallada de la transmisión mundial del dengue en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
+      "title": "Dengue worldwide overview",
+      "summary": "Every month ECDC provides detailed epidemiological overview of the worldwide transmission of dengue in its weekly threat report (Communicable Diseases Threat Report).",
       "updated": "Mon, 28 Sep 2026",
       "url": "https://www.ecdc.europa.eu/en/dengue-monthly"
     },
@@ -753,8 +753,8 @@
       "badgeClass": "tag-blue",
       "region": "Europa",
       "source": "ECDC UE",
-      "title": "Actualización epidemiológica – 11 de agosto de 2026: Caso importado de hantavirus de los Andes en la UE/EEE",
-      "summary": "El 6 de agosto de 2026, las autoridades de salud pública francesas informaron de un caso importado de infección por hantavirus de los Andes en un viajero procedente de Argentina.",
+      "title": "Epidemiological update – 11 August 2026: Imported case of Andes hantavirus in the EU/EEA",
+      "summary": "On 6 August 2026, French public health authorities reported an imported case of Andes hantavirus infection in a traveller from Argentina.",
       "updated": "Thu, 20 Aug 2026",
       "url": "https://www.ecdc.europa.eu/en/news-events/epidemiological-update-11-august-2026-imported-case-andes-hantavirus-eueea"
     },
@@ -763,8 +763,8 @@
       "badgeClass": "tag-blue",
       "region": "Europa",
       "source": "ECDC UE",
-      "title": "Brote de hantavirus andino en crucero",
-      "summary": "El 2 de mayo de 2026 se notificó al ECDC sobre un grupo de enfermedades respiratorias graves en el MV Hondius, un crucero de bandera holandesa con pasajeros y tripulación de 23 países, incluidos nueve países de la UE y el EEE. El virus ha sido identi...",
+      "title": "Andes hantavirus outbreak in cruise ship",
+      "summary": "ECDC was notified on 2 May 2026 of a cluster of severe respiratory illness on MV Hondius, a Dutch-flagged cruise ship with passengers and crew from 23 countries, including nine EU/EEA countries. The virus has been identified as Andes hantavirus.",
       "updated": "Tue, 26 May 2026",
       "url": "https://www.ecdc.europa.eu/en/infectious-disease-topics/hantavirus-infection/surveillance-and-updates/andes-hantavirus-outbreak"
     },
@@ -773,8 +773,8 @@
       "badgeClass": "tag-warn",
       "region": "Global",
       "source": "OMS",
-      "title": "Síndrome respiratorio de Oriente Medio (MERS) - China",
-      "summary": "El 18 de diciembre de 2026, la Administración Nacional de Prevención y Control de Enfermedades de China notificó a la Organización Mundial de la Salud (OMS) tres casos confirmados por laboratorio de infección por coronavirus del síndrome respiratorio...",
+      "title": "Middle East respiratory syndrome (MERS) - China",
+      "summary": "On 18 December 2026, the National Disease Control and Prevention Administration of China notified the World Health Organization (WHO) of three laboratory-confirmed cases of Middle East respiratory syndrome coronavirus (MERS-CoV) infection, including ...",
       "updated": "2026-12-20",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638"
     },
@@ -783,8 +783,8 @@
       "badgeClass": "tag-warn",
       "region": "Global",
       "source": "OMS",
-      "title": "Infección por el virus Nipah-India",
-      "summary": "Se han notificado por primera vez casos y muertes por infección por el virus Nipah (NiV) en el estado de Telangana de la India. Entre el 7 y el 17 de diciembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de ...",
+      "title": "Nipah virus infection-India",
+      "summary": "Cases and deaths of Nipah virus (NiV) infection have been reported for the first time in the Telangana State of India. Between 7 and 17 December 2026, the National International Health Regulations (IHR) Focal Point of India notified WHO of seven labo...",
       "updated": "2026-12-19",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON634"
     },
@@ -793,8 +793,8 @@
       "badgeClass": "tag-warn",
       "region": "Global",
       "source": "OMS",
-      "title": "Enfermedad del Ébola causada por el virus Bundibugyo - República Democrática del Congo",
-      "summary": "Desde la publicación de la anterior noticia sobre brotes de enfermedades el 4 de diciembre de 2026, se han seguido notificando casos confirmados adicionales y muertes debido a la enfermedad del Ébola causada por el virus Bundibugyo (BVD) en la Repúbl...",
+      "title": "Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo",
+      "summary": "Since the publication of the previous Disease Outbreak News on 4 December 2026, additional confirmed cases and deaths due to Ebola disease caused by Bundibugyo virus (BVD) have continued to be reported in the Democratic Republic of the Congo. Transmi...",
       "updated": "2026-12-18",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON636"
     },
@@ -803,8 +803,8 @@
       "badgeClass": "tag-warn",
       "region": "Global",
       "source": "OMS",
-      "title": "Clado Mpox Ia-Alemania",
-      "summary": "El 11 de noviembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de Alemania notificó a la OMS cinco casos de mpox clado Ia en los estados de Hamburgo y Schleswig-Holstein. Estas representan las primeras detec...",
+      "title": "Mpox clade Ia-Germany",
+      "summary": "On 11 November 2026, the National International Health Regulation (IHR) Focal Point of Germany notified WHO of five cases of mpox clade Ia from the States of Hamburg and Schleswig-Holstein. These represent the first detections of mpox clade Ia in Ger...",
       "updated": "2026-12-18",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON633"
     },
@@ -813,8 +813,8 @@
       "badgeClass": "tag-warn",
       "region": "Global",
       "source": "OMS",
-      "title": "Fiebre amarilla - Región de África de la OMS",
-      "summary": "La transmisión de la fiebre amarilla continúa en la Región de África de la OMS, con brotes recientes o en curso que afectan a Burkina Faso, Côte d'Ivoire, Ghana y Sudán del Sur. Según los últimos informes nacionales disponibles, desde el 1 de enero d...",
+      "title": "Yellow fever - WHO African Region",
+      "summary": "Yellow fever transmission continues in the WHO African Region with recent or ongoing outbreaks affecting Burkina Faso, Côte d’Ivoire, Ghana and South Sudan. Based on the latest available country reports, 164 confirmed cases, including at least 43 dea...",
       "updated": "2026-12-18",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON637"
     },
@@ -823,8 +823,8 @@
       "badgeClass": "tag-warn",
       "region": "Global",
       "source": "OMS",
-      "title": "Actividades mundiales de inteligencia en salud pública de la OMS – 2025",
-      "summary": "En 2025, se notificaron a la OMS 401 eventos agudos de salud pública en virtud del Reglamento Sanitario Internacional (RSI, 2005). Las enfermedades infecciosas siguieron siendo el tipo de peligro predominante y representaron casi el 80% de los evento...",
+      "title": "WHO’s Global Public Health Intelligence Activities – 2025",
+      "summary": "In 2025, 401 acute public health events were reported to WHO under the International Health Regulations (IHR, 2005). Infectious diseases remained the predominant hazard type, accounting for nearly 80% of events reported globally. Some of the infectio...",
       "updated": "2026-12-15",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON635"
     }
