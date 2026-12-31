@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T01:06:30.021380+00:00",
-  "updated_label": "31/12/2026 · 02:06",
+  "updated_at": "2026-12-31T02:06:20.647677+00:00",
+  "updated_label": "31/12/2026 · 03:06",
   "food_alerts": [
     {
       "id": "aesan-25ddf6f03d",
@@ -709,7 +709,7 @@
       "region": "Europa",
       "source": "ECDC UE",
       "title": "Panorama mundial del dengue",
-      "summary": "Cada mes, el ECDC ofrece una panorámica epidemiológica detallada de la transmisión del dengue en todo el mundo en su informe semanal sobre amenazas (Informe sobre amenazas de enfermedades transmisibles).",
+      "summary": "Cada mes, el ECDC ofrece una visión general epidemiológica detallada de la transmisión del dengue en todo el mundo en su informe semanal sobre amenazas (Informe sobre amenazas de enfermedades transmisibles).",
       "updated": "Mon, 28 Sep 2026",
       "url": "https://www.ecdc.europa.eu/en/dengue-monthly"
     },
@@ -718,8 +718,8 @@
       "badgeClass": "tag-blue",
       "region": "Europa",
       "source": "ECDC UE",
-      "title": "Actualización epidemiológica – 11 de agosto de 2026: Caso importado de hantavirus Andes en la UE/EEE",
-      "summary": "El 6 de agosto de 2026, las autoridades sanitarias públicas francesas notificaron un caso importado de infección por el hantavirus Andes en un viajero procedente de Argentina.",
+      "title": "Informe epidemiológico – 11 de agosto de 2026: Caso importado de hantavirus Andes en la UE/EEE",
+      "summary": "El 6 de agosto de 2026, las autoridades sanitarias francesas notificaron un caso importado de infección por el hantavirus Andes en un viajero procedente de Argentina.",
       "updated": "Thu, 20 Aug 2026",
       "url": "https://www.ecdc.europa.eu/en/news-events/epidemiological-update-11-august-2026-imported-case-andes-hantavirus-eueea"
     },
@@ -728,8 +728,8 @@
       "badgeClass": "tag-blue",
       "region": "Europa",
       "source": "ECDC UE",
-      "title": "Brote de hantavirus andino en un crucero",
-      "summary": "El 2 de mayo de 2026, se notificó al ECDC un brote de enfermedad respiratoria grave en el MV Hondius, un crucero con pabellón neerlandés con pasajeros y tripulación de 23 países, incluidos nueve países de la UE/EEE. El virus se ha identificado como e...",
+      "title": "Brote de hantavirus Andes en un crucero",
+      "summary": "El 2 de mayo de 2026, se notificó al ECDC un brote de enfermedad respiratoria grave a bordo del MV Hondius, un crucero con pabellón neerlandés cuyos pasajeros y tripulantes procedían de 23 países, incluidos nueve países de la UE/EEE. El virus se ha i...",
       "updated": "Tue, 26 May 2026",
       "url": "https://www.ecdc.europa.eu/en/infectious-disease-topics/hantavirus-infection/surveillance-and-updates/andes-hantavirus-outbreak"
     },
@@ -759,7 +759,7 @@
       "region": "Global",
       "source": "OMS",
       "title": "Enfermedad por el virus del Ébola de Bundibugyo - República Democrática del Congo",
-      "summary": "Desde la publicación de las anteriores Noticias sobre brotes de enfermedades el 4 de diciembre de 2026, se han seguido notificando nuevos casos confirmados y muertes por la enfermedad del Ébola causada por el virus de Bundibugyo (BVD) en la República...",
+      "summary": "Desde la publicación de las anteriores Noticias sobre brotes epidémicos el 4 de diciembre de 2026, se han seguido notificando nuevos casos confirmados y muertes por la enfermedad del Ébola causada por el virus de Bundibugyo (BVD) en la República Demo...",
       "updated": "2026-12-18",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON636"
     },
@@ -769,7 +769,7 @@
       "region": "Global",
       "source": "OMS",
       "title": "Mpox, clado Ia - Alemania",
-      "summary": "El 11 de noviembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de Alemania notificó a la OMS cinco casos de mpox del clado Ia procedentes de los Estados de Hamburgo y Schleswig-Holstein. Se trata de las prim...",
+      "summary": "El 11 de noviembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de Alemania notificó a la OMS cinco casos de viruela símica del clado Ia procedentes de los estados de Hamburgo y Schleswig-Holstein. Se trata d...",
       "updated": "2026-12-18",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON633"
     },
