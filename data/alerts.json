@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T14:06:06.659903+00:00",
-  "updated_label": "31/12/2026 · 15:06",
+  "updated_at": "2026-12-31T14:58:50.385917+00:00",
+  "updated_label": "31/12/2026 · 15:58",
   "food_alerts": [
     {
       "id": "aesan-25ddf6f03d",
@@ -658,16 +658,6 @@
       "badgeClass": "tag-ok",
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
-      "title": "EEUU registra un repunte de COVID-19 y gripe: estas son las cifras que encienden las alertas - Infobae",
-      "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
-      "updated": "Wed, 30 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOOXdaN1prc3Rjd2s0dUVzVkVYbUVKdW4yXzdzNXZWVXItZWFGV1NVWjlwNko3ZXJ6SXpqUmxUSVIyaWhQcjJxR0d4UGZiNDhCSjlmQnk2MFVubG5idWVVMWlJS2pMdkhweGVWMkczM1llOFUyU3MxMU0zbFAxWjdXWXI1M0phZDF1cGxRajdrMUJpcXRJUmVSdWl6d2p0UHI5RDl3NTltNUppekZhVkppbFVXZjNuRGRvajdIWFpjV1BmeEJvTDMzNlNTYUVIdHcyTTRHQk9DRXNrQdIB9AFBVV95cUxPbUNtS21mQWVZMWVydWcxTGoyd0QzU3g2YmszSmI5d0NXeFFhYTRaamQyX3N2V2l2dnZydktOQWZmYk9UWkEteC0yY0ZkSE0xN0JMN1BJRG5hRG55MDZ2T1dHcS1PMlV2M0NJQktWSHJ1cFFXZEFJYUxLYkdNb0pVS2EtMUQweDQ5SWNXM0xWdGxuNEJVZmJkSWlUZE8zcEd0SktVMzVOcVFrRkQ5Uks5eDNGMUxEeENuWVFZejg4RXFoOERfOEZOcmFwdE1DeEhMUkkwSkFBQ004d0RjR05qM1g1OVBDVkh1TmVTd0pQVzU0azFm?oc=5"
-    },
-    {
-      "level": "España / Actualidad",
-      "badgeClass": "tag-ok",
-      "region": "España / Global",
-      "source": "Sanidad / Medios ES",
       "title": "Reacciones: la OMS advierte de tres casos de MERS en China, uno de ellos mortal - Science Media Centre España",
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
       "updated": "Tue, 22 Dec 2026",
@@ -682,6 +672,16 @@
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
       "updated": "Mon, 21 Dec 2026",
       "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOVmVlRFFfUl9ydDJ0RUdnMEZieG85dHlxd1JxRUljeG9aMzQySWRnUVFsMEs4bEtYbkNUZHRxVHpZa0VYV1RKV081UTlfeTBydEVYaFU2Y1FxYTUzbFk5MFB1WURramJpclRXUXl5eEk1UEJ3SWdQVkM5Ukd2a1RPTy1tS3pnTUhNNHZRa1hVMVE3N0dxNVRtbHFCVmV3UVpScFJ5X0VwcDBfQXRRMlhtRGs0Z2NFZmFtOTY1aGc3MkZxclIxOFZuRFFXcXA5bEZqeEdV?oc=5"
+    },
+    {
+      "level": "España / Actualidad",
+      "badgeClass": "tag-ok",
+      "region": "España / Global",
+      "source": "Sanidad / Medios ES",
+      "title": "EEUU registra un repunte de COVID-19 y gripe: estas son las cifras que encienden las alertas - Infobae",
+      "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
+      "updated": "Wed, 30 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOOXdaN1prc3Rjd2s0dUVzVkVYbUVKdW4yXzdzNXZWVXItZWFGV1NVWjlwNko3ZXJ6SXpqUmxUSVIyaWhQcjJxR0d4UGZiNDhCSjlmQnk2MFVubG5idWVVMWlJS2pMdkhweGVWMkczM1llOFUyU3MxMU0zbFAxWjdXWXI1M0phZDF1cGxRajdrMUJpcXRJUmVSdWl6d2p0UHI5RDl3NTltNUppekZhVkppbFVXZjNuRGRvajdIWFpjV1BmeEJvTDMzNlNTYUVIdHcyTTRHQk9DRXNrQdIB9AFBVV95cUxPbUNtS21mQWVZMWVydWcxTGoyd0QzU3g2YmszSmI5d0NXeFFhYTRaamQyX3N2V2l2dnZydktOQWZmYk9UWkEteC0yY0ZkSE0xN0JMN1BJRG5hRG55MDZ2T1dHcS1PMlV2M0NJQktWSHJ1cFFXZEFJYUxLYkdNb0pVS2EtMUQweDQ5SWNXM0xWdGxuNEJVZmJkSWlUZE8zcEd0SktVMzVOcVFrRkQ5Uks5eDNGMUxEeENuWVFZejg4RXFoOERfOEZOcmFwdE1DeEhMUkkwSkFBQ004d0RjR05qM1g1OVBDVkh1TmVTd0pQVzU0azFm?oc=5"
     },
     {
       "level": "Europa (ECDC)",
@@ -709,7 +709,7 @@
       "region": "Europa",
       "source": "ECDC UE",
       "title": "Panorama mundial del dengue",
-      "summary": "Cada mes, el ECDC proporciona una descripción epidemiológica detallada de la transmisión mundial del dengue en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
+      "summary": "Cada mes, el ECDC ofrece una descripción epidemiológica detallada de la transmisión mundial del dengue en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
       "updated": "Mon, 28 Sep 2026",
       "url": "https://www.ecdc.europa.eu/en/dengue-monthly"
     },
@@ -719,7 +719,7 @@
       "region": "Europa",
       "source": "ECDC UE",
       "title": "Actualización epidemiológica – 11 de agosto de 2026: Caso importado de hantavirus de los Andes en la UE/EEE",
-      "summary": "El 6 de agosto de 2026, las autoridades de salud pública francesas informaron de un caso importado de infección por hantavirus de los Andes en un viajero procedente de Argentina.",
+      "summary": "El 6 de agosto de 2026, las autoridades de salud pública francesas notificaron un caso importado de infección por hantavirus de los Andes en un viajero procedente de Argentina.",
       "updated": "Thu, 20 Aug 2026",
       "url": "https://www.ecdc.europa.eu/en/news-events/epidemiological-update-11-august-2026-imported-case-andes-hantavirus-eueea"
     },
