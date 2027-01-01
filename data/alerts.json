@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T14:01:48.188900+00:00",
-  "updated_label": "01/01/2027 · 15:01",
+  "updated_at": "2027-01-01T14:56:21.725807+00:00",
+  "updated_label": "01/01/2027 · 15:56",
   "food_alerts": [
     {
       "id": "aesan-25ddf6f03d",
@@ -668,20 +668,20 @@
       "badgeClass": "tag-ok",
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
-      "title": "La OMS detecta anticuerpos contra el MERS en un familiar asintomático de uno de los tres contagiados en China - 20 Minutos",
+      "title": "Coronavirus MERS: la OMS pone el foco en su expansión geográfica tras los tres casos de China - Gaceta Médica",
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
-      "updated": "Thu, 31 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQSmxLdlI4QjBhV3hQMTZ4cjg3UllSSGpDbTlVSEhaaEczNjVleWU3OGVMdjFtLUFGa0tlNkhCRE1GQ2wweDBESi03ZVFCdzZUZWsxV1Vjazg1WEJlbkZheTN1UEpEUl9YVkUzVXpJdzljUnJXbUl5MlNJRGZmelFvZDBjb0ZxeHpmeVJSb1ZvdUJrNVNBblhrOVFSQkRXUjlEQU15MDFoSU96ZXJBQVJsMHo0emI2bi0tUHhpeno0cmpCU2VJcDZkeTJKVHZiaHJYZTVlUTdyQUZTQjhCd3fSAeMBQVVfeXFMUEo4WmpaTDJBcXowRlpFd3p1RGxZWXZIbWJBTW9lbnUyMV9fV05KS3NmNVY2WDBRVzIzY2VoZHVsYm5BclRHWWQ0M3h5Q2dqaExDVjg5TXdZS1ZQT25wMHZ2UG1HN0M4YVpJV0x3X0dQdTR3RzY3NGdpTFRBZlN2T0pMZ2gzczFNamROOFM3bl8zOTNpTTZBM0RyYmxmLTRZNzB6N3pJYjlxaUgwcFE3MnRNcmxDTzVzaWVBZzhaMG1pQjA5RDZfdm9CNGJVYXNEbmZVcWxFNzAwdVNVRlFXMkdBNDA?oc=5"
+      "updated": "Mon, 28 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNY1N3cUpsMGd3VFc1SXZfc2ExY0VQNVB3V1FXUkNpN3NraHdCdmRJMnVBSHFDcXRadWJfaThXSTdtX0RRc3J0d2puMlRpVTdtaTdVVEZWRlpld2hJSzFtTVdObEEzVnBkU01vWGcwcURGOUItbmhmRWVQOTk5U0dEQ0ZLcDRtNk9zSWViYVdNT0ZKVUE?oc=5"
     },
     {
       "level": "España / Actualidad",
       "badgeClass": "tag-ok",
       "region": "España / Global",
       "source": "Sanidad / Medios ES",
-      "title": "Coronavirus MERS: la OMS pone el foco en su expansión geográfica tras los tres casos de China - Gaceta Médica",
+      "title": "La OMS detecta anticuerpos contra el MERS en un familiar asintomático de uno de los tres contagiados en China - 20 Minutos",
       "summary": "Noticia sanitaria reciente en español. Pulsa en Leer para ver el comunicado.",
-      "updated": "Mon, 28 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNY1N3cUpsMGd3VFc1SXZfc2ExY0VQNVB3V1FXUkNpN3NraHdCdmRJMnVBSHFDcXRadWJfaThXSTdtX0RRc3J0d2puMlRpVTdtaTdVVEZWRlpld2hJSzFtTVdObEEzVnBkU01vWGcwcURGOUItbmhmRWVQOTk5U0dEQ0ZLcDRtNk9zSWViYVdNT0ZKVUE?oc=5"
+      "updated": "Thu, 31 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQSmxLdlI4QjBhV3hQMTZ4cjg3UllSSGpDbTlVSEhaaEczNjVleWU3OGVMdjFtLUFGa0tlNkhCRE1GQ2wweDBESi03ZVFCdzZUZWsxV1Vjazg1WEJlbkZheTN1UEpEUl9YVkUzVXpJdzljUnJXbUl5MlNJRGZmelFvZDBjb0ZxeHpmeVJSb1ZvdUJrNVNBblhrOVFSQkRXUjlEQU15MDFoSU96ZXJBQVJsMHo0emI2bi0tUHhpeno0cmpCU2VJcDZkeTJKVHZiaHJYZTVlUTdyQUZTQjhCd3fSAeMBQVVfeXFMUEo4WmpaTDJBcXowRlpFd3p1RGxZWXZIbWJBTW9lbnUyMV9fV05KS3NmNVY2WDBRVzIzY2VoZHVsYm5BclRHWWQ0M3h5Q2dqaExDVjg5TXdZS1ZQT25wMHZ2UG1HN0M4YVpJV0x3X0dQdTR3RzY3NGdpTFRBZlN2T0pMZ2gzczFNamROOFM3bl8zOTNpTTZBM0RyYmxmLTRZNzB6N3pJYjlxaUgwcFE3MnRNcmxDTzVzaWVBZzhaMG1pQjA5RDZfdm9CNGJVYXNEbmZVcWxFNzAwdVNVRlFXMkdBNDA?oc=5"
     },
     {
       "level": "Europa (ECDC)",
@@ -709,7 +709,7 @@
       "region": "Europa",
       "source": "ECDC UE",
       "title": "Panorama mundial del dengue",
-      "summary": "Cada mes, el ECDC ofrece una descripción epidemiológica detallada de la transmisión mundial del dengue en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
+      "summary": "Cada mes, el ECDC proporciona una descripción epidemiológica detallada de la transmisión mundial del dengue en su informe semanal de amenazas (Informe de amenazas de enfermedades transmisibles).",
       "updated": "Mon, 28 Sep 2026",
       "url": "https://www.ecdc.europa.eu/en/dengue-monthly"
     },
@@ -759,7 +759,7 @@
       "region": "Global",
       "source": "OMS",
       "title": "Infección por el virus Nipah-India",
-      "summary": "Se han notificado por primera vez casos y muertes por infección por el virus Nipah (NiV) en el estado de Telangana de la India. Entre el 7 y el 17 de diciembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de ...",
+      "summary": "Por primera vez se han notificado casos y muertes por infección por el virus Nipah (NiV) en el estado de Telangana, en la India. Entre el 7 y el 17 de diciembre de 2026, el Centro Nacional de Enlace para el Reglamento Sanitario Internacional (RSI) de...",
       "updated": "2026-12-19",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON634"
     },
